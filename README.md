@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# เว็บไซต์ MIC Organize
 
-## Getting Started
+Next.js (App Router), TypeScript และ Tailwind CSS ย้ายมาจากต้นแบบใน `../mic-homepage-prototype`
 
-First, run the development server:
+## เริ่มใช้งาน
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # ครั้งแรกเท่านั้น
+npm run dev     # เปิด http://localhost:3000 แก้ไฟล์แล้วหน้าเว็บเปลี่ยนทันที
+npm run lint    # ตรวจโค้ด
+npm run build   # สร้างเว็บสำหรับใช้งานจริง
+npm start       # รันเว็บที่ build แล้ว
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## แก้อะไร ที่ไหน
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| อยากแก้ | ไฟล์ |
+| --- | --- |
+| ที่อยู่ เบอร์โทร ตัวเลขหน้าแรก ทีมผู้บริหาร | `content/company.ts` |
+| บริการ Outsourcing / Events | `content/outsourcing.ts`, `content/events.ts` |
+| สไลด์บนสุดของหน้าแรก (Hero) | รายการ `slides` ใน `views/home-banner.tsx` ใช้ Prompt ใน `docs/hero-slide-prompt.md` |
+| ผลงาน (สั่งทำพร้อมสไลด์ได้ด้วย Prompt เดียวกัน) | `content/works.ts`, ขนาดรูปใน `components/media.tsx` และรูปใน `public/photos` |
+| ตำแหน่งงาน | `content/jobs.ts` |
+| บทความ | `content/posts.ts` และ `content/articles/` |
+| หัวข้อและข้อความของแต่ละหน้า | `views/<ชื่อหน้า>.tsx` |
+| เมนู / ท้ายเว็บ / ลิงก์โซเชียล | `components/header.tsx`, `components/footer.tsx` |
+| สีของโหมดมืดและโหมดสว่าง | `styles/theme.css` |
+| สไตล์อื่น | `styles/site.css`, `styles/pages.css` |
+| ภาพประกอบที่วาดด้วยโค้ด | `scripts/draw-scenes.mjs` แล้วรัน `node scripts/draw-scenes.mjs` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **สองภาษา:** หน้าไทยอยู่ที่ `/about` หน้าอังกฤษอยู่ที่ `/en/about` ทั้งสองหน้าใช้ไฟล์เดียวกัน ข้อความเขียนคู่กันเป็น `t("ไทย", "English")` แก้ข้อความไทยแล้วอย่าลืมแก้อังกฤษข้างๆ
+- ลิงก์ในเว็บให้ใช้ `Link` จาก `@/components/link` และใส่ที่อยู่ของหน้าไทย หน้าอังกฤษจะเติม `/en` ให้เอง
+- เพิ่มหน้าใหม่: สร้างเนื้อหาใน `views/` แล้วเพิ่ม `page.tsx` ใน `app/(site)/` และ `app/en/`
+- ใช้คลาสของ Tailwind ได้ทุกที่ และจะชนะสไตล์เดิมเสมอ สีของแบรนด์คือ `bg-brand`, `text-glow`, `text-muted`
+- ข้อความใน `[วงเล็บเหลี่ยม]` ในโฟลเดอร์ `content` คือวลีที่ต้องอยู่บรรทัดเดียวกัน
+- คำไทยที่ถูกตัดกลางคำ ให้เพิ่มใน `lib/thai-words.ts`
+- `<Soon>` คือปุ่มที่ยังไม่มีปลายทางจริง ค้นคำนี้เพื่อหาลิงก์ที่ต้องใส่
 
-## Learn More
+## ฟอนต์มาตรฐาน
 
-To learn more about Next.js, take a look at the following resources:
+ทั้งเว็บใช้ฟอนต์ตระกูลเดียว ห้ามเพิ่มฟอนต์อื่น
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| ใช้กับ | ฟอนต์ | น้ำหนัก |
+| --- | --- | --- |
+| ภาษาไทย | IBM Plex Sans Thai | 400, 500, 600, 700 |
+| ภาษาอังกฤษและตัวเลข | IBM Plex Sans | 400, 500, 600, 700 |
+| ข้อความเล็กเหนือหัวข้อ | IBM Plex Sans | 300 ตัวเอียง |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+โหลดฟอนต์ใน `app/site-layout.tsx` และใช้ผ่านตัวแปร `var(--f)` ใน `styles/theme.css` เวลาเขียนสไตล์ใหม่ให้ใช้ `var(--f)` หรือไม่ต้องระบุฟอนต์เลย
 
-## Deploy on Vercel
+## ยังไม่เสร็จ
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **ฟอร์มทั้ง 3 แบบยังไม่ส่งข้อมูล** จุดที่ต้องต่อคือ `TODO` ใน `components/forms/checked-form.tsx`
+- ข้อมูลจริงของบริษัทที่แสดงว่า "รอใส่" หรือ X
+- คำแปลอังกฤษยังไม่ได้ให้ MIC หรือเจ้าของภาษาตรวจ
+- หน้านโยบายความเป็นส่วนตัว และนโยบายคุกกี้
+- เมื่อข้อมูลครบแล้ว เปลี่ยน `DRAFT` เป็น `false` ใน `content/company.ts` เพื่อให้ Google เก็บหน้าเว็บได้

@@ -1,0 +1,110 @@
+/*
+ * Colours of the two modes. Every other stylesheet uses these names, so change a colour here only.
+ * Light is the default: <html data-theme="light">. Without that attribute the page is dark.
+ * Blue panels (.on), the showreel and the selected event type keep the dark colours in both modes.
+ */
+:root,.on,.reel,.etl button[aria-selected=true]{
+ color-scheme:dark;
+ /* Page and surfaces */
+ --bg:#050505;
+ --solid:#14171d;
+ --glass:rgba(255,255,255,.08);
+ --panel:rgba(255,255,255,.055);
+ --field:#050505;
+ --bar:rgba(10,13,19,.7);
+ --float-bg:rgba(12,15,23,.94);
+ --photo:#0b0f17;
+ --map:#080c14;
+ --tint:255 255 255;
+ --line:rgba(255,255,255,.12);
+ /* Text, strongest to weakest, then links */
+ --t1:#ffffff;
+ --t2:#d0d5dc;
+ --t3:#b5bcc6;
+ --mut:#a1a1a1;
+ --t4:#8f99a6;
+ --t5:#c5d6e6;
+ --link:#63d4ff;
+ --accent:#00bfff;
+ --err:#ff9a7a;
+ /* Brand */
+ --pri:#007bff;
+ --glow:#00bfff;
+ --grad:linear-gradient(135deg,#007bff,#00bfff);
+ --logo:none;
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2363d4ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ /* Light and shadow */
+ --sky1:rgba(0,74,153,.35);
+ --sky2:rgba(0,153,204,.18);
+ --sky3:rgba(0,99,204,.15);
+ --wash:rgba(0,86,179,.38);
+ --wash2:rgba(0,123,255,.26);
+ --shade:rgba(10,12,17,.7);
+ --underglow:.6;
+ --hi:inset 0 1px rgba(255,255,255,.15);
+ --sh:0 20px 40px -20px rgba(0,0,0,.6);
+ --up:0 30px 80px -20px rgba(0,0,0,.7);
+ --float:0 30px 60px -20px rgba(0,0,0,.7);
+ --halo:0 0 60px rgba(0,191,255,.25);
+}
+[data-theme=light]{
+ color-scheme:light;
+ /* Page and surfaces */
+ --bg:#f4f7fb;
+ --solid:#ffffff;
+ --glass:#ffffff;
+ --panel:#ffffff;
+ --field:#ffffff;
+ --bar:rgba(255,255,255,.9);
+ --float-bg:rgba(255,255,255,.96);
+ --photo:#dfe8f3;
+ --map:#e9f1fa;
+ --tint:16 52 104;
+ --line:rgba(16,52,104,.14);
+ /* Text, strongest to weakest, then links */
+ --t1:#0b1b33;
+ --t2:#2c3d56;
+ --t3:#42536c;
+ --mut:#53627a;
+ --t4:#5f6f86;
+ --t5:#34506f;
+ --link:#0060c7;
+ --accent:#0067d6;
+ --err:#c9401a;
+ /* Brand */
+ --pri:#0070eb;
+ --glow:#0099e0;
+ --grad:linear-gradient(135deg,#0060db,#0079bd);
+ --logo:brightness(0);
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%230060c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+ /* Light and shadow */
+ --sky1:rgba(0,123,255,.13);
+ --sky2:rgba(0,191,255,.1);
+ --sky3:rgba(0,123,255,.07);
+ --wash:rgba(0,123,255,.12);
+ --wash2:rgba(0,123,255,.08);
+ --shade:transparent;
+ --underglow:.22;
+ --hi:inset 0 1px #ffffff;
+ --sh:0 14px 34px -20px rgba(16,52,104,.3);
+ --up:0 26px 60px -28px rgba(16,52,104,.42);
+ --float:0 18px 44px -22px rgba(16,52,104,.36);
+ --halo:0 0 44px rgba(0,123,255,.16);
+}
+/* --f is the standard font of the site: IBM Plex Sans and IBM Plex Sans Thai. The names after them are only for when the fonts fail to load. */
+:root{--ease:cubic-bezier(.4,0,.2,1);--f:var(--font-latin),var(--font-thai),"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif}
+
+:is(.on,.reel,.etl button[aria-selected=true]){color:var(--t1)}
+[data-theme=light] :is(.on,.etl button[aria-selected=true]){background:linear-gradient(135deg,#004a9c,#002b5c);border-color:transparent}
+[data-theme=light] :is(.on,.reel){--sh:0 14px 34px -20px rgba(16,52,104,.3);--up:0 26px 60px -28px rgba(16,52,104,.42)}
+[data-theme=light] .on{--mut:#b4c5d9;--t4:#b4c5d9;box-shadow:0 26px 60px -28px rgba(16,52,104,.42)}
+
+[data-theme=light] .paper{background:#fff}
+
+/* Switch between the modes */
+.mode{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgb(var(--tint)/.04);color:var(--t3);cursor:pointer;transition:color .2s,background-color .2s,border-color .2s}
+.mode:hover{color:var(--t1);background:rgb(var(--tint)/.1);border-color:rgba(0,123,255,.6)}
+.mode .i{grid-area:1/1;width:20px;height:20px;transition:opacity .3s,transform .4s var(--ease)}
+.mode .i:last-child,[data-theme=light] .mode .i:first-child{opacity:0;transform:rotate(-90deg) scale(.5)}
+[data-theme=light] .mode .i:last-child{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}

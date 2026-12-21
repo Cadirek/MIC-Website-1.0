@@ -1,0 +1,87 @@
+import Image from "next/image";
+import type { Work } from "@/content/works";
+
+const PHOTO_SIZE = {
+  fest: [1024, 768],
+  band: [1024, 768],
+  panasonic: [880, 550],
+  iris: [880, 550],
+  brother: [880, 550],
+  dahua: [880, 550],
+  "mic-office": [1696, 605],
+  "event-crew": [1350, 482],
+  "blackmores-booth": [1477, 1108],
+  "blackmores-draw": [1280, 960],
+  "wonderfruit-crew": [1578, 1064],
+  "battery-exchange-laos": [1491, 932],
+  "blackmores-makro": [1419, 888],
+  "pantum-ofm": [1406, 879],
+  "spark-your-move": [1409, 881],
+} as const;
+
+export type PhotoName = keyof typeof PHOTO_SIZE;
+
+type PhotoProps = {
+  name: PhotoName;
+  alt: string;
+  /** Which part stays visible when the photo is cropped, e.g. "50% 62%". */
+  position?: string;
+  /** Width on screen, so the browser downloads a fitting size. */
+  sizes?: string;
+  /** For the photo at the top of a page. */
+  first?: boolean;
+  /**
+   * Loads with the page instead of when it comes into view, at low priority, for photos that are hidden at first
+   * (banner slides). Low priority also stops React from preloading it ahead of the photo the visitor sees first.
+   */
+  eager?: boolean;
+};
+
+export function Photo({ name, alt, position, sizes = "(max-width: 900px) 100vw, 50vw", first, eager }: PhotoProps) {
+  const [width, height] = PHOTO_SIZE[name];
+  return (
+    <Image
+      src={`/photos/${name}.webp`}
+      width={width}
+      height={height}
+      alt={alt}
+      sizes={sizes}
+      preload={first}
+      loading={eager ? "eager" : undefined}
+      fetchPriority={eager && !first ? "low" : undefined}
+      style={position ? { objectPosition: position } : undefined}
+    />
+  );
+}
+
+export function WorkPhoto({ work, ...rest }: { work: Work; sizes?: string; first?: boolean }) {
+  return <Photo name={work.id as PhotoName} alt={work.alt} position={work.position} {...rest} />;
+}
+
+/* Illustrations, drawn by scripts/draw-scenes.mjs. */
+const SCENE_SIZE = {
+  office: [640, 320],
+  stage: [640, 280],
+  showreel: [1200, 500],
+  launch: [400, 250],
+  seminar: [400, 250],
+  roadshow: [400, 250],
+  raffle: [400, 250],
+} as const;
+
+export type SceneName = keyof typeof SCENE_SIZE;
+
+export function Scene({ name, alt = "" }: { name: SceneName; alt?: string }) {
+  const [width, height] = SCENE_SIZE[name];
+  return (
+    <Image
+      src={`/scenes/${name}.svg`}
+      width={width}
+      height={height}
+      alt={alt}
+      unoptimized
+      loading="eager"
+      style={name === "office" ? { objectPosition: "50% 100%" } : undefined}
+    />
+  );
+}

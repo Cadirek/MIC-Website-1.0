@@ -1,0 +1,150 @@
+"use client";
+
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { COMPANY } from "@/content/company";
+import { LANGS, localPath, plainPath, type Say } from "@/lib/lang";
+import { Icon } from "./icon";
+import { useLang, useSay } from "./lang";
+import { Link } from "./link";
+import { Soon } from "./soon";
+import { ThemeToggle } from "./theme-toggle";
+
+const menu = (t: Say) => [
+  { href: "/outsourcing", text: "Outsourcing" },
+  { href: "/events", text: "Events" },
+  { href: "/works", text: t("ผลงาน", "Our Work") },
+  { href: "/about", text: t("เกี่ยวกับเรา", "About") },
+  { href: "/insights", text: t("บทความ", "Insights") },
+  { href: "/careers", text: t("ร่วมงานกับเรา", "Careers"), small: true },
+  { href: "/contact", text: t("ติดต่อเรา", "Contact"), small: true },
+];
+
+/* Opens the contact form with the service of the current page already chosen. */
+const contactLink = (pathname: string) => {
+  const service = ["outsourcing", "events"].find((name) => pathname.startsWith(`/${name}`));
+  return service ? `/contact?service=${service}` : "/contact";
+};
+
+/* Links to the same page in the other language. The page reloads, because each language has its own layout. */
+function LanguageLinks({ names, className }: { names: { th: string; en: string }; className?: string }) {
+  const lang = useLang();
+  const path = plainPath(usePathname());
+  return LANGS.filter((code) => names[code]).map((code) => (
+    <a
+      key={code}
+      className={className}
+      href={localPath(code, path)}
+      hrefLang={code}
+      lang={code}
+      aria-current={code === lang ? "true" : undefined}
+      onClick={(event) => {
+        event.currentTarget.hash = location.hash;
+      }}
+    >
+      {names[code]}
+    </a>
+  ));
+}
+
+export function Header() {
+  const lang = useLang();
+  const t = useSay();
+  const pathname = plainPath(usePathname());
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [open]);
+
+  return (
+    <header className="site">
+      <div className="bar">
+        <Link className="logo" href="/" aria-label={t("MIC Organize หน้าแรก", "MIC Organize home")}>
+          <Image src="/logo.png" width={271} height={150} alt="MIC Organize" preload />
+        </Link>
+        <nav
+          id="site-nav"
+          aria-label={t("เมนูหลัก", "Main menu")}
+          className={open ? "open" : undefined}
+          onClick={() => setOpen(false)}
+        >
+          {menu(t).map(({ href, text, small }) => (
+            <Link
+              key={href}
+              href={href}
+              className={small ? "m-only" : undefined}
+              aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
+            >
+              {text}
+            </Link>
+          ))}
+          <LanguageLinks
+            className="xs-only"
+            names={lang === "th" ? { th: "", en: "English" } : { th: "ภาษาไทย", en: "" }}
+          />
+        </nav>
+        <div className="acts">
+          <ThemeToggle />
+          <div className="seg" role="group" aria-label={t("ภาษา", "Language")}>
+            <LanguageLinks names={{ th: "TH", en: "EN" }} />
+          </div>
+          <Link className="btn b-glass" href="/careers">
+            {t("สมัครงาน", "Careers")}
+          </Link>
+          <Link className="btn b-pri" href={contactLink(pathname)}>
+            {t("ขอใบเสนอราคา", "Get a quote")}
+            <Icon name="arrow" />
+          </Link>
+        </div>
+        <button
+          type="button"
+          className="menu"
+          ref={button}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          aria-label={open ? t("ปิดเมนู", "Close menu") : t("เปิดเมนู", "Open menu")}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+/** Buttons fixed to the bottom of the screen on phones. */
+export function MobileBar() {
+  const t = useSay();
+  const pathname = plainPath(usePathname());
+  const [text, href] = pathname.startsWith("/careers")
+    ? [t("สมัครงาน", "Apply now"), "/careers#apply"]
+    : pathname.startsWith("/events")
+      ? [t("ส่ง Brief งาน", "Send a brief"), "/events#brief"]
+      : [t("ขอใบเสนอราคา", "Get a quote"), contactLink(pathname)];
+  return (
+    <div className="mbar" role="group" aria-label={t("ติดต่อด่วน", "Quick contact")}>
+      <Soon
+        className="btn b-line"
+        message={t("ยังไม่ได้ใส่ลิงก์ LINE Official Account", "The LINE Official Account link has not been added yet")}
+      >
+        LINE
+      </Soon>
+      <a className="btn b-glass" href={COMPANY.phoneHref}>
+        {t("โทร", "Call")}
+      </a>
+      <Link className="btn b-pri" href={href}>
+        {text}
+      </Link>
+    </div>
+  );
+}
