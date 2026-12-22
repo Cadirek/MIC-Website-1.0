@@ -99,13 +99,14 @@ export function ContactSection({ lang, compact }: { lang: Lang; compact?: boolea
             <div>
               <h3>{t("ส่งข้อความถึงเรา", "Send us a message")}</h3>
               <CheckedForm
+                form="contact"
                 consent={t(
                   "กรุณายินยอมให้เก็บข้อมูลเพื่อติดต่อกลับ",
                   "Please allow us to store your details so we can contact you",
                 )}
                 done={t(
-                  "ฟอร์มนี้ยังไม่ส่งข้อมูลจริง ต้องต่อฐานข้อมูลและอีเมลของทีมขายก่อน",
-                  "This form does not send anything yet. The database and the sales team’s email must be connected first.",
+                  "ได้รับข้อมูลแล้ว ทีมงานจะติดต่อกลับทางเบอร์โทรที่ให้ไว้",
+                  "We have your details. Our team will call you back on the number you gave.",
                 )}
               >
                 <FillFromLink names={FROM_LINK} brief />

@@ -142,13 +142,14 @@ export function CareersPage({ lang }: { lang: Lang }) {
                   </TabList>
                   <TabPanel id="job">
                     <CheckedForm
+                      form="job"
                       consent={t(
                         "กรุณายินยอมให้เก็บข้อมูลเพื่อพิจารณาสมัครงาน",
                         "Please allow us to store your details to review your application",
                       )}
                       done={t(
-                        "ฟอร์มนี้ยังไม่ส่งข้อมูลจริง ต้องต่อฐานข้อมูลและอีเมลของทีม HR ก่อน",
-                        "This form does not send anything yet. The database and the HR team’s email must be connected first.",
+                        "ได้รับใบสมัครแล้ว ทีม HR จะติดต่อกลับทางเบอร์โทรที่ให้ไว้",
+                        "We have your application. Our HR team will call you back on the number you gave.",
                       )}
                     >
                       <FillFromLink names={JOB_FROM_LINK} />
@@ -208,7 +209,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
                         />
                       </label>
                       <label className="full">
-                        {t("เรซูเม่ (ถ้ามี)", "Résumé (optional)")}
+                        {t("เรซูเม่ (ถ้ามี ไม่เกิน 5 MB)", "Résumé (optional, up to 5 MB)")}
                         <input name="file" type="file" accept=".pdf,.doc,.docx,.jpg,.png" />
                         {t(
                           <>
@@ -237,13 +238,14 @@ export function CareersPage({ lang }: { lang: Lang }) {
                   </TabPanel>
                   <TabPanel id="staff">
                     <CheckedForm
+                      form="crew"
                       consent={t(
                         "กรุณายินยอมให้เก็บข้อมูลไว้ติดต่อเรื่องงาน",
                         "Please allow us to store your details to contact you about work",
                       )}
                       done={t(
-                        "ฟอร์มนี้ยังไม่ส่งข้อมูลจริง ต้องต่อฐานข้อมูลทีมงานอีเวนต์ก่อน",
-                        "This form does not send anything yet. The event crew database must be connected first.",
+                        "ลงทะเบียนแล้ว ทีมงานจะติดต่อเมื่อมีงานที่ตรงกับคุณ",
+                        "You are registered. We will contact you when there is suitable work.",
                       )}
                     >
                       <label>

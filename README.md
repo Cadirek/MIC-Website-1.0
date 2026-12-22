@@ -17,7 +17,9 @@ npm start       # รันเว็บที่ build แล้ว
 ทุกครั้งที่ push ขึ้น `master` Cloudflare จะ build และเปิดเว็บใหม่ให้เอง ใช้ `npm run build` แล้ว `npx wrangler deploy`
 
 - ตอน build บน Cloudflare เว็บจะถูกเขียนเป็นไฟล์ล้วนไว้ใน `out/` (ดู `next.config.ts`) และ `wrangler.jsonc` บอกให้เอาโฟลเดอร์นี้ขึ้น
-- ไม่มีเซิร์ฟเวอร์อยู่เบื้องหลัง ฟอร์มที่ส่งข้อมูลจริงจึงต้องมี API แยก
+- ฟอร์มทั้ง 3 แบบส่งไปที่ `/api/form` ซึ่ง `worker/index.ts` รับแล้วส่งเป็นอีเมล ไม่ได้เก็บลงฐานข้อมูล เพิ่มช่องในฟอร์มแล้วต้องเพิ่มชื่อช่องใน `FORMS` ของไฟล์นี้ด้วย
+- อีเมลที่รับข้อมูลคือ secret ชื่อ `FORM_TO` ใน Cloudflare (Worker → Settings → Variables and Secrets) และต้องยืนยันอีเมลนั้นใน Email Routing ก่อน
+- `npm run dev` และ `npm start` ไม่มี `/api/form` ฟอร์มจึงขึ้นว่าส่งไม่สำเร็จ ทดสอบด้วย `npx wrangler dev`
 - อย่า deploy จากเครื่อง Windows เพราะ Next.js ตั้งชื่อไฟล์โหลดล่วงหน้าผิด ให้ Cloudflare build จาก GitHub
 
 ## แก้อะไร ที่ไหน
@@ -58,7 +60,6 @@ npm start       # รันเว็บที่ build แล้ว
 
 ## ยังไม่เสร็จ
 
-- **ฟอร์มทั้ง 3 แบบยังไม่ส่งข้อมูล** จุดที่ต้องต่อคือ `TODO` ใน `components/forms/checked-form.tsx`
 - ข้อมูลจริงของบริษัทที่แสดงว่า "รอใส่" หรือ X
 - คำแปลอังกฤษยังไม่ได้ให้ MIC หรือเจ้าของภาษาตรวจ
 - หน้านโยบายความเป็นส่วนตัว และนโยบายคุกกี้
