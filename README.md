@@ -12,6 +12,14 @@ npm run build   # สร้างเว็บสำหรับใช้งา�
 npm start       # รันเว็บที่ build แล้ว
 ```
 
+## ขึ้น Cloudflare
+
+ทุกครั้งที่ push ขึ้น `master` Cloudflare จะ build และเปิดเว็บใหม่ให้เอง ใช้ `npm run build` แล้ว `npx wrangler deploy`
+
+- ตอน build บน Cloudflare เว็บจะถูกเขียนเป็นไฟล์ล้วนไว้ใน `out/` (ดู `next.config.ts`) และ `wrangler.jsonc` บอกให้เอาโฟลเดอร์นี้ขึ้น
+- ไม่มีเซิร์ฟเวอร์อยู่เบื้องหลัง ฟอร์มที่ส่งข้อมูลจริงจึงต้องมี API แยก
+- อย่า deploy จากเครื่อง Windows เพราะ Next.js ตั้งชื่อไฟล์โหลดล่วงหน้าผิด ให้ Cloudflare build จาก GitHub
+
 ## แก้อะไร ที่ไหน
 
 | อยากแก้ | ไฟล์ |
