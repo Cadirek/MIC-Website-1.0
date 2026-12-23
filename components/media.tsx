@@ -17,6 +17,7 @@ const PHOTO_SIZE = {
   "blackmores-makro": [1419, 888],
   "pantum-ofm": [1406, 879],
   "spark-your-move": [1409, 881],
+  "fest-makro": [1420, 840],
 } as const;
 
 export type PhotoName = keyof typeof PHOTO_SIZE;

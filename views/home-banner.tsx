@@ -281,6 +281,41 @@ const slides = (t: Say): Slide[] => [
     ),
     href: "/works/spark-your-move",
   },
+  {
+    photo: "fest-makro",
+    position: "50% 26%",
+    alt: t(
+      "ภาพรวมพนักงานขายห้าคน แต่ละคนถือสินค้า Fest หน้าชั้นวางใน Makro",
+      "Five photos side by side, each of a sales team member holding Fest products at a Makro shelf",
+    ),
+    className: "bn-wall",
+    eyebrow: "In-store Team",
+    title: t(
+      <>
+        <span className="nw">ทีมขาย Fest</span>
+        <br />
+        <span className="nw">ที่ Makro 9 สาขา</span>
+      </>,
+      <>
+        <span className="nw">Fest sales team</span>
+        <br />
+        <span className="nw">at 9 Makro stores</span>
+      </>,
+    ),
+    text: t(
+      <>
+        <span className="nw">กรุงเทพฯ ปริมณฑล และต่างจังหวัด</span>
+        <br />
+        <span className="nw">17–21 ธันวาคม 2569</span>
+      </>,
+      <>
+        <span className="nw">Greater Bangkok and other provinces</span>
+        <br />
+        <span className="nw">17–21 December 2026</span>
+      </>,
+    ),
+    href: "/works/fest-makro",
+  },
 ];
 
 export function HomeBanner({ t }: { t: Say }) {

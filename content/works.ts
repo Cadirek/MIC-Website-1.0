@@ -224,6 +224,24 @@ export const works = (t: Say): Work[] => [
     ),
     position: "50% 30%",
   },
+  {
+    id: "fest-makro",
+    unit: "outsourcing",
+    kind: t("ทีมประจำจุดขาย", "In-store team"),
+    client: "SCGP",
+    title: t("ทีมขาย Fest ที่ Makro 9 สาขา", "Fest sales team at 9 Makro stores"),
+    place: t("Makro 9 สาขา", "9 Makro stores"),
+    date: t("17–21 ธันวาคม 2569", "17–21 December 2026"),
+    alt: t(
+      "ภาพรวมพนักงานขายห้าคน แต่ละคนถือสินค้า Fest หน้าชั้นวางใน Makro",
+      "Five photos side by side, each of a sales team member holding Fest products at a Makro shelf",
+    ),
+    text: t(
+      "ทีมขาย Fest by SCGP ประจำ Makro 9 สาขา ได้แก่ ศรีนครินทร์ ลาดพร้าว บางบอน บางบัวทอง เชียงใหม่ เชียงใหม่ 2 อุดรธานี สงขลา และพัทยาใต้ วันที่ 17–21 ธันวาคม 2569 ภาพนี้รวมจากภาพถ่ายของพนักงานแต่ละคน",
+      "The Fest by SCGP sales team at 9 Makro stores: Srinakarin, Lat Phrao, Bang Bon, Bang Bua Thong, Chiang Mai, Chiang Mai 2, Udon Thani, Songkhla and South Pattaya, 17–21 December 2026. The picture combines separate photos of each person.",
+    ),
+    position: "50% 26%",
+  },
 ];
 
 export const WORK_IDS = works((th) => th).map((work) => work.id);

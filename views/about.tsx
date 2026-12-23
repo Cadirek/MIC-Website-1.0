@@ -289,14 +289,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                   <dd>{COMPANY.registrationNumber || <Waiting />}</dd>
                 </div>
                 <div>
-                  <dt>{t("ใบอนุญาตจัดหางาน", "Recruitment licence")}</dt>
-                  <dd>
-                    {COMPANY.recruitmentLicence || (
-                      <Waiting>{t("รอใส่เลขที่ ถ้าให้บริการสรรหา", "Number to be added if recruitment is offered")}</Waiting>
-                    )}
-                  </dd>
-                </div>
-                <div>
                   <dt>{t("สำนักงานใหญ่", "Head office")}</dt>
                   <dd>{address(t)}</dd>
                 </div>

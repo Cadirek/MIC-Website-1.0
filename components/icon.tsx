@@ -1,5 +1,10 @@
 /* Line icons on a 24 x 24 grid. Size and stroke come from the .i class in styles/site.css. */
 const PATHS = {
+  down: (
+    <>
+      <path d="m6 9 6 6 6-6" />
+    </>
+  ),
   arrow: (
     <>
       <path d="M5 12h14" />
