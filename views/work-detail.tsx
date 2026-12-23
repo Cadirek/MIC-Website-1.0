@@ -1,3 +1,4 @@
+import { eventDate } from "@/lib/event-date";
 import { say, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
 import { Link } from "@/components/link";
@@ -25,7 +26,7 @@ export function WorkDetail({ lang, id }: { lang: Lang; id: string }) {
   const facts = [
     { label: t("ลูกค้า", "Client"), value: work.client || <Waiting /> },
     { label: t("สถานที่", "Place"), value: work.place || <Waiting /> },
-    { label: t("วันที่จัด", "Date"), value: work.date || <Waiting /> },
+    { label: t("วันที่จัด", "Date"), value: work.days ? eventDate(t, work.days) : <Waiting /> },
     { label: t("ทีมงาน", "Team"), value: <Waiting>{t("รอใส่จำนวนคน", "Headcount to be added")}</Waiting> },
     {
       label: t("บริการ", "Service"),

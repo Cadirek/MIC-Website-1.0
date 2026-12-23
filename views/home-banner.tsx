@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from "react";
+import { works } from "@/content/works";
+import { byNewest } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
 import { Banner } from "@/components/banner";
 import { Link } from "@/components/link";
@@ -19,7 +21,11 @@ type Slide = {
   button?: string;
 };
 
-/** The slides of the home page banner, in order. The first one is the page's main heading. To add a slide, add one entry here. */
+/**
+ * The slides of the home page banner. To add one, put it at the top of this list.
+ * Visitors see them from the newest event to the oldest, by the days in content/works.ts. Events of the same days
+ * keep the order of this list, and slides that show no work come last.
+ */
 const slides = (t: Say): Slide[] => [
   {
     photo: "band",
@@ -989,12 +995,16 @@ const slides = (t: Say): Slide[] => [
 ];
 
 export function HomeBanner({ t }: { t: Say }) {
-  const list = slides(t);
+  const days = new Map(works(t).map((work) => [`/works/${work.id}`, work.days]));
+  const list = slides(t).sort((a, b) => byNewest(days.get(a.href), days.get(b.href)));
   return (
-    <Banner label={t("บริการของ MIC Organize", "MIC Organize services")} photos={list.map((slide) => slide.photo)}>
-      {list.map(({ photo, position, alt, className, eyebrow, title, text, href, button }, i) => {
-        const Heading = i === 0 ? "h1" : "h2";
-        return (
+    <>
+      {/* The slides change with every new work, so the main heading of the page stands apart from them. */}
+      <h1 className="sr">
+        {t("MIC Organize บริการจัดหาพนักงานและจัดกิจกรรมการตลาด", "MIC Organize recruitment and marketing events")}
+      </h1>
+      <Banner label={t("บริการของ MIC Organize", "MIC Organize services")} photos={list.map((slide) => slide.photo)}>
+        {list.map(({ photo, position, alt, className, eyebrow, title, text, href, button }, i) => (
           <Fragment key={photo}>
             <Photo
               name={photo}
@@ -1006,15 +1016,15 @@ export function HomeBanner({ t }: { t: Say }) {
             />
             <div className={className ? `bn-text ${className}` : "bn-text"}>
               <p className="bn-eb">{eyebrow}</p>
-              <Heading>{title}</Heading>
+              <h2>{title}</h2>
               {text && <p>{text}</p>}
               <Link className="btn b-pri" href={href}>
                 {button ?? t("ดูผลงานนี้", "See this work")}
               </Link>
             </div>
           </Fragment>
-        );
-      })}
-    </Banner>
+        ))}
+      </Banner>
+    </>
   );
 }

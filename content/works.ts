@@ -1,3 +1,4 @@
+import type { EventDays } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
 import type { Unit } from "./types";
 
@@ -9,8 +10,8 @@ export type Work = {
   client: string;
   title: string;
   place: string;
-  /** Day of the event. Leave out when MIC has not supplied it. */
-  date?: string;
+  /** Days of the event. They also set the order of the home page banner. Leave out when MIC has not supplied them. */
+  days?: EventDays;
   alt: string;
   text: string;
   /** Which part of the photo stays visible when it is cropped. */
@@ -117,7 +118,7 @@ export const works = (t: Say): Work[] => [
     client: "Blackmores",
     title: t("บูธ Blackmores", "Blackmores booth"),
     place: "BTS Visionary Park",
-    date: t("18 ธันวาคม 2569", "18 December 2026"),
+    days: ["2026-12-18"],
     alt: t("ทีมงานสามคนหน้าบูธ Blackmores", "Three staff members at the Blackmores booth"),
     text: t(
       "ทีมงานสามคนประจำบูธ Blackmores ที่ BTS Visionary Park วันที่ 18 ธันวาคม 2569",
@@ -132,7 +133,7 @@ export const works = (t: Say): Work[] => [
     client: "Blackmores",
     title: t("กิจกรรมจับรางวัล Blackmores รอบ 2", "Blackmores prize draw, round 2"),
     place: "",
-    date: t("18 ธันวาคม 2569", "18 December 2026"),
+    days: ["2026-12-18"],
     alt: t("สามคนจับรางวัลจากกล่องชิ้นส่วนของ Blackmores", "Three people drawing prizes from a Blackmores entry box"),
     text: t(
       "บรรยากาศการจับรางวัลจากกล่องชิ้นส่วน ในกิจกรรมจับแจกรางวัลของ Blackmores รอบ 2 วันที่ 18 ธันวาคม 2569",
@@ -147,7 +148,7 @@ export const works = (t: Say): Work[] => [
     client: "Wonderfruit",
     title: t("ทีมงานเทศกาล Wonderfruit 2026", "Festival crew for Wonderfruit 2026"),
     place: "",
-    date: t("1–7 ธันวาคม 2569", "1–7 December 2026"),
+    days: ["2026-12-01", "2026-12-07"],
     alt: t("ทีมงานห้าคนที่เคาน์เตอร์จุดเติมเงินในงาน Wonderfruit", "Five crew members at a top-up counter at Wonderfruit"),
     text: t(
       "ทีมงานจุดเติมเงินในงาน Wonderfruit 2026 งานส่วนอื่นที่ทีมดูแล ได้แก่ บัญชีและตรวจสอบ สินค้าที่ระลึกและสต็อก จุดให้ข้อมูล สวัสดิการ และการเดินทาง",
@@ -162,7 +163,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: "Battery Exchange Laos",
     place: t("ปากงึม 2 นครหลวงเวียงจันทน์ สปป.ลาว", "Pak Ngum 2, Vientiane Capital, Laos"),
-    date: t("14 ธันวาคม 2569", "14 December 2026"),
+    days: ["2026-12-14"],
     alt: t(
       "ทีมงาน ครู และนักเรียนถือป้าย Battery Class ของ Panasonic Energy หน้าอาคารเรียน",
       "Crew, teachers and students holding a Panasonic Energy Battery Class banner in front of a school building",
@@ -180,7 +181,7 @@ export const works = (t: Say): Work[] => [
     client: "Blackmores",
     title: t("ทีมประจำจุดขาย Blackmores", "Blackmores in-store team"),
     place: "Makro Happitat",
-    date: t("17–22 พฤศจิกายน 2569", "17–22 November 2026"),
+    days: ["2026-11-17", "2026-11-22"],
     alt: t(
       "พนักงานหลังเคาน์เตอร์ Blackmores Fizzers ที่ Makro Happitat",
       "Staff member behind the Blackmores Fizzers counter at Makro Happitat",
@@ -198,7 +199,7 @@ export const works = (t: Say): Work[] => [
     client: "Pantum",
     title: t("Pantum ที่ OFM Central WestGate", "Pantum at OFM Central WestGate"),
     place: "OFM Central WestGate",
-    date: t("10–11 ตุลาคม 2569", "10–11 October 2026"),
+    days: ["2026-10-10", "2026-10-11"],
     alt: t(
       "MC ในชุดสีแดงยิ้มและผายมือแนะนำเครื่องพิมพ์ Pantum ในร้าน OFM",
       "A smiling MC in a red dress showing Pantum printers in an OFM store",
@@ -216,7 +217,7 @@ export const works = (t: Say): Work[] => [
     client: "IRIS OHYAMA",
     title: "Spark Your Move",
     place: "Bardo One Bangkok",
-    date: t("17 ตุลาคม 2569", "17 October 2026"),
+    days: ["2026-10-17"],
     alt: t(
       "ห้าคนถือขวดน้ำแร่หน้ารถเข็น Spark Your Move ที่ Bardo One Bangkok",
       "Five people holding bottles of mineral water by the Spark Your Move cart at Bardo One Bangkok",
@@ -234,7 +235,7 @@ export const works = (t: Say): Work[] => [
     client: "SCGP",
     title: t("ทีมขาย Fest ที่ Makro 9 สาขา", "Fest sales team at 9 Makro stores"),
     place: t("Makro 9 สาขา", "9 Makro stores"),
-    date: t("17–21 ธันวาคม 2569", "17–21 December 2026"),
+    days: ["2026-12-17", "2026-12-21"],
     alt: t(
       "ภาพรวมพนักงานขายห้าคน แต่ละคนถือสินค้า Fest หน้าชั้นวางใน Makro",
       "Five photos side by side, each of a sales team member holding Fest products at a Makro shelf",
@@ -252,7 +253,7 @@ export const works = (t: Say): Work[] => [
     client: "Blackmores",
     title: t("Blackmores Lucky Draw รอบ 1", "Blackmores Lucky Draw, round 1"),
     place: "",
-    date: t("6 พฤศจิกายน 2569", "6 November 2026"),
+    days: ["2026-11-06"],
     alt: t("สามคนยืนถือถุงของขวัญหลังกล่องชิ้นส่วนของ Blackmores", "Three people with a gift bag behind a Blackmores entry box"),
     text: t(
       "กิจกรรมจับแจกรางวัล Blackmores Fizzers รอบ 1 วันที่ 6 พฤศจิกายน 2569 ในงานมีกล่องชิ้นส่วน จอแสดงผล ป้ายสินค้า และโต๊ะของรางวัล",
@@ -267,7 +268,7 @@ export const works = (t: Say): Work[] => [
     client: "IRIS OHYAMA",
     title: t("IRIS OHYAMA ที่ Watsons Central Pinklao", "IRIS OHYAMA at Watsons Central Pinklao"),
     place: "Watsons Central Pinklao",
-    date: t("6–8 พฤศจิกายน 2569", "6–8 November 2026"),
+    days: ["2026-11-06", "2026-11-08"],
     alt: t(
       "พนักงานขายถือทิชชูเปียก IRIS OHYAMA ข้างบูธสินค้า",
       "A sales team member holding IRIS OHYAMA wet wipes beside the product booth",
@@ -285,7 +286,7 @@ export const works = (t: Say): Work[] => [
     client: "IRIS OHYAMA",
     title: t("Crystal Spark ที่มหาวิทยาลัยหอการค้าไทย", "Crystal Spark at UTCC"),
     place: t("มหาวิทยาลัยหอการค้าไทย", "University of the Thai Chamber of Commerce"),
-    date: t("28 ตุลาคม 2569", "28 October 2026"),
+    days: ["2026-10-28"],
     alt: t(
       "ทีมงานสองคนถือป้ายสินค้าข้างรถเข็นและถังแช่น้ำแร่ Crystal Spark",
       "Two team members holding signs beside a Crystal Spark cart and ice chest",
@@ -303,7 +304,7 @@ export const works = (t: Say): Work[] => [
     client: "Blackmores",
     title: t("Blackmores FiZZERS Roadshow", "Blackmores FiZZERS Roadshow"),
     place: "",
-    date: t("9–11 ตุลาคม 2569", "9–11 October 2026"),
+    days: ["2026-10-09", "2026-10-11"],
     alt: t(
       "ภาพรวมทีมงานสี่คน แต่ละคนยืนที่บูธ Blackmores FiZZERS ในร้านค้า",
       "Four photos side by side, each of a team member at a Blackmores FiZZERS booth in a store",
@@ -321,7 +322,7 @@ export const works = (t: Say): Work[] => [
     client: "Pantum",
     title: t("Pantum ที่ OFM Fashion Island", "Pantum at OFM Fashion Island"),
     place: "OFM Fashion Island",
-    date: t("18–20 กันยายน 2569", "18–20 September 2026"),
+    days: ["2026-09-18", "2026-09-20"],
     alt: t(
       "MC ในชุดสีแดงผายมือไปที่เครื่องพิมพ์ Pantum ในร้าน OFM",
       "An MC in a red dress showing Pantum printers in an OFM store",
@@ -339,7 +340,7 @@ export const works = (t: Say): Work[] => [
     client: "Quantum x Commvault",
     title: t("MC สองภาษา งาน Quantum x Commvault", "Bilingual MC for Quantum x Commvault"),
     place: "",
-    date: t("15 กันยายน 2569", "15 September 2026"),
+    days: ["2026-09-15"],
     alt: t("MC ในชุดสูทสีขาวพูดบนเวทีหน้าจอ Quantum", "An MC in a white suit speaking in front of a Quantum screen"),
     text: t(
       "MIC ดูแล MC สองภาษาและเขียนสคริปต์สำหรับงาน Quantum x Commvault วันที่ 15 กันยายน 2569",
@@ -354,7 +355,7 @@ export const works = (t: Say): Work[] => [
     client: "Pantum",
     title: t("Pantum ที่ OFM Central Rama 2", "Pantum at OFM Central Rama 2"),
     place: "OFM Central Rama 2",
-    date: t("11–13 กันยายน 2569", "11–13 September 2026"),
+    days: ["2026-09-11", "2026-09-13"],
     alt: t(
       "พนักงานในชุดสีแดงผายมือแนะนำเครื่องพิมพ์ Pantum ในร้าน OFM",
       "A presenter in a red dress showing Pantum printers in an OFM store",
@@ -372,7 +373,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange ร้อยเอ็ด", "Battery Exchange Roi Et"),
     place: t("อำเภอเมืองสรวง จังหวัดร้อยเอ็ด", "Mueang Suang, Roi Et"),
-    date: t("11 ตุลาคม 2569", "11 October 2026"),
+    days: ["2026-10-11"],
     alt: t(
       "ผู้ร่วมกิจกรรมยิ้มและถือของที่ระลึกหน้าเต็นท์ Panasonic มีทีมงานชูมืออยู่ด้านหลัง",
       "Smiling participants holding souvenirs in front of a Panasonic tent, with a crew member cheering behind",
@@ -390,7 +391,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange พิษณุโลก", "Battery Exchange Phitsanulok"),
     place: t("อำเภอบางกระทุ่ม จังหวัดพิษณุโลก", "Bang Krathum, Phitsanulok"),
-    date: t("11 พฤศจิกายน 2569", "11 November 2026"),
+    days: ["2026-11-11"],
     alt: t(
       "ทีมงานและผู้ร่วมกิจกรรม 6 คนยิ้มและยกนิ้วหน้าเต็นท์ Panasonic",
       "Six crew members and participants smiling with thumbs up in front of Panasonic tents",
@@ -408,7 +409,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange น่าน", "Battery Exchange Nan"),
     place: t("อำเภอเวียงสา จังหวัดน่าน", "Wiang Sa, Nan"),
-    date: t("13 พฤศจิกายน 2569", "13 November 2026"),
+    days: ["2026-11-13"],
     alt: t(
       "ทีมงาน 6 คนในเสื้อ Panasonic ยืนที่โต๊ะถ่านไฟฉายใต้เต็นท์กิจกรรม",
       "Six crew members in Panasonic shirts at a battery table under an activity tent",
@@ -426,7 +427,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange เชียงราย", "Battery Exchange Chiang Rai"),
     place: t("อำเภอแม่จัน จังหวัดเชียงราย", "Mae Chan, Chiang Rai"),
-    date: t("16 พฤศจิกายน 2569", "16 November 2026"),
+    days: ["2026-11-16"],
     alt: t(
       "ทีมงานและนักเรียนยกนิ้วและถือป้าย Battery Class ของ Panasonic Energy",
       "Crew and students with thumbs up holding a Panasonic Energy Battery Class banner",
@@ -444,7 +445,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange บุรีรัมย์", "Battery Exchange Buri Ram"),
     place: t("อำเภอหนองกี่ จังหวัดบุรีรัมย์", "Nong Ki, Buri Ram"),
-    date: t("14 สิงหาคม 2569", "14 August 2026"),
+    days: ["2026-08-14"],
     alt: t(
       "ทีมงานและนักเรียนยืนหน้าเวทีพร้อมป้าย Battery Class ของ Panasonic Energy",
       "Crew and students in front of a stage with a Panasonic Energy Battery Class banner",
@@ -462,7 +463,7 @@ export const works = (t: Say): Work[] => [
     client: "IRIS OHYAMA",
     title: t("Crystal Spark ที่ Tsuruha The Street Ratchada", "Crystal Spark at Tsuruha The Street Ratchada"),
     place: "Tsuruha The Street Ratchada",
-    date: t("11–13 สิงหาคม 2569", "11–13 August 2026"),
+    days: ["2026-08-11", "2026-08-13"],
     alt: t(
       "พนักงานในผ้ากันเปื้อนสีแดงถือขวดน้ำแร่ Crystal Spark ข้างบูธในร้าน Tsuruha",
       "A team member in a red apron holding a bottle of Crystal Spark beside the booth in a Tsuruha store",
@@ -480,7 +481,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange อุดรธานี", "Battery Exchange Udon Thani"),
     place: t("อำเภอบ้านดุง จังหวัดอุดรธานี", "Ban Dung, Udon Thani"),
-    date: t("16 ตุลาคม 2569", "16 October 2026"),
+    days: ["2026-10-16"],
     alt: t(
       "ทีมงานและเด็กๆ ถือป้าย Battery Class ของ Panasonic Energy หน้าเต็นท์กิจกรรม",
       "Crew and children holding a Panasonic Energy Battery Class banner in front of an activity tent",
@@ -498,7 +499,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange กระบี่", "Battery Exchange Krabi"),
     place: t("อำเภอเหนือคลอง จังหวัดกระบี่", "Nuea Khlong, Krabi"),
-    date: t("15 กันยายน 2569", "15 September 2026"),
+    days: ["2026-09-15"],
     alt: t(
       "เด็กๆ ถือเสื้อที่ระลึกหน้าเต็นท์ Panasonic โดยมีทีมงาน 3 คนยิ้มอยู่ด้านหลัง",
       "Children holding souvenir T-shirts in front of a Panasonic tent, with three smiling crew members behind",
@@ -516,7 +517,7 @@ export const works = (t: Say): Work[] => [
     client: "Panasonic Energy",
     title: t("Battery Exchange ราชบุรี", "Battery Exchange Ratchaburi"),
     place: t("อำเภอปากท่อ จังหวัดราชบุรี", "Pak Tho, Ratchaburi"),
-    date: t("10 กันยายน 2569", "10 September 2026"),
+    days: ["2026-09-10"],
     alt: t(
       "ทีมงานและผู้ร่วมกิจกรรมมอบของที่ระลึกหน้าเต็นท์ Panasonic",
       "Crew and participants handing over souvenirs in front of Panasonic tents",
@@ -534,7 +535,7 @@ export const works = (t: Say): Work[] => [
     client: "Pantum",
     title: t("Pantum ที่ OFM Seacon Srinakarin", "Pantum at OFM Seacon Srinakarin"),
     place: "OFM Seacon Srinakarin",
-    date: t("8–10 กันยายน 2569", "8–10 September 2026"),
+    days: ["2026-09-08", "2026-09-10"],
     alt: t(
       "MC ในชุดสีแดงยิ้มและถือไมค์ข้างเครื่องพิมพ์ Pantum ในร้าน OFM",
       "A smiling MC in a red dress with a microphone beside Pantum printers in an OFM store",
@@ -552,7 +553,7 @@ export const works = (t: Say): Work[] => [
     client: "Brother",
     title: t("ทีมเก็บแบบสอบถาม Brother ที่ TEMCA M&E Expo", "Brother survey team at TEMCA M&E Expo"),
     place: t("สวนนงนุชพัทยา", "Nongnooch Garden Pattaya"),
-    date: t("21–22 สิงหาคม 2569", "21–22 August 2026"),
+    days: ["2026-08-21", "2026-08-22"],
     alt: t(
       "พนักงานเก็บแบบสอบถามยิ้มและถือป้าย QR ระหว่างผู้เข้าชมงาน 2 คนหน้าบูธ Brother",
       "A smiling survey team member holding a QR sign between two visitors at the Brother booth",
@@ -570,7 +571,7 @@ export const works = (t: Say): Work[] => [
     client: "",
     title: t("ทีมลงทะเบียน The Nakarat Awards 2026", "Registration team for The Nakarat Awards 2026"),
     place: t("โรงละครอักษรา คิง\u00a0เพา\u2060เวอร์ รางน้ำ", "Aksra Theatre, King Power Rangnam"),
-    date: t("9 สิงหาคม 2569", "9 August 2026"),
+    days: ["2026-08-09"],
     alt: t(
       "ทีมลงทะเบียนในชุดสีดำยืนเรียงแถวบนเวทีหน้าจอ The Nakarat Awards 2026",
       "The registration team in black lined up on stage in front of The Nakarat Awards 2026 screen",
