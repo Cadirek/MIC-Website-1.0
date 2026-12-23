@@ -17,7 +17,7 @@ import { Thai, phrases } from "@/lib/thai";
 import { stats } from "@/content/company";
 import { steps, flow, jobPerks } from "@/content/home";
 import { services } from "@/content/outsourcing";
-import { works } from "@/content/works";
+import { workKinds, works } from "@/content/works";
 import { posts } from "@/content/posts";
 import { UNIT_CHIP } from "@/content/types";
 
@@ -426,6 +426,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 {t("ผลงานล่าสุด", "Recent work")}
               </h3>
             }
+            kinds={workKinds(t)}
             items={works(t).map((work) => ({
               id: work.id,
               kind: work.kind,

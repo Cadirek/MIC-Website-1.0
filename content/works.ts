@@ -1,4 +1,4 @@
-import type { EventDays } from "@/lib/event-date";
+import { byNewest, type EventDays } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
 import type { Unit } from "./types";
 
@@ -10,7 +10,7 @@ export type Work = {
   client: string;
   title: string;
   place: string;
-  /** Days of the event. They also set the order of the home page banner. Leave out when MIC has not supplied them. */
+  /** Days of the event. They also set the order of the works and of the home page banner. Leave out when MIC has not supplied them. */
   days?: EventDays;
   alt: string;
   text: string;
@@ -18,7 +18,8 @@ export type Work = {
   position?: string;
 };
 
-export const works = (t: Say): Work[] => [
+/** Add a new work at the end. Its days decide where visitors see it. */
+const list = (t: Say): Work[] => [
   {
     id: "fest",
     unit: "events",
@@ -584,5 +585,9 @@ export const works = (t: Say): Work[] => [
   },
 ];
 
+/** All works, from the newest event to the oldest. Works without days come last. */
+export const works = (t: Say) => list(t).sort((a, b) => byNewest(a.days, b.days));
+/** The types of work, for the filter buttons. In the order of the list above, so the buttons stay in place when a work is added. */
+export const workKinds = (t: Say) => [...new Set(list(t).map((work) => work.kind))];
 export const WORK_IDS = works((th) => th).map((work) => work.id);
 export const findWork = (t: Say, id: string) => works(t).find((work) => work.id === id);

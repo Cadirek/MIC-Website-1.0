@@ -5,7 +5,7 @@ import { Icon } from "@/components/icon";
 import { WorkCard } from "@/components/cards";
 import { WorksPage } from "@/components/filter-list";
 import { Thai } from "@/lib/thai";
-import { works } from "@/content/works";
+import { workKinds, works } from "@/content/works";
 
 export const worksMeta = (lang: Lang) => {
   const t = say(lang);
@@ -47,6 +47,7 @@ export function WorksIndex({ lang }: { lang: Lang }) {
               </p>
             </Thai>
           }
+          kinds={workKinds(t)}
           items={works(t).map((work, i) => ({
             id: work.id,
             kind: work.kind,

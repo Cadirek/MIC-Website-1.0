@@ -43,9 +43,9 @@ const Cards = ({ items }: { items: Item[] }) => items.map((item) => <Keyed key={
 const Keyed = ({ children }: { children: ReactNode }) => children;
 
 /** Filter buttons beside a heading, with the cards below (home page). */
-export function WorksWithHeading({ heading, items }: { heading: ReactNode; items: Item[] }) {
+export function WorksWithHeading({ heading, items, kinds }: { heading: ReactNode; items: Item[]; kinds: string[] }) {
   const t = useSay();
-  const { kind, setKind, kinds, shown } = useKinds(items);
+  const { kind, setKind, shown } = useKinds(items);
   return (
     <>
       <div className="wh">
@@ -60,9 +60,9 @@ export function WorksWithHeading({ heading, items }: { heading: ReactNode; items
 }
 
 /** Page header with filter buttons, then a grid whose first card is larger (works page). */
-export function WorksPage({ header, items }: { header: ReactNode; items: Item[] }) {
+export function WorksPage({ header, items, kinds }: { header: ReactNode; items: Item[]; kinds: string[] }) {
   const t = useSay();
-  const { kind, setKind, kinds, shown } = useKinds(items);
+  const { kind, setKind, shown } = useKinds(items);
   return (
     <>
       <section className="ph cen filtered">
