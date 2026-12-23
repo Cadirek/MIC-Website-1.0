@@ -21,10 +21,13 @@ type Slide = {
   button?: string;
 };
 
+/** How many slides the banner shows. */
+const SHOWN = 10;
+
 /**
  * The slides of the home page banner. To add one, put it at the top of this list.
- * Visitors see them from the newest event to the oldest, by the days in content/works.ts. Events of the same days
- * keep the order of this list, and slides that show no work come last.
+ * Visitors see the newest events only, from the newest to the oldest, by the days in content/works.ts. Events of the
+ * same days keep the order of this list. Slides that show no work come last, so they show only when works are few.
  */
 const slides = (t: Say): Slide[] => [
   {
@@ -996,7 +999,9 @@ const slides = (t: Say): Slide[] => [
 
 export function HomeBanner({ t }: { t: Say }) {
   const days = new Map(works(t).map((work) => [`/works/${work.id}`, work.days]));
-  const list = slides(t).sort((a, b) => byNewest(days.get(a.href), days.get(b.href)));
+  const list = slides(t)
+    .sort((a, b) => byNewest(days.get(a.href), days.get(b.href)))
+    .slice(0, SHOWN);
   return (
     <>
       {/* The slides change with every new work, so the main heading of the page stands apart from them. */}
