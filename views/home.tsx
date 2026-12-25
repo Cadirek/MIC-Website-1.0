@@ -10,7 +10,7 @@ import { CountUp } from "@/components/count-up";
 import { WorkCard, PostCard } from "@/components/cards";
 import { WorksWithHeading } from "@/components/filter-list";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
-import { JobSearch } from "@/components/jobs";
+import { JobSearch, LineLink } from "@/components/jobs";
 import { ContactSection } from "@/components/forms/contact-section";
 import { GoalTiles } from "@/components/goal-tiles";
 import { Thai, phrases } from "@/lib/thai";
@@ -359,15 +359,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                     <Link className="btn b-pri" href="/careers">
                       {t("ดูตำแหน่งงานทั้งหมด", "See all positions")}
                     </Link>
-                    <Soon
-                      className="btn b-line"
-                      message={t(
-                        "ยังไม่ได้ใส่ลิงก์ LINE Official Account",
-                        "The LINE Official Account link has not been added yet",
-                      )}
-                    >
-                      {t("สมัครผ่าน LINE", "Apply on LINE")}
-                    </Soon>
+                    <LineLink>{t("สมัครผ่าน LINE", "Apply on LINE")}</LineLink>
                   </div>
                 </div>
                 <div className="frame">
@@ -575,7 +567,6 @@ export function HomePage({ lang }: { lang: Lang }) {
           <div className="cgrid">
             <div>
               <JobSearch />
-              <p className="small">{t("ตำแหน่งตัวอย่างสำหรับต้นแบบ", "Sample positions for the prototype")}</p>
             </div>
             <aside className="join on">
               <h3>{t("ไม่เจอตำแหน่งที่ใช่", "Can’t find the right position?")}</h3>
@@ -591,15 +582,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   </>,
                 )}
               </p>
-              <Soon
-                className="btn b-line"
-                message={t(
-                  "ยังไม่ได้ใส่ลิงก์ LINE Official Account",
-                  "The LINE Official Account link has not been added yet",
-                )}
-              >
-                {t("สมัครผ่าน LINE", "Apply on LINE")}
-              </Soon>
+              <LineLink>{t("สมัครผ่าน LINE", "Apply on LINE")}</LineLink>
               <Link className="btn b-glass" href="/careers#event-staff">
                 {t("ลงทะเบียนทีมงานอีเวนต์", "Register as event crew")}
               </Link>

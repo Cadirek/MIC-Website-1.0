@@ -52,7 +52,7 @@ const FORMS: Record<string, { title: string; fields: Record<string, string> }> =
   },
   job: {
     title: "ใบสมัครงาน",
-    fields: { name: "ชื่อ", phone: "เบอร์โทร", line: "LINE ID", job: "ตำแหน่ง", start: "เริ่มงานได้" },
+    fields: { name: "ชื่อ", phone: "เบอร์โทร", line: "LINE ID", job: "ตำแหน่ง", area: "พื้นที่ที่สะดวก", start: "เริ่มงานได้" },
   },
   crew: {
     title: "ลงทะเบียนทีมงานอีเวนต์",
@@ -101,7 +101,7 @@ async function takeForm(request: Request, env: Env): Promise<Response> {
   const answer = (name: string) =>
     data
       .getAll(name)
-      .filter((value) => typeof value === "string")
+      .filter((value) => typeof value === "string" && value.trim())
       .join(", ")
       .trim()
       .slice(0, MAX_TEXT);

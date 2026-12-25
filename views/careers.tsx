@@ -1,16 +1,12 @@
 import { say, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
-import { Link } from "@/components/link";
-import { Icon } from "@/components/icon";
-import { Photo } from "@/components/media";
-import { Soon } from "@/components/soon";
-import { Ticks, FaqList, MiniSteps, Chips } from "@/components/ui";
+import { FaqList, MiniSteps, Chips } from "@/components/ui";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
-import { JobBoard } from "@/components/jobs";
+import { JobBoard, LineLink } from "@/components/jobs";
 import { CheckedForm } from "@/components/forms/checked-form";
 import { FillFromLink } from "@/components/forms/fill-from-link";
+import { StartWhen } from "@/components/forms/start-when";
 import { Thai, plain } from "@/lib/thai";
-import { jobPerks } from "@/content/home";
 import { jobs, applySteps, eventStaffRoles, eventStaffDays, careersFaq } from "@/content/jobs";
 
 export const careersMeta = (lang: Lang) => {
@@ -32,76 +28,20 @@ export function CareersPage({ lang }: { lang: Lang }) {
   return (
     <Thai>
       <div className="inner">
-        <section className="ph">
-          <div className="wrap split">
-            <div>
-              <p className="eb">Work With Us</p>
-              <h1>
-                {t(
-                  <>
-                    หางานที่ใช่ <span className="g nw">กับ MIC</span>
-                  </>,
-                  <>
-                    Find the right job <span className="g">with MIC</span>
-                  </>,
-                )}
-              </h1>
-              <p className="lead">
-                {t(
-                  <>
-                    งานขายหน้าร้าน งานสำนักงาน คลังสินค้า และงานอีเวนต์ <span className="nw">มีทั้งงานประจำและรายวัน</span>
-                  </>,
-                  <>In-store sales, office, warehouse and event jobs, both permanent and daily</>,
-                )}
-              </p>
-              <Ticks items={jobPerks(t)} />
-              <div className="row">
-                <Link className="btn b-pri" href="/careers#jobs">
-                  {t("ดูตำแหน่งงาน", "See open positions")}
-                  <Icon name="arrow" />
-                </Link>
-                <Link className="btn b-glass" href="/careers#event-staff">
-                  {t("ลงทะเบียนทีมงานอีเวนต์", "Register as event crew")}
-                </Link>
-              </div>
-            </div>
-            <div className="mos">
-              <figure className="pic">
-                <Photo
-                  first
-                  name="iris"
-                  alt={t("ทีมงานถ่ายรูปรวมหน้าบูธในงานกิจกรรม", "The team in a group photo in front of a booth at an event")}
-                />
-              </figure>
-              <figure className="pic">
-                <Photo name="brother" alt={t("MC แนะนำสินค้าในร้าน", "An MC presenting products in a store")} />
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" id="jobs" aria-labelledby="c-jb">
+        <section className="ph" id="jobs">
           <div className="wrap">
-            <div className="hl">
-              <p className="eb">Open Positions</p>
-              <h2 className="t" id="c-jb">
-                {t(
-                  <>
-                    ตำแหน่ง<span className="g nw">ที่เปิดรับ</span>
-                  </>,
-                  <>
-                    Open <span className="g">positions</span>
-                  </>,
-                )}
-              </h2>
-            </div>
-            <JobBoard />
-            <p className="small">
+            <p className="eb">Work With Us</p>
+            <h1>
               {t(
-                "ตำแหน่งตัวอย่างสำหรับต้นแบบ ยังไม่ใช่ประกาศรับสมัครจริง",
-                "Sample positions for the prototype, not real job openings",
+                <>
+                  หางานที่ใช่ <span className="g nw">กับ MIC</span>
+                </>,
+                <>
+                  Find the right job <span className="g">with MIC</span>
+                </>,
               )}
-            </p>
+            </h1>
+            <JobBoard />
           </div>
         </section>
 
@@ -123,15 +63,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
                 </h2>
                 <MiniSteps items={applySteps(t)} />
                 <div className="row">
-                  <Soon
-                    className="btn b-line"
-                    message={t(
-                      "ยังไม่ได้ใส่ลิงก์ LINE Official Account",
-                      "The LINE Official Account link has not been added yet",
-                    )}
-                  >
-                    {t("สมัครผ่าน LINE", "Apply on LINE")}
-                  </Soon>
+                  <LineLink>{t("สมัครผ่าน LINE", "Apply on LINE")}</LineLink>
                 </div>
               </div>
               <div>
@@ -148,8 +80,8 @@ export function CareersPage({ lang }: { lang: Lang }) {
                         "Please allow us to store your details to review your application",
                       )}
                       done={t(
-                        "ได้รับใบสมัครแล้ว ทีม HR จะติดต่อกลับทางเบอร์โทรที่ให้ไว้",
-                        "We have your application. Our HR team will call you back on the number you gave.",
+                        "ได้รับใบสมัครแล้ว ถ้าผ่านการคัดเลือก เราจะติดต่อกลับทางเบอร์โทรที่ให้ไว้",
+                        "We have your application. If you are selected, we will call you on the number you gave.",
                       )}
                     >
                       <FillFromLink names={JOB_FROM_LINK} />
@@ -201,15 +133,12 @@ export function CareersPage({ lang }: { lang: Lang }) {
                         <input name="line" type="text" />
                       </label>
                       <label>
-                        {t("เริ่มงานได้เมื่อไร", "When can you start?")}
-                        <input
-                          name="start"
-                          type="text"
-                          placeholder={t("เช่น ทันที หรือต้นเดือนหน้า", "e.g. immediately, or early next month")}
-                        />
+                        {t("พื้นที่ที่สะดวกทำงาน", "Areas you can work in")}
+                        <input name="area" type="text" placeholder={t("เช่น กรุงเทพฯ ชลบุรี", "e.g. Bangkok, Chonburi")} />
                       </label>
+                      <StartWhen />
                       <label className="full">
-                        {t("เรซูเม่ (ถ้ามี ไม่เกิน 5 MB)", "Résumé (optional, up to 5 MB)")}
+                        {t("เรซูเม่หรือประวัติการทำงาน (ถ้ามี ไม่เกิน 5 MB)", "Résumé (optional, up to 5 MB)")}
                         <input name="file" type="file" accept=".pdf,.doc,.docx,.jpg,.png" />
                         {t(
                           <>

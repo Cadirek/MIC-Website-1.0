@@ -7,6 +7,7 @@ import { COMPANY } from "@/content/company";
 import { LANGS, localPath, plainPath, type Say } from "@/lib/lang";
 import { Icon } from "./icon";
 import { useLang, useSay } from "./lang";
+import { LineLink } from "./jobs";
 import { Link } from "./link";
 import { Soon } from "./soon";
 import { ThemeToggle } from "./theme-toggle";
@@ -221,12 +222,16 @@ export function MobileBar() {
       : [t("ขอใบเสนอราคา", "Get a quote"), contactLink(pathname)];
   return (
     <div className="mbar" role="group" aria-label={t("ติดต่อด่วน", "Quick contact")}>
-      <Soon
-        className="btn b-line"
-        message={t("ยังไม่ได้ใส่ลิงก์ LINE Official Account", "The LINE Official Account link has not been added yet")}
-      >
-        LINE
-      </Soon>
+      {pathname.startsWith("/careers") ? (
+        <LineLink>LINE</LineLink>
+      ) : (
+        <Soon
+          className="btn b-line"
+          message={t("ยังไม่ได้ใส่ลิงก์ LINE Official Account", "The LINE Official Account link has not been added yet")}
+        >
+          LINE
+        </Soon>
+      )}
       <a className="btn b-glass" href={COMPANY.phoneHref}>
         {t("โทร", "Call")}
       </a>

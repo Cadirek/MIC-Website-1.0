@@ -1,118 +1,52 @@
 import type { Say } from "@/lib/lang";
+import { hours } from "./company";
 import type { Faq } from "./types";
 
-/* Sample positions. Replace with real openings before launch. */
+/** Where applicants can write to MIC and send their résumé. */
+export const JOB_LINE = { id: "hellotaste", href: "https://line.me/ti/p/~hellotaste" };
+
+/** An open position. The page shows only what MIC has announced. */
 export type Job = {
   id: string;
   title: string;
+  /** What the job is about, in one line. */
+  summary: string;
+  /** Province or region, for the area filter. */
   area: string;
+  place: string;
   type: string;
   pay: string;
+  hours: string;
+  urgent?: boolean;
   duties: string[];
   needs: string[];
 };
 
+/** Newest first. Take a position out when it is filled. */
 export const jobs = (t: Say): Job[] => [
   {
-    id: "pc",
-    title: t("พนักงานขาย (PC) [ประจำห้างสรรพสินค้า]", "Sales staff (PC), department store"),
-    area: t("กรุงเทพฯ และปริมณฑล", "Bangkok and vicinity"),
+    id: "customer-service",
+    title: "Customer Service",
+    summary: t("งานเอกสาร ประสานงาน และสนับสนุนทีมขาย", "Documents, coordination and sales support"),
+    area: t("กรุงเทพฯ", "Bangkok"),
+    place: t("เขตสะพานสูง กรุงเทพฯ", "Saphan Sung, Bangkok"),
     type: t("งานประจำ", "Permanent"),
-    pay: "",
+    pay: t("20,000 บาท / เดือน", "20,000 baht / month"),
+    hours: hours(t),
     duties: [
-      t("แนะนำและสาธิตสินค้าให้ลูกค้า", "Present and demonstrate products to customers"),
-      t("จัดเรียงสินค้าและเช็กสต็อก", "Arrange products and check stock"),
-      t("ส่งรายงานยอดขายประจำวัน", "Send daily sales reports"),
+      t("ดูแลงานเอกสาร", "Look after documents"),
+      t(
+        "ติดต่อประสานงานกับ Supplier และบุคคลทั้งภายในและภายนอก",
+        "Coordinate with suppliers and people inside and outside the company",
+      ),
+      t("หาข้อมูลสนับสนุนการทำงานตามที่ฝ่ายขายร้องขอ", "Find information the sales team asks for"),
     ],
     needs: [
-      t("ยืนทำงานและเข้ากะได้", "Able to stand for long periods and work shifts"),
-      t("ชอบพูดคุยกับลูกค้า", "Enjoys talking with customers"),
-      t("มีประสบการณ์ขายจะพิจารณาเป็นพิเศษ", "Sales experience is an advantage"),
-    ],
-  },
-  {
-    id: "admin",
-    title: t("เจ้าหน้าที่ธุรการ", "Administrative officer"),
-    area: t("ชลบุรีและ EEC", "Chonburi and the EEC"),
-    type: t("สัญญาจ้าง 1 ปี", "1-year contract"),
-    pay: "",
-    duties: [
-      t("จัดทำและจัดเก็บเอกสาร", "Prepare and file documents"),
-      t("ประสานงานกับฝ่ายต่างๆ และผู้รับจ้าง", "Coordinate with other departments and contractors"),
-      t("บันทึกข้อมูลใน Excel", "Enter data in Excel"),
-    ],
-    needs: [
-      t("ใช้ Excel และ Word ได้", "Able to use Excel and Word"),
-      t("ละเอียดและตรงเวลา", "Careful and punctual"),
-      t("เดินทางในพื้นที่ชลบุรีได้", "Able to travel in the Chonburi area"),
-    ],
-  },
-  {
-    id: "warehouse",
-    title: t("พนักงานคลังสินค้า", "Warehouse staff"),
-    area: t("กรุงเทพฯ และปริมณฑล", "Bangkok and vicinity"),
-    type: t("งานประจำ", "Permanent"),
-    pay: "",
-    duties: [
-      t("รับ จัดเก็บ และเบิกจ่ายสินค้า", "Receive, store and issue goods"),
-      t("แพ็กสินค้าตามใบสั่ง", "Pack goods to order"),
-      t("นับสต็อกตามรอบ", "Count stock on schedule"),
-    ],
-    needs: [
-      t("ยกของและทำงานเป็นกะได้", "Able to lift goods and work shifts"),
-      t("ทำตามกฎความปลอดภัย", "Follows safety rules"),
-      t("ขับรถโฟล์คลิฟต์ได้จะพิจารณาเป็นพิเศษ", "Able to drive a forklift is an advantage"),
-    ],
-  },
-  {
-    id: "ba",
-    title: "Beauty Advisor (BA)",
-    area: t("ภาคเหนือ", "Northern Thailand"),
-    type: t("งานประจำ", "Permanent"),
-    pay: "",
-    duties: [
-      t("แนะนำสกินแคร์และเครื่องสำอาง", "Advise on skincare and cosmetics"),
-      t("แต่งหน้าสาธิตที่เคาน์เตอร์", "Demonstrate make-up at the counter"),
-      t("ดูแลเคาน์เตอร์และสต็อก", "Look after the counter and stock"),
-    ],
-    needs: [
-      t("สนใจเรื่องความงาม พร้อมเรียนรู้สินค้า", "Interested in beauty and ready to learn the products"),
-      t("ทำงานวันเสาร์และอาทิตย์ได้", "Able to work on Saturdays and Sundays"),
-      t("สื่อสารกับลูกค้าได้ดี", "Communicates well with customers"),
-    ],
-  },
-  {
-    id: "event-crew",
-    title: t("Staff งานอีเวนต์", "Event crew"),
-    area: t("กรุงเทพฯ และปริมณฑล", "Bangkok and vicinity"),
-    type: t("รายวัน", "Daily"),
-    pay: "",
-    duties: [
-      t("ต้อนรับและลงทะเบียนผู้ร่วมงาน", "Welcome and register attendees"),
-      t("ดูแลบูธหรือจุดกิจกรรม", "Look after a booth or activity area"),
-      t("ช่วยเตรียมและเก็บงาน", "Help with set-up and clean-up"),
-    ],
-    needs: [
-      t("อายุ 18 ปีขึ้นไป", "Aged 18 or over"),
-      t("ยืนทำงานได้นาน", "Able to stand for long periods"),
-      t("มาตรงเวลา", "Punctual"),
-    ],
-  },
-  {
-    id: "mc",
-    title: t("พิธีกรงานอีเวนต์ (MC)", "Event MC"),
-    area: t("ทั่วประเทศ", "Nationwide"),
-    type: t("รายครั้ง", "Per event"),
-    pay: "",
-    duties: [
-      t("ดำเนินรายการตามคิวงาน", "Host the event following the running order"),
-      t("ชวนคนร่วมกิจกรรมหน้าบูธ", "Invite people to join booth activities"),
-      t("ซ้อมสคริปต์กับทีมก่อนงาน", "Rehearse the script with the team before the event"),
-    ],
-    needs: [
-      t("พูดชัดและแก้สถานการณ์ได้", "Speaks clearly and handles the unexpected"),
-      t("มีคลิปผลงานให้ดู", "Has video clips of past work"),
-      t("เดินทางต่างจังหวัดได้", "Able to travel to other provinces"),
+      t("เพศชาย อายุไม่เกิน 35 ปี", "Male, aged 35 or under"),
+      t("มีรถมอเตอร์ไซค์ส่วนตัว", "Has own motorcycle"),
+      t("ใช้ MS Office ได้เป็นอย่างดี", "Good command of MS Office"),
+      t("มีประสบการณ์ทำอีเวนต์ไม่น้อยกว่า 2 ปี", "At least 2 years of event experience"),
+      t("มีความรับผิดชอบ", "Responsible"),
     ],
   },
 ];
@@ -124,7 +58,10 @@ export const applySteps = (t: Say) => [
   },
   {
     title: t("ทีม HR ติดต่อกลับ", "HR contacts you"),
-    text: t("นัดสัมภาษณ์ทางโทรศัพท์หรือที่สำนักงาน", "To arrange an interview by phone or at the office"),
+    text: t(
+      "ถ้าผ่านการคัดเลือก เราจะนัดสัมภาษณ์ทางโทรศัพท์หรือที่สำนักงาน",
+      "If you are selected, we arrange an interview by phone or at the office",
+    ),
   },
   {
     title: t("เซ็นสัญญาและปฐมนิเทศ", "Contract and orientation"),
@@ -162,8 +99,8 @@ export const careersFaq = (t: Say): Faq[] => [
   {
     question: t("สมัครแล้วรู้ผลเมื่อไร", "When will I hear back?"),
     answer: t(
-      "ทีม HR ติดต่อกลับภายใน X วันทำการ ถ้ายังไม่มีงานที่ตรง เราจะเก็บประวัติไว้ตามเวลาที่คุณยินยอม",
-      "Our HR team replies within X working days. If there is no suitable job yet, we keep your details for as long as you allow.",
+      "เราติดต่อกลับผู้ที่ผ่านการคัดเลือก ถ้ายังไม่มีงานที่ตรง เราจะเก็บประวัติไว้ตามเวลาที่คุณยินยอม",
+      "We contact applicants who are selected. If there is no suitable job yet, we keep your details for as long as you allow.",
     ),
   },
   {
