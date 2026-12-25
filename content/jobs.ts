@@ -1,5 +1,7 @@
+import type { EventDays } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
-import { hours } from "./company";
+import type { ShowPhoto } from "@/components/photo-show";
+import { address, hours } from "./company";
 import type { Faq } from "./types";
 
 /** LINE ID for buttons that are not about one position. */
@@ -14,10 +16,22 @@ export type Job = {
   /** Province or region, for the area filter. */
   area: string;
   place: string;
+  /** Full address, when "place" does not say it all. */
+  address?: string;
+  /** What to look up on Google Maps. */
+  map: string;
   type: string;
   pay: string;
+  /** Monthly pay in baht without extras, for the pay filter and for sorting. */
+  salary: number;
   hours: string;
   urgent?: boolean;
+  /** The day the position went on this site. */
+  posted: EventDays[0];
+  /** One photo stands still. Several change by themselves, in this order. */
+  photos: ShowPhoto[];
+  /** The client the staff work for. Its logo and "About the company" take the place of MIC's. */
+  client?: { name: string; about: string; logo: { src: string; width: number; height: number } };
   duties?: string[];
   /** What comes on top of the pay. */
   income?: string[];
@@ -30,10 +44,26 @@ export type Job = {
   note?: string;
 };
 
-/** What the Panasonic positions have in common. Only the branch and the pay differ. */
-const panasonicPc = (t: Say, branch: Pick<Job, "id" | "title" | "summary" | "area" | "place" | "pay">): Job => ({
+/** What the Panasonic positions have in common. Only the branch, its photos and the pay differ. */
+const panasonicPc = (
+  t: Say,
+  branch: Pick<Job, "id" | "title" | "area" | "place" | "map" | "pay" | "salary" | "posted"> &
+    Partial<Pick<Job, "photos">>,
+): Job => ({
+  summary: t("มีค่าคอมมิชชัน และ OT 30 ชั่วโมงต่อเดือน", "Commission, and 30 hours of overtime a month"),
   type: t("งานประจำ", "Permanent"),
   hours: t("6 วัน / สัปดาห์ ตามเวลาห้าง", "6 days a week, store hours"),
+  urgent: true,
+  photos: [{ name: "event-crew", alt: t("ทีมงานอีเวนต์ถ่ายรูปร่วมกัน", "Event crew posing together") }],
+  client: {
+    name: "Panasonic",
+    // Facts from panasonic.com/th/corporate/profile (overview.html and history.html), read on 26 December 2026.
+    about: t(
+      "บริษัท พานาโซนิค โซลูชั่นส์ (ประเทศไทย) จำกัด จำหน่ายหลอดไฟ LED ดาวน์ไลท์ โคมไฟ สวิตช์และเต้ารับ เครื่องปรับอากาศ และพัดลม กลุ่ม Panasonic เริ่มจำหน่ายสินค้าในไทยตั้งแต่ปี 2497 ตั้งโรงงานแห่งแรกในไทยเมื่อปี 2504 และปัจจุบันมีพนักงานในประเทศประมาณ 7,200 คน",
+      "Panasonic Solutions (Thailand) Co., Ltd. sells LED bulbs, downlights, light fittings, switches and sockets, air conditioners and fans. The Panasonic Group has sold its products in Thailand since 1954, set up its first factory here in 1961, and now has about 7,200 staff in the country.",
+    ),
+    logo: { src: "/clients/panasonic.webp", width: 480, height: 73 },
+  },
   income: [t("ค่าคอมมิชชัน", "Commission"), t("มี OT ให้ 30 ชั่วโมงต่อเดือน", "30 hours of overtime a month")],
   schedule: [
     t("ทำงาน 6 วัน หยุด 1 วันต่อสัปดาห์", "6 working days and 1 day off a week"),
@@ -52,23 +82,54 @@ const panasonicPc = (t: Say, branch: Pick<Job, "id" | "title" | "summary" | "are
   ...branch,
 });
 
+/** Under "About the company" in the positions without a client. */
+export const aboutMic = (t: Say) =>
+  t(
+    "MIC Organize ก่อตั้งขึ้นเพื่อยกระดับมาตรฐานการจัดงานในประเทศไทย วันนี้เราดูแลทั้งงานอีเวนต์และทีมพนักงานที่ทำงานให้ลูกค้าทุกวัน มีพนักงานในความดูแล 500+ คน และลูกค้าองค์กร 20+ ราย",
+    "MIC Organize was founded to raise the standard of events in Thailand. Today we run events and look after the staff who work for our clients every day, with 500+ staff in our care and 20+ corporate clients.",
+  );
+
 /** Newest first. Take a position out when it is filled. */
 export const jobs = (t: Say): Job[] => [
   panasonicPc(t, {
     id: "pc-panasonic-si-racha",
-    title: t("PC ขายหลอดไฟ Panasonic [ศรีราชา]", "PC, Panasonic light bulbs [(Si Racha)]"),
-    summary: t("พนักงานขายประจำโฮมโปร ศรีราชา", "Sales staff at HomePro Si Racha"),
+    photos: [
+      {
+        name: "si-racha-lighting",
+        alt: t("แผนกโคมไฟและหลอดไฟ โฮมโปร ศรีราชา", "The lighting department at HomePro Si Racha"),
+      },
+      {
+        name: "si-racha-wall-lamps",
+        alt: t("โคมไฟติดผนังที่เปิดไฟโชว์บนชั้นวาง", "Lit wall lamps on display along the shelves"),
+      },
+      {
+        name: "si-racha-bulbs",
+        alt: t("หลอดไฟและโคมแขวนที่เปิดไฟโชว์ใต้เพดาน", "Lit bulbs and hanging lamps on display under the ceiling"),
+      },
+    ],
+    title: t(
+      "พนักงานขาย (PC) [หลอดไฟ Panasonic] [โฮมโปร ศรีราชา]",
+      "Sales staff (PC), [Panasonic light bulbs,] [HomePro Si Racha]",
+    ),
     area: t("ชลบุรี", "Chonburi"),
     place: t("โฮมโปร ศรีราชา", "HomePro Si Racha"),
+    map: "โฮมโปร ศรีราชา",
     pay: t("12,000 + 500 บาท / เดือน", "12,000 + 500 baht / month"),
+    salary: 12000,
+    posted: "2026-12-26",
   }),
   panasonicPc(t, {
     id: "pc-panasonic-mega-bangna",
-    title: t("PC ขายหลอดไฟ Panasonic [เมกาบางนา]", "PC, Panasonic light bulbs [(Mega Bangna)]"),
-    summary: t("พนักงานขายประจำโฮมโปร เมกาบางนา", "Sales staff at HomePro Mega Bangna"),
+    title: t(
+      "พนักงานขาย (PC) [หลอดไฟ Panasonic] [โฮมโปร เมกาบางนา]",
+      "Sales staff (PC), [Panasonic light bulbs,] [HomePro Mega Bangna]",
+    ),
     area: t("สมุทรปราการ", "Samut Prakan"),
     place: t("โฮมโปร เมกาบางนา", "HomePro Mega Bangna"),
+    map: "โฮมโปร เมกาบางนา",
     pay: t("11,160 + 500 บาท / เดือน", "11,160 + 500 baht / month"),
+    salary: 11160,
+    posted: "2026-12-26",
   }),
   {
     id: "customer-service",
@@ -76,9 +137,20 @@ export const jobs = (t: Say): Job[] => [
     summary: t("งานเอกสาร ประสานงาน และสนับสนุนทีมขาย", "Documents, coordination and sales support"),
     area: t("กรุงเทพฯ", "Bangkok"),
     place: t("เขตสะพานสูง กรุงเทพฯ", "Saphan Sung, Bangkok"),
+    address: address(t),
+    map: "บริษัท เอ็มไอซี ออแกไนซ์ จำกัด",
     type: t("งานประจำ", "Permanent"),
     pay: t("20,000 บาท / เดือน", "20,000 baht / month"),
+    salary: 20000,
     hours: hours(t),
+    urgent: true,
+    posted: "2026-12-26",
+    photos: [
+      {
+        name: "mic-office",
+        alt: t("พนักงานออฟฟิศและเจ้าหน้าที่สวมหูฟังทำงานกับแล็ปท็อป", "Office staff and headset agents working on laptops"),
+      },
+    ],
     duties: [
       t(
         "ติดต่อประสานงานกับ Supplier และบุคคลทั้งภายในและภายนอก",

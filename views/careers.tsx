@@ -28,21 +28,9 @@ export function CareersPage({ lang }: { lang: Lang }) {
   return (
     <Thai>
       <div className="inner">
-        <section className="ph" id="jobs">
-          <div className="wrap">
-            <p className="eb">Work With Us</p>
-            <h1>
-              {t(
-                <>
-                  หางานที่ใช่ <span className="g nw">กับ MIC</span>
-                </>,
-                <>
-                  Find the right job <span className="g">with MIC</span>
-                </>,
-              )}
-            </h1>
-            <JobBoard />
-          </div>
+        <section id="jobs">
+          <h1 className="sr">{t("ตำแหน่งงานที่เปิดรับ", "Open positions")}</h1>
+          <JobBoard />
         </section>
 
         <section className="sec" id="apply" aria-labelledby="c-ap">
