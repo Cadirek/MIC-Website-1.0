@@ -2,8 +2,8 @@ import type { Say } from "@/lib/lang";
 import { hours } from "./company";
 import type { Faq } from "./types";
 
-/** Where applicants can write to MIC and send their résumé. */
-export const JOB_LINE = { id: "hellotaste", href: "https://line.me/ti/p/~hellotaste" };
+/** LINE ID for buttons that are not about one position. */
+export const JOB_LINE = "hellotaste";
 
 /** An open position. The page shows only what MIC has announced. */
 export type Job = {
@@ -18,12 +18,58 @@ export type Job = {
   pay: string;
   hours: string;
   urgent?: boolean;
-  duties: string[];
+  duties?: string[];
+  /** What comes on top of the pay. */
+  income?: string[];
+  /** Working days and hours, when "hours" does not say it all. */
+  schedule?: string[];
   needs: string[];
+  /** LINE ID that takes applications for this position. */
+  line: string;
+  /** What to send on LINE, when it is more than a résumé. */
+  note?: string;
 };
+
+/** What the Panasonic positions have in common. Only the branch and the pay differ. */
+const panasonicPc = (t: Say, branch: Pick<Job, "id" | "title" | "summary" | "area" | "place" | "pay">): Job => ({
+  type: t("งานประจำ", "Permanent"),
+  hours: t("6 วัน / สัปดาห์ ตามเวลาห้าง", "6 days a week, store hours"),
+  income: [t("ค่าคอมมิชชัน", "Commission"), t("มี OT ให้ 30 ชั่วโมงต่อเดือน", "30 hours of overtime a month")],
+  schedule: [
+    t("ทำงาน 6 วัน หยุด 1 วันต่อสัปดาห์", "6 working days and 1 day off a week"),
+    t("ทำงาน 8 ชั่วโมง พัก 1 ชั่วโมง รวม 9 ชั่วโมงต่อวัน", "8 working hours and a 1-hour break, 9 hours a day in total"),
+    t("เวลาเข้า-ออกงานตามที่ห้างกำหนด", "Start and finish times are set by the store"),
+  ],
+  needs: [
+    t("ชาย-หญิง อายุ 20–43 ปี", "Male or female, aged 20–43"),
+    t("วุฒิ ม.3 ขึ้นไป", "Completed Mathayom 3 (grade 9) or higher"),
+  ],
+  line: "pinkie426",
+  note: t(
+    "ส่งประวัติการทำงานและสาขาที่ต้องการลงมาทาง LINE เราจะรีบติดต่อกลับ",
+    "Send your résumé and the branch you want on LINE, and we will get back to you soon",
+  ),
+  ...branch,
+});
 
 /** Newest first. Take a position out when it is filled. */
 export const jobs = (t: Say): Job[] => [
+  panasonicPc(t, {
+    id: "pc-panasonic-si-racha",
+    title: t("PC ขายหลอดไฟ Panasonic [ศรีราชา]", "PC, Panasonic light bulbs [(Si Racha)]"),
+    summary: t("พนักงานขายประจำโฮมโปร ศรีราชา", "Sales staff at HomePro Si Racha"),
+    area: t("ชลบุรี", "Chonburi"),
+    place: t("โฮมโปร ศรีราชา", "HomePro Si Racha"),
+    pay: t("12,000 + 500 บาท / เดือน", "12,000 + 500 baht / month"),
+  }),
+  panasonicPc(t, {
+    id: "pc-panasonic-mega-bangna",
+    title: t("PC ขายหลอดไฟ Panasonic [เมกาบางนา]", "PC, Panasonic light bulbs [(Mega Bangna)]"),
+    summary: t("พนักงานขายประจำโฮมโปร เมกาบางนา", "Sales staff at HomePro Mega Bangna"),
+    area: t("สมุทรปราการ", "Samut Prakan"),
+    place: t("โฮมโปร เมกาบางนา", "HomePro Mega Bangna"),
+    pay: t("11,160 + 500 บาท / เดือน", "11,160 + 500 baht / month"),
+  }),
   {
     id: "customer-service",
     title: "Customer Service",
@@ -34,12 +80,12 @@ export const jobs = (t: Say): Job[] => [
     pay: t("20,000 บาท / เดือน", "20,000 baht / month"),
     hours: hours(t),
     duties: [
-      t("ดูแลงานเอกสาร", "Look after documents"),
       t(
         "ติดต่อประสานงานกับ Supplier และบุคคลทั้งภายในและภายนอก",
         "Coordinate with suppliers and people inside and outside the company",
       ),
       t("หาข้อมูลสนับสนุนการทำงานตามที่ฝ่ายขายร้องขอ", "Find information the sales team asks for"),
+      t("ดูแลงานเอกสาร", "Look after documents"),
     ],
     needs: [
       t("เพศชาย อายุไม่เกิน 35 ปี", "Male, aged 35 or under"),
@@ -48,6 +94,7 @@ export const jobs = (t: Say): Job[] => [
       t("มีประสบการณ์ทำอีเวนต์ไม่น้อยกว่า 2 ปี", "At least 2 years of event experience"),
       t("มีความรับผิดชอบ", "Responsible"),
     ],
+    line: "hellotaste",
   },
 ];
 

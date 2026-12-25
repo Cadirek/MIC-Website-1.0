@@ -290,6 +290,7 @@ legend{margin-bottom:10px;padding:0;font-size:16px;font-weight:600}
 .jshow h3{margin-top:24px;font-size:18px}
 .jshow .row{margin-top:18px}
 .jshow .ticks{gap:9px;margin-top:12px}
+.jline{flex-basis:100%;margin-top:0}
 .jback{display:none;align-items:center;gap:8px;width:fit-content;min-height:44px;margin-bottom:6px;color:var(--link);font-weight:500;text-decoration:none}
 .jfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 0}
 .jfacts div{display:grid;align-content:center;grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-items:center;padding:12px 15px;border-radius:16px;border:1px solid var(--line);background:rgba(0,123,255,.05)}

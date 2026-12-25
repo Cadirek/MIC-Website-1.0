@@ -2,7 +2,7 @@ import { say, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
 import { FaqList, MiniSteps, Chips } from "@/components/ui";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
-import { JobBoard, LineLink } from "@/components/jobs";
+import { JobBoard, JobLineLink } from "@/components/jobs";
 import { CheckedForm } from "@/components/forms/checked-form";
 import { FillFromLink } from "@/components/forms/fill-from-link";
 import { StartWhen } from "@/components/forms/start-when";
@@ -63,7 +63,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
                 </h2>
                 <MiniSteps items={applySteps(t)} />
                 <div className="row">
-                  <LineLink>{t("สมัครผ่าน LINE", "Apply on LINE")}</LineLink>
+                  <JobLineLink named>{t("สมัครผ่าน LINE", "Apply on LINE")}</JobLineLink>
                 </div>
               </div>
               <div>
@@ -84,7 +84,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
                         "We have your application. If you are selected, we will call you on the number you gave.",
                       )}
                     >
-                      <FillFromLink names={JOB_FROM_LINK} />
+                      <FillFromLink names={JOB_FROM_LINK} hash="job" />
                       <label className="full">
                         {t("ตำแหน่งที่สนใจ", "Position")}
                         <select name="job">

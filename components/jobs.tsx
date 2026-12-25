@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { Fragment, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { JOB_LINE, jobs, type Job } from "@/content/jobs";
 import type { Say } from "@/lib/lang";
 import { phrases, plain, Thai } from "@/lib/thai";
@@ -72,7 +73,7 @@ export function JobSearch() {
             <div>
               <b>{phrases(job.title)}</b>
               <small>
-                {job.area} · {job.type} · {job.pay}
+                {job.area} · {job.type} · <span className="nw">{job.pay}</span>
               </small>
             </div>
             <Link
@@ -131,6 +132,12 @@ function JobDetail({ job }: { job: Job }) {
     ["clock", t("เวลาทำงาน", "Working hours"), job.hours],
     ["case", t("รูปแบบงาน", "Job type"), job.type],
   ];
+  const lists: [string, string[] | undefined][] = [
+    [t("หน้าที่", "Duties"), job.duties],
+    [t("รายได้เพิ่ม", "Extra income"), job.income],
+    [t("วันและเวลาทำงาน", "Working days and hours"), job.schedule],
+    [t("คุณสมบัติ", "Requirements"), job.needs],
+  ];
   return (
     <Thai>
       <Link className="jback" href="/careers#jobs">
@@ -145,7 +152,7 @@ function JobDetail({ job }: { job: Job }) {
           {t("สมัครตำแหน่งนี้", "Apply for this job")}
           <Icon name="arrow" />
         </Link>
-        <LineLink>{t("ส่งประวัติทาง LINE", "Send résumé on LINE")}</LineLink>
+        <LineLink id={job.line}>{t("สมัครผ่าน LINE", "Apply on LINE")}</LineLink>
       </div>
       <dl className="jfacts">
         {facts.map(([icon, name, value]) => (
@@ -156,23 +163,57 @@ function JobDetail({ job }: { job: Job }) {
           </div>
         ))}
       </dl>
-      <h3>{t("หน้าที่", "Duties")}</h3>
-      <Ticks items={job.duties} />
-      <h3>{t("คุณสมบัติ", "Requirements")}</h3>
-      <Ticks items={job.needs} />
+      {lists.map(
+        ([name, items]) =>
+          items && (
+            <Fragment key={name}>
+              <h3>{name}</h3>
+              <Ticks items={items} />
+            </Fragment>
+          ),
+      )}
       <p className="small">
-        LINE ID: {JOB_LINE.id} · {t("เราจะติดต่อกลับผู้ที่ผ่านการคัดเลือก", "We contact applicants who are selected")}
+        LINE ID: {job.line} · {job.note ?? t("เราจะติดต่อกลับผู้ที่ผ่านการคัดเลือก", "We contact applicants who are selected")}
       </p>
     </Thai>
   );
 }
 
-/** Opens the LINE account that takes job applications. */
-export function LineLink({ children }: { children: string }) {
+/** Opens a LINE account that takes job applications. */
+export function LineLink({ id = JOB_LINE, children }: { id?: string; children: string }) {
   return (
-    <a className="btn b-line" href={JOB_LINE.href} target="_blank" rel="noopener noreferrer">
+    <a className="btn b-line" href={`https://line.me/ti/p/~${id}`} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
+  );
+}
+
+function FollowJob({ named, children }: { named?: boolean; children: string }) {
+  const t = useSay();
+  const { hash } = useHash();
+  const param = useSearchParams().get("job");
+  const all = jobs(t);
+  const linked = all.find((job) => job.id === hash) ?? all.find((job) => job.id === param);
+  // With nothing chosen, the form and the details show the first position.
+  const job = linked ?? (named && param !== "any" ? all[0] : undefined);
+  return (
+    <>
+      <LineLink id={job?.line}>{children}</LineLink>
+      {named && (
+        <p className="small jline">
+          {job && `${plain(job.title)} · `}LINE ID: {job?.line ?? JOB_LINE}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** A LINE button that follows the position in the address. "named" also shows which position and LINE ID it is for. */
+export function JobLineLink(props: { named?: boolean; children: string }) {
+  return (
+    <Suspense fallback={<LineLink>{props.children}</LineLink>}>
+      <FollowJob {...props} />
+    </Suspense>
   );
 }
 

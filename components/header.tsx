@@ -4,10 +4,12 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { COMPANY } from "@/content/company";
+import { jobs } from "@/content/jobs";
 import { LANGS, localPath, plainPath, type Say } from "@/lib/lang";
+import { useHash } from "@/lib/use-hash";
 import { Icon } from "./icon";
 import { useLang, useSay } from "./lang";
-import { LineLink } from "./jobs";
+import { JobLineLink } from "./jobs";
 import { Link } from "./link";
 import { Soon } from "./soon";
 import { ThemeToggle } from "./theme-toggle";
@@ -215,15 +217,19 @@ export function Header() {
 export function MobileBar() {
   const t = useSay();
   const pathname = plainPath(usePathname());
+  const { hash } = useHash();
   const [text, href] = pathname.startsWith("/careers")
-    ? [t("สมัครงาน", "Apply now"), "/careers#apply"]
+    ? [
+        t("สมัครงาน", "Apply now"),
+        jobs(t).some((job) => job.id === hash) ? `/careers?job=${hash}#apply` : "/careers#apply",
+      ]
     : pathname.startsWith("/events")
       ? [t("ส่ง Brief งาน", "Send a brief"), "/events#brief"]
       : [t("ขอใบเสนอราคา", "Get a quote"), contactLink(pathname)];
   return (
     <div className="mbar" role="group" aria-label={t("ติดต่อด่วน", "Quick contact")}>
       {pathname.startsWith("/careers") ? (
-        <LineLink>LINE</LineLink>
+        <JobLineLink>LINE</JobLineLink>
       ) : (
         <Soon
           className="btn b-line"
