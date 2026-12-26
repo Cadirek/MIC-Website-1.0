@@ -1,11 +1,12 @@
 import type { Say } from "@/lib/lang";
-import type { SceneName } from "@/components/media";
+import type { PhotoName } from "@/components/media";
 import type { Unit } from "./types";
 
 /* Cards and page headers. The text of each article is in content/articles. */
 export type Post = {
   id: string;
-  scene: SceneName;
+  /** A photo from public/photos, and the part to keep when it is cropped. */
+  photo: { name: PhotoName; position?: string };
   unit: Unit;
   title: string;
   intro: string;
@@ -16,7 +17,7 @@ export type Post = {
 export const posts = (t: Say): Post[] => [
   {
     id: "outsource-5",
-    scene: "office",
+    photo: { name: "mic-office", position: "0 50%" },
     unit: "outsourcing",
     title: t("5 เรื่องที่ HR ควรรู้ก่อนจ้างพนักงาน Outsource", "5 things HR should know before hiring outsourced staff"),
     intro: t(
@@ -28,7 +29,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "launch-checklist",
-    scene: "launch",
+    photo: { name: "quantum-commvault", position: "50% 0" },
     unit: "events",
     title: t("เช็กลิสต์[งานเปิดตัวสินค้า] [ตั้งแต่ 3 เดือน]ก่อนงาน", "Product launch checklist: from 3 months before the event"),
     intro: t(
@@ -40,7 +41,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "roadshow-popup",
-    scene: "roadshow",
+    photo: { name: "spark-your-move", position: "50% 30%" },
     unit: "events",
     title: t("Roadshow หรือ [Pop-up] [แบบไหนคุ้มงบกว่า]", "Roadshow or pop-up: which gives better value?"),
     intro: t(
@@ -52,7 +53,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "lucky-draw",
-    scene: "raffle",
+    photo: { name: "blackmores-draw", position: "50% 28%" },
     unit: "events",
     title: t("จัดชิงโชคในงานอีเวนต์ [ต้องขออนุญาตก่อนไหม]", "Does a lucky draw at an event need a permit?"),
     intro: t(

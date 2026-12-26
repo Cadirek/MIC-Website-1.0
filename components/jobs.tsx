@@ -14,6 +14,7 @@ import { Icon } from "./icon";
 import { useSay } from "./lang";
 import { Link } from "./link";
 import { PhotoShow } from "./photo-show";
+import { SearchField } from "./search-field";
 
 type Find = { text: string; area: string[]; type: string[]; pay: number; urgent: boolean; saved: boolean };
 
@@ -45,37 +46,6 @@ const search = (all: Job[], { text, area, type, pay, urgent, saved }: Find, book
 const choices = (all: Job[], name: "area" | "type") => [...new Set(all.map((job) => job[name]))];
 
 type FieldProps = { find: Find; onChange: (find: Find) => void };
-
-/** The keyword box of the careers page. */
-function TextField({ find, onChange }: FieldProps) {
-  const t = useSay();
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <div className="jtext">
-      <Icon name="search" />
-      <input
-        ref={input}
-        type="search"
-        aria-label={t("ค้นหาตำแหน่งงาน", "Search positions")}
-        placeholder={t("ตำแหน่งงาน สาขา หรือจังหวัด", "Job title, branch or province")}
-        value={find.text}
-        onChange={(event) => onChange({ ...find, text: event.target.value })}
-      />
-      {find.text && (
-        <button
-          type="button"
-          aria-label={t("ล้างคำค้นหา", "Clear the search")}
-          onClick={() => {
-            onChange({ ...find, text: "" });
-            input.current?.focus();
-          }}
-        >
-          <Icon name="x" />
-        </button>
-      )}
-    </div>
-  );
-}
 
 type FilterProps = FieldProps & { all: Job[]; count: number; bookmarks: number };
 
@@ -497,7 +467,12 @@ export function JobBoard() {
               onChange={onChange}
             />
             <form role="search" onSubmit={onSubmit}>
-              <TextField find={find} onChange={onChange} />
+              <SearchField
+                label={t("ค้นหาตำแหน่งงาน", "Search positions")}
+                hint={t("ตำแหน่งงาน สาขา หรือจังหวัด", "Job title, branch or province")}
+                value={find.text}
+                onChange={(text) => onChange({ ...find, text })}
+              />
               <input
                 className="jwage"
                 inputMode="numeric"

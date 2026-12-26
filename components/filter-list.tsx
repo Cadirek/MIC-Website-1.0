@@ -1,10 +1,10 @@
 "use client";
 
-import { useSay } from "@/components/lang";
+import { useRef, useState, type ReactNode } from "react";
+import { useSay } from "./lang";
+import { SearchField } from "./search-field";
 
-import { useState, type ReactNode } from "react";
-
-type Item = { id: string; kind: string; card: ReactNode; featured?: ReactNode };
+type Item = { id: string; kind: string; card: ReactNode };
 
 function FilterBar({
   kinds,
@@ -29,7 +29,7 @@ function FilterBar({
   );
 }
 
-const useKinds = (items: Item[]) => {
+const useKinds = <T extends Item>(items: T[]) => {
   const [kind, setKind] = useState("");
   return {
     kind,
@@ -87,30 +87,61 @@ export function WorksPage({ header, items, kinds }: { header: ReactNode; items: 
   );
 }
 
-/** Page header with filter buttons, one large article and the rest as cards (articles page). */
-export function PostsPage({ header, items }: { header: ReactNode; items: Item[] }) {
+/** Page header with a search box and topic buttons, then equal cards. "text" is what the search looks through. */
+export function PostsPage({ header, items }: { header: ReactNode; items: (Item & { text: string })[] }) {
   const t = useSay();
   const { kind, setKind, kinds, shown } = useKinds(items);
-  const [first, ...rest] = shown;
+  const [words, setWords] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  const found = shown.filter(({ text }) => text.toLowerCase().includes(words.trim().toLowerCase()));
   return (
     <>
-      <section className="ph cen filtered">
+      <section className="ph filtered">
         <div className="wrap">
           {header}
+          <form
+            className="finder"
+            role="search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              list.current?.scrollIntoView();
+            }}
+          >
+            <SearchField
+              label={t("ค้นหาบทความ", "Search articles")}
+              hint={t("ชื่อบทความหรือเรื่องที่สนใจ", "Article title or topic")}
+              value={words}
+              onChange={setWords}
+            />
+            <button className="btn b-pri" type="submit">
+              {t("ค้นหาบทความ", "Search articles")}
+            </button>
+          </form>
           <FilterBar
             kinds={kinds}
             kind={kind}
             onPick={setKind}
             label={t("กรองบทความตามหมวด", "Filter articles by topic")}
           />
+          <p className="sr" role="status">
+            {t(`พบ ${found.length} บทความ`, `${found.length} article${found.length === 1 ? "" : "s"} found`)}
+          </p>
         </div>
       </section>
       <section className="sec flush">
-        <div className="wrap">
-          {first?.featured}
-          <div className="plist" id="i-list">
-            <Cards items={rest} />
-          </div>
+        <div className="wrap" ref={list}>
+          {found.length ? (
+            <div className="ilist">
+              <Cards items={found} />
+            </div>
+          ) : (
+            <p className="none glass">
+              {t(
+                "ยังไม่มีบทความที่ตรงกับการค้นหา ลองใช้คำอื่นหรือเลือกหมวด “ทั้งหมด”",
+                "No articles match your search. Try another word or choose “All”.",
+              )}
+            </p>
+          )}
         </div>
       </section>
     </>

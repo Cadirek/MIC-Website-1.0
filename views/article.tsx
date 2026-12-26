@@ -4,7 +4,7 @@ import { Link } from "@/components/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/components/cards";
 import { Icon } from "@/components/icon";
-import { Scene } from "@/components/media";
+import { Photo } from "@/components/media";
 import { ARTICLES, type ArticleId } from "@/content/articles";
 import { findPost, posts } from "@/content/posts";
 import { UNIT_CHIP, unitLabel } from "@/content/types";
@@ -43,7 +43,7 @@ export function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
                 <p className="lead">{phrases(post.intro)}</p>
               </div>
               <div className="pic">
-                <Scene name={post.scene} />
+                <Photo {...post.photo} alt="" first />
               </div>
             </div>
             <div className="ax">

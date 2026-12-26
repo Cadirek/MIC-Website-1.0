@@ -1,8 +1,9 @@
 import { say, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
-import { PostCard, FeaturedPost } from "@/components/cards";
+import { PostCard } from "@/components/cards";
 import { PostsPage } from "@/components/filter-list";
-import { Thai } from "@/lib/thai";
+import { plain, Thai } from "@/lib/thai";
+import { ARTICLES, type ArticleId } from "@/content/articles";
 import { posts } from "@/content/posts";
 import { unitLabel } from "@/content/types";
 
@@ -25,14 +26,13 @@ export function InsightsIndex({ lang }: { lang: Lang }) {
         <PostsPage
           header={
             <Thai>
-              <p className="eb">Insights</p>
               <h1>
                 {t(
                   <>
-                    บทความและ<span className="g nw">ความรู้</span>
+                    บทความจาก <span className="g nw">MIC</span>
                   </>,
                   <>
-                    Articles and <span className="g">insights</span>
+                    Articles from <span className="g nw">MIC</span>
                   </>,
                 )}
               </h1>
@@ -49,8 +49,12 @@ export function InsightsIndex({ lang }: { lang: Lang }) {
           items={posts(t).map((post) => ({
             id: post.id,
             kind: unitLabel(t)[post.unit],
-            card: <PostCard lang={lang} post={post} intro />,
-            featured: <FeaturedPost lang={lang} post={post} />,
+            card: <PostCard lang={lang} post={post} full />,
+            text: plain(
+              [unitLabel(t)[post.unit], post.title, post.intro, ...ARTICLES[post.id as ArticleId].headings(t)].join(
+                " ",
+              ),
+            ),
           }))}
         />
       </div>

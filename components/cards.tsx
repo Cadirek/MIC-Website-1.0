@@ -5,7 +5,7 @@ import { UNIT_CHIP, unitLabel } from "@/content/types";
 import type { Work } from "@/content/works";
 import { phrases, Thai } from "@/lib/thai";
 import { Icon } from "./icon";
-import { Scene, WorkPhoto } from "./media";
+import { Photo, WorkPhoto } from "./media";
 
 const CARD_SIZES = "(max-width: 600px) 84vw, (max-width: 1080px) 50vw, 33vw";
 
@@ -43,41 +43,25 @@ export function WorkCard({
   );
 }
 
-export function PostCard({ post, lang, intro }: { post: Post; lang: Lang; intro?: boolean }) {
+/** "full" is for the articles page: a page-level heading and a "read more" line. */
+export function PostCard({ post, lang, full }: { post: Post; lang: Lang; full?: boolean }) {
   const t = say(lang);
+  const Heading = full ? "h2" : "h3";
   return (
     <Thai>
       <Link className="post glass lift" href={`/insights/${post.id}`}>
         <div className="th">
-          <Scene name={post.scene} />
+          <Photo {...post.photo} alt="" sizes={CARD_SIZES} />
         </div>
         <div className="wt">
           <span className={`chip ${UNIT_CHIP[post.unit]}`}>{unitLabel(t)[post.unit]}</span>
-          <h3>{phrases(post.title)}</h3>
-          {intro && <p>{phrases(post.intro)}</p>}
-        </div>
-      </Link>
-    </Thai>
-  );
-}
-
-/** The large card at the top of the articles page. */
-export function FeaturedPost({ post, lang }: { post: Post; lang: Lang }) {
-  const t = say(lang);
-  return (
-    <Thai>
-      <Link className="feat glass lift" href={`/insights/${post.id}`}>
-        <div className="th">
-          <Scene name={post.scene} />
-        </div>
-        <div className="wt">
-          <span className={`chip ${UNIT_CHIP[post.unit]}`}>{unitLabel(t)[post.unit]}</span>
-          <h2>{phrases(post.title)}</h2>
-          <p>{phrases(post.intro)}</p>
-          <span className="go2">
-            {t("อ่านบทความ", "Read the article")}
-            <Icon name="arrow" />
-          </span>
+          <Heading>{phrases(post.title)}</Heading>
+          {full && (
+            <span className="more">
+              {t("อ่านเพิ่มเติม", "Read more")}
+              <Icon name="arrow" />
+            </span>
+          )}
         </div>
       </Link>
     </Thai>
