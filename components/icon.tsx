@@ -190,12 +190,6 @@ const PATHS = {
       <path d="M1.5 14h5M9.5 8h5M17.5 16h5" />
     </>
   ),
-  sort: (
-    <>
-      <path d="m3 8 4-4 4 4M7 4v16" />
-      <path d="m21 16-4 4-4-4M17 20V4" />
-    </>
-  ),
   share: (
     <>
       <circle cx="18" cy="5" r="3" />

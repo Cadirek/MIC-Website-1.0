@@ -12,7 +12,6 @@ export type Job = {
   id: string;
   title: string;
   /** What the job is about, in one line. */
-  summary: string;
   /** Province or region, for the area filter. */
   area: string;
   place: string;
@@ -50,7 +49,6 @@ const panasonicPc = (
   branch: Pick<Job, "id" | "title" | "area" | "place" | "map" | "pay" | "salary" | "posted"> &
     Partial<Pick<Job, "photos">>,
 ): Job => ({
-  summary: t("มีค่าคอมมิชชัน และ OT 30 ชั่วโมงต่อเดือน", "Commission, and 30 hours of overtime a month"),
   type: t("งานประจำ", "Permanent"),
   hours: t("6 วัน / สัปดาห์ ตามเวลาห้าง", "6 days a week, store hours"),
   urgent: true,
@@ -134,7 +132,6 @@ export const jobs = (t: Say): Job[] => [
   {
     id: "customer-service",
     title: "Customer Service",
-    summary: t("งานเอกสาร ประสานงาน และสนับสนุนทีมขาย", "Documents, coordination and sales support"),
     area: t("กรุงเทพฯ", "Bangkok"),
     place: t("เขตสะพานสูง กรุงเทพฯ", "Saphan Sung, Bangkok"),
     address: address(t),
