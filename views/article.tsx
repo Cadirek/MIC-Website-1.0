@@ -21,6 +21,14 @@ export function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
   if (!post) notFound();
   const { Body, headings } = ARTICLES[post.id as ArticleId];
   const staffing = post.unit === "outsourcing";
+  const all = posts(t);
+  const place = all.findIndex((other) => other.id === post.id);
+  // The articles after this one, then those before it, with the same topic first.
+  const others = [...all.slice(place + 1), ...all.slice(0, place)];
+  const next = [
+    ...others.filter((other) => other.unit === post.unit),
+    ...others.filter((other) => other.unit !== post.unit),
+  ].slice(0, 3);
   return (
     <Thai>
       <div className="inner">
@@ -94,11 +102,9 @@ export function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
               )}
             </h2>
             <div className="plist">
-              {posts(t)
-                .filter((other) => other.id !== post.id)
-                .map((other) => (
-                  <PostCard lang={lang} post={other} key={other.id} />
-                ))}
+              {next.map((other) => (
+                <PostCard lang={lang} post={other} key={other.id} />
+              ))}
             </div>
           </div>
         </section>

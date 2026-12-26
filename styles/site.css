@@ -194,9 +194,9 @@ details p{padding-bottom:16px;color:var(--t3);font-size:15px}
 .wh{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-top:56px}
 .wh .sub{margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgb(var(--tint)/.16);background:rgb(var(--tint)/.05);color:var(--t2);font-size:15px;cursor:pointer;transition:border-color .3s}
-.filters button:hover{border-color:rgba(0,191,255,.6)}
-.filters button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 0 30px rgba(0,191,255,.28)}
+.filters :is(button,a){min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgb(var(--tint)/.16);background:rgb(var(--tint)/.05);color:var(--t2);font-size:15px;cursor:pointer;transition:border-color .3s}
+.filters :is(button,a):hover{border-color:rgba(0,191,255,.6)}
+.filters :is([aria-pressed=true],[aria-current]){background:var(--grad);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 0 30px rgba(0,191,255,.28)}
 .works,.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
 .posts{margin-top:34px}
 .work,.post{display:block;border-radius:24px;overflow:hidden;text-decoration:none}

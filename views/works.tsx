@@ -26,7 +26,6 @@ export function WorksIndex({ lang }: { lang: Lang }) {
         <WorksPage
           header={
             <Thai>
-              <p className="eb">Our Work</p>
               <h1>
                 {t(
                   <>
@@ -37,14 +36,6 @@ export function WorksIndex({ lang }: { lang: Lang }) {
                   </>,
                 )}
               </h1>
-              <p className="lead">
-                {t(
-                  <>
-                    บูธ Roadshow งานเลี้ยง ทีมงานเทศกาล และทีมประจำจุดขาย <span className="nw">กดที่ภาพเพื่อดูรายละเอียด</span>
-                  </>,
-                  <>Booths, roadshows, parties, festival crews and in-store teams. Select a photo for details.</>,
-                )}
-              </p>
             </Thai>
           }
           kinds={workKinds(t)}
