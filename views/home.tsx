@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { say, type Lang } from "@/lib/lang";
 import { Link } from "@/components/link";
 import { Icon } from "@/components/icon";
+import { ClientBand } from "./client-band";
 import { HomeBanner } from "./home-banner";
 import { Photo, Scene } from "@/components/media";
 import { Soon } from "@/components/soon";
@@ -20,28 +20,6 @@ import { services } from "@/content/outsourcing";
 import { workKinds, works } from "@/content/works";
 import { posts } from "@/content/posts";
 import { UNIT_CHIP } from "@/content/types";
-
-/* Client logos, from public/clients, in the order shown: six to a row, three on a phone. */
-const CLIENTS = [
-  { name: "Panasonic", file: "panasonic.webp", width: 480, height: 73 },
-  { name: "Panasonic Energy", file: "panasonic-energy.svg", width: 1053, height: 332 },
-  { name: "Dahua Technology", file: "dahua.webp", width: 480, height: 143 },
-  { name: "Brother", file: "brother.webp", width: 480, height: 106 },
-  { name: "Blackmores", file: "blackmores.webp", width: 480, height: 52 },
-  { name: "IRIS OHYAMA", file: "iris-ohyama-full.webp", width: 480, height: 130 },
-  { name: "SCGP", file: "scgp.webp", width: 389, height: 114 },
-  { name: "SVOA", file: "svoa.webp", width: 480, height: 121 },
-  { name: "SiS Distribution", file: "sis.webp", width: 140, height: 100 },
-  { name: "SurfsTek", file: "surfstek.webp", width: 376, height: 78 },
-  { name: "Pantum", file: "pantum.webp", width: 480, height: 55 },
-  { name: "Iwatani", file: "iwatani.webp", width: 480, height: 99 },
-  { name: "Wonderfruit", file: "wonderfruit.webp", width: 480, height: 139 },
-  { name: "S2O Songkran Music Festival", file: "s2o-mark.webp", width: 480, height: 349 },
-  { name: "Kolour", file: "kolour.svg", width: 3517, height: 481 },
-  { name: "MIDA", file: "mida-mark.webp", width: 480, height: 153 },
-  { name: "Astra", file: "astra.webp", width: 222, height: 188 },
-  { name: "Motorhomes & Caravans", file: "motorhomes-caravans.webp", width: 210, height: 105, scale: 1.1 },
-];
 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = say(lang);
@@ -160,22 +138,10 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
-          <div className="logos">
-            {CLIENTS.map(({ name, file, width, height, scale }) => (
-              <div key={name} className={height > width * 0.45 ? "tall" : undefined}>
-                <Image
-                  src={`/clients/${file}`}
-                  width={width}
-                  height={height}
-                  alt={name}
-                  sizes="140px"
-                  style={scale ? { transform: `scale(${scale})` } : undefined}
-                />
-              </div>
-            ))}
-          </div>
         </div>
       </section>
+
+      <ClientBand />
 
       <section className="sec pick" aria-labelledby="pick-h">
         <div className="wrap">
