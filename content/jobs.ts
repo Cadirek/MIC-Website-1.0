@@ -83,8 +83,8 @@ const panasonicPc = (
 /** Under "About the company" in the positions without a client. */
 export const aboutMic = (t: Say) =>
   t(
-    "MIC Organize ก่อตั้งขึ้นเพื่อยกระดับมาตรฐานการจัดงานในประเทศไทย วันนี้เราดูแลทั้งงานอีเวนต์และทีมพนักงานที่ทำงานให้ลูกค้าทุกวัน มีพนักงานในความดูแล 500+ คน และลูกค้าองค์กร 20+ ราย",
-    "MIC Organize was founded to raise the standard of events in Thailand. Today we run events and look after the staff who work for our clients every day, with 500+ staff in our care and 20+ corporate clients.",
+    "MIC Organize ก่อตั้งขึ้นเพื่อยกระดับมาตรฐานการจัดงานในประเทศไทย วันนี้เราดูแลทั้งงานอีเวนต์และทีมพนักงานที่ทำงานให้ลูกค้าทุกวัน มีพนักงานในความดูแล 200+ คน และลูกค้าองค์กร 20+ ราย",
+    "MIC Organize was founded to raise the standard of events in Thailand. Today we run events and look after the staff who work for our clients every day, with 200+ staff in our care and 20+ corporate clients.",
   );
 
 /** Newest first. Take a position out when it is filled. */
@@ -118,6 +118,17 @@ export const jobs = (t: Say): Job[] => [
   }),
   panasonicPc(t, {
     id: "pc-panasonic-mega-bangna",
+    photos: [
+      {
+        name: "homepro-lamps",
+        alt: t("โคมไฟและหลอดไฟที่เปิดไฟโชว์สองข้างทางเดิน", "Lit lamps and bulbs on display on both sides of an aisle"),
+      },
+      {
+        name: "homepro-pendants",
+        alt: t("โคมแขวนที่เปิดไฟโชว์ใต้เพดานของโฮมโปร", "Lit hanging lamps under the ceiling of a HomePro store"),
+      },
+      { name: "homepro-front", alt: t("ป้ายหน้าร้านโฮมโปร", "The sign at the front of a HomePro store") },
+    ],
     title: t(
       "พนักงานขาย (PC) [หลอดไฟ Panasonic] [โฮมโปร เมกาบางนา]",
       "Sales staff (PC), [Panasonic light bulbs,] [HomePro Mega Bangna]",

@@ -25,11 +25,11 @@ const menu = (t: Say) => [
 ];
 
 const aboutMenu = (t: Say) => [
-  { href: "/about", text: t("เกี่ยวกับ MIC", "About MIC") },
-  { href: "/outsourcing#process", text: t("กระบวนการจัดหาพนักงาน", "Our staffing process") },
-  { href: "/outsourcing#faq", text: t("คำถามที่พบบ่อย", "FAQ") },
-  { href: "/insights", text: t("ข่าวสารและกิจกรรม", "News and activities") },
-  { href: "/careers", text: t("ร่วมงานกับ MIC", "Work with MIC") },
+  { href: "/about", text: t("รู้จัก MIC", "Who We Are") },
+  { href: "/about#purpose", text: t("เป้าหมายของเรา", "Our Purpose") },
+  { href: "/about#way", text: t("วิถี MIC", "The MIC Way") },
+  { href: "/about#people", text: t("ทีมผู้บริหาร", "Our People") },
+  { href: "/about#join", text: t("ร่วมงานกับ MIC", "Work with MIC") },
 ];
 
 /* Same width as in styles/site.css: above it the menu is a row, below it a panel. */

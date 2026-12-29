@@ -318,7 +318,6 @@ function JobDetail({ job }: { job: Job }) {
       <article className="jpost glass">
         <PhotoShow photos={job.photos} />
         <div className="jbody">
-          <Logo job={job} />
           <p className="jco">
             {job.client?.name ?? COMPANY.name}
             <Urgent job={job} />

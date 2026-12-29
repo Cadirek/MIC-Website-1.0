@@ -5,6 +5,7 @@ import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
 import { JobBoard, JobLineLink } from "@/components/jobs";
 import { CheckedForm } from "@/components/forms/checked-form";
 import { FillFromLink } from "@/components/forms/fill-from-link";
+import { PolicyLink } from "@/components/forms/policy-link";
 import { StartWhen } from "@/components/forms/start-when";
 import { Thai, plain } from "@/lib/thai";
 import { jobs, applySteps, eventStaffRoles, eventStaffDays, careersFaq } from "@/content/jobs";
@@ -141,10 +142,13 @@ export function CareersPage({ lang }: { lang: Lang }) {
                       </label>
                       <label className="full consent">
                         <input name="consent" type="checkbox" />
-                        {t(
-                          "ยินยอมให้ MIC Organize เก็บและใช้ข้อมูลนี้เพื่อพิจารณาสมัครงาน ตามนโยบายความเป็นส่วนตัว",
-                          "I allow MIC Organize to store and use these details to review my application, as described in the privacy policy",
-                        )}
+                        <span>
+                          {t(
+                            "ยินยอมให้ MIC Organize เก็บและใช้ข้อมูลนี้เพื่อพิจารณาสมัครงาน ตาม",
+                            "I allow MIC Organize to store and use these details to review my application, as described in the ",
+                          )}
+                          <PolicyLink />
+                        </span>
                       </label>
                       <div className="full">
                         <button className="btn b-pri" type="submit">
@@ -215,10 +219,13 @@ export function CareersPage({ lang }: { lang: Lang }) {
                       </fieldset>
                       <label className="full consent">
                         <input name="consent" type="checkbox" />
-                        {t(
-                          "ยินยอมให้ MIC Organize เก็บข้อมูลนี้ไว้ติดต่อเมื่อมีงานที่ตรงกับคุณ ตามนโยบายความเป็นส่วนตัว",
-                          "I allow MIC Organize to store these details and contact me when there is suitable work, as described in the privacy policy",
-                        )}
+                        <span>
+                          {t(
+                            "ยินยอมให้ MIC Organize เก็บข้อมูลนี้ไว้ติดต่อเมื่อมีงานที่ตรงกับคุณ ตาม",
+                            "I allow MIC Organize to store these details and contact me when there is suitable work, as described in the ",
+                          )}
+                          <PolicyLink />
+                        </span>
                       </label>
                       <div className="full">
                         <button className="btn b-pri" type="submit">

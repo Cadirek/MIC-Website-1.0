@@ -29,14 +29,38 @@ export const hours = (t: Say) => t("จันทร์–ศุกร์ 8:30–
 
 export const stats = (t: Say) => [
   { value: "10+", label: t("ปีที่ให้บริการ", "years in service") },
-  { value: "500+", label: t("พนักงานในความดูแล", "staff in our care") },
+  { value: "200+", label: t("พนักงานในความดูแล", "staff in our care") },
   { value: "500+", label: t("โครงการที่ทำสำเร็จ", "projects completed") },
   { value: "20+", label: t("ลูกค้าองค์กร", "corporate clients") },
 ];
 
-export const TEAM = [
-  { name: "Adirek Chumchuen", role: "CEO, Director", initials: "AC" },
-  { name: "", role: "Marketing Director", initials: "" },
-  { name: "", role: "Head Manager", initials: "" },
-  { name: "", role: "Branch Manager", initials: "" },
+/* The duties are a draft from the job titles, for MIC to confirm. */
+export const team = (t: Say) => [
+  {
+    name: "Adirek Chumchuen",
+    role: "CEO, Director",
+    initials: "AC",
+    duty: t(
+      "กำหนดทิศทางบริษัท และดูแลมาตรฐานงานของทั้งสองธุรกิจ",
+      "Sets the company’s direction and the standard of work in both businesses",
+    ),
+  },
+  {
+    name: "",
+    role: "Marketing Director",
+    initials: "",
+    duty: t("วางแนวคิดและแผนงานอีเวนต์ให้ตรงเป้าหมายของแบรนด์", "Shapes event concepts and plans around each brand’s goals"),
+  },
+  {
+    name: "",
+    role: "Head Manager",
+    initials: "",
+    duty: t("ดูแลการจัดหาพนักงานและคุณภาพของทีม", "Oversees staffing and the quality of the teams"),
+  },
+  {
+    name: "",
+    role: "Branch Manager",
+    initials: "",
+    duty: t("ดูแลทีมและงานในแต่ละพื้นที่", "Looks after the teams and work in each area"),
+  },
 ];

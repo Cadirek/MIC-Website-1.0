@@ -94,15 +94,8 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="fbot">
             <span>© 2026 {COMPANY.name}</span>
             <nav aria-label={t("นโยบาย", "Policies")}>
-              {[
-                t("นโยบายความเป็นส่วนตัว", "Privacy policy"),
-                t("นโยบายคุกกี้", "Cookie policy"),
-                t("ตั้งค่าคุกกี้", "Cookie settings"),
-              ].map((name) => (
-                <Soon key={name} message={t(`ยังไม่มีหน้า${name}`, `The “${name}” page is not available yet`)}>
-                  {name}
-                </Soon>
-              ))}
+              <Link href="/privacy">{t("นโยบายความเป็นส่วนตัว", "Privacy policy")}</Link>
+              <Link href="/privacy#cookies">{t("นโยบายคุกกี้", "Cookie policy")}</Link>
             </nav>
             <SocialLinks lang={lang} />
           </div>

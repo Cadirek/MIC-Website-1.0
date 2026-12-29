@@ -5,6 +5,7 @@ import { SocialLinks } from "../footer";
 import { Icon } from "../icon";
 import { CheckedForm } from "./checked-form";
 import { FillFromLink } from "./fill-from-link";
+import { PolicyLink } from "./policy-link";
 
 const FROM_LINK = ["service", "topic"];
 
@@ -171,10 +172,13 @@ export function ContactSection({ lang, compact }: { lang: Lang; compact?: boolea
                 </label>
                 <label className="full consent">
                   <input name="consent" type="checkbox" />
-                  {t(
-                    "ยินยอมให้ MIC Organize เก็บและใช้ข้อมูลนี้เพื่อติดต่อกลับ ตามนโยบายความเป็นส่วนตัว",
-                    "I allow MIC Organize to store and use these details to contact me, as described in the privacy policy",
-                  )}
+                  <span>
+                    {t(
+                      "ยินยอมให้ MIC Organize เก็บและใช้ข้อมูลนี้เพื่อติดต่อกลับ ตาม",
+                      "I allow MIC Organize to store and use these details to contact me, as described in the ",
+                    )}
+                    <PolicyLink />
+                  </span>
                 </label>
                 <div className="full">
                   <button className="btn b-pri" type="submit">
