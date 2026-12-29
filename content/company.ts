@@ -4,8 +4,9 @@ import type { Say } from "@/lib/lang";
 export const COMPANY = {
   name: "MIC Organize",
   site: "https://micorganize.com",
-  legalName: "",
-  registrationNumber: "",
+  /* From the company certificate, given by MIC. The English registered name is not known yet, so both languages show this one. */
+  legalName: "บริษัท เอ็มไอซี ออแกไนซ์ จำกัด",
+  registrationNumber: "0105559127808",
   recruitmentLicence: "",
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=235%2F15%20Preecha%20Ram%202%2C%20Rat%20Phatthana%2C%20Saphan%20Sung%2C%20Bangkok%2010240",

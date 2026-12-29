@@ -197,37 +197,3 @@ export function WelcomeArt() {
     </svg>
   );
 }
-
-/* Large icons on a 48 x 48 grid. The second path is in the brand colour. */
-const DUO = {
-  target: ["M5 26a17 17 0 1 0 34 0a17 17 0 1 0-34 0M13 26a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M22 26L40 8M34 7v7h7"],
-  flag: ["M10 44V6M10 8c9-5 15 5 27 0v20c-12 5-18-5-27 0", "M18 18l5 5 8-9"],
-  people: ["M10 15a8 8 0 1 0 16 0a8 8 0 1 0-16 0M4 42c0-18 28-18 28 0", "M32 8a8 8 0 0 1 0 14M37 28c5 3 7 8 7 14"],
-  mega: ["M8 20h8L34 9v30L16 28H8a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3ZM13 28l4 13h5l-3-12", "M40 17c4 4 4 10 0 14"],
-  paper: ["M10 6h20l8 8v28H10ZM30 6v8h8", "M17 27l5 5 9-10"],
-  link: [
-    "M18 12a6 6 0 1 0 12 0a6 6 0 1 0-12 0M4 34a6 6 0 1 0 12 0a6 6 0 1 0-12 0M32 34a6 6 0 1 0 12 0a6 6 0 1 0-12 0",
-    "M20 17l-7 12M28 17l7 12M16 34h16",
-  ],
-  shield: ["M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11Z", "M17 24l5 5 9-10"],
-} as const;
-export type DuoName = keyof typeof DUO;
-
-export function DuoIcon({ name }: { name: DuoName }) {
-  const [main, accent] = DUO[name];
-  return (
-    <svg
-      className="duo-i"
-      viewBox="0 0 48 48"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={main} />
-      <path d={accent} stroke="var(--accent)" />
-    </svg>
-  );
-}

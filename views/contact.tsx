@@ -4,7 +4,6 @@ import { Link } from "@/components/link";
 import { Icon, type IconName } from "@/components/icon";
 import { MiniSteps } from "@/components/ui";
 import { Soon } from "@/components/soon";
-import { Waiting } from "@/components/waiting";
 import { ContactSection } from "@/components/forms/contact-section";
 import { Thai } from "@/lib/thai";
 import { COMPANY, address, hours } from "@/content/company";
@@ -175,15 +174,11 @@ export function ContactPage({ lang }: { lang: Lang }) {
               <dl className="fx glass">
                 <div>
                   <dt>{t("ชื่อนิติบุคคล", "Registered company name")}</dt>
-                  <dd>
-                    {COMPANY.legalName || (
-                      <Waiting>{t("รอใส่ตามหนังสือรับรอง", "To be added from the company certificate")}</Waiting>
-                    )}
-                  </dd>
+                  <dd lang="th">{COMPANY.legalName}</dd>
                 </div>
                 <div>
                   <dt>{t("เลขทะเบียนนิติบุคคล", "Company registration number")}</dt>
-                  <dd>{COMPANY.registrationNumber || <Waiting />}</dd>
+                  <dd>{COMPANY.registrationNumber}</dd>
                 </div>
                 <div>
                   <dt>{t("สำนักงานใหญ่", "Head office")}</dt>

@@ -91,7 +91,7 @@ const sections = (t: Say): { id: string; title: string; body: ReactNode }[] => {
       body: (
         <>
           <p>
-            {COMPANY.legalName || <Waiting>{t("รอใส่ชื่อตามหนังสือรับรอง", "Registered name to be added")}</Waiting>}{" "}
+            <span lang="th">{COMPANY.legalName}</span>{" "}
             {t(
               "(“MIC Organize” หรือ “เรา”) เป็นผู้ควบคุมข้อมูลส่วนบุคคลที่เก็บผ่านเว็บไซต์นี้ ติดต่อเรื่องข้อมูลส่วนบุคคลได้ที่",
               "(“MIC Organize” or “we”) is the data controller for personal data collected through this website. For anything about your data, contact us at:",

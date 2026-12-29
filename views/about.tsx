@@ -1,6 +1,6 @@
 import { say, type Lang, type Say } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
-import { DuoIcon, PlanningArt, WelcomeArt, type DuoName } from "@/components/about-art";
+import { PlanningArt, WelcomeArt } from "@/components/about-art";
 import { Link } from "@/components/link";
 import { Icon } from "@/components/icon";
 import { Photo, type PhotoName } from "@/components/media";
@@ -17,74 +17,32 @@ export const aboutMeta = (lang: Lang) => {
   });
 };
 
-const goals = (t: Say): { icon: DuoName; title: string; text: string }[] => [
+const fields = (t: Say): { title: string; text: string }[] => [
   {
-    icon: "target",
-    title: t("วิสัยทัศน์", "Vision"),
-    text: t(
-      "เป็นทีมแรกที่แบรนด์นึกถึง เมื่อต้องการทั้งคนและงานอีเวนต์",
-      "To be the first team brands think of when they need both people and events",
-    ),
-  },
-  {
-    icon: "flag",
-    title: t("พันธกิจ", "Mission"),
-    text: t(
-      "สร้างงานที่ดีให้คนทำงาน และสร้างผลลัพธ์ที่วัดได้ให้แบรนด์",
-      "To create good jobs for people and measurable results for brands",
-    ),
-  },
-  {
-    icon: "people",
     title: t("ด้านบุคลากร", "People"),
     text: t(
-      "ดูแลตั้งแต่สรรหา คัดเลือก และอบรม ไปจนถึงสัญญาจ้าง เงินเดือน และประกันสังคม",
-      "From recruitment, selection and training to contracts, payroll and social security",
+      "เราดูแลตั้งแต่การสรรหา คัดเลือก และอบรม ไปจนถึงสัญญาจ้าง เงินเดือน และประกันสังคม ครอบคลุมพนักงานขายหน้าร้าน พนักงานสำนักงาน คลังสินค้า และทีมงานอีเวนต์ เพื่อให้องค์กรมีเวลากับธุรกิจหลักได้อย่างเต็มที่",
+      "We take care of everything from recruitment, selection and training to contracts, payroll and social security. This covers in-store sales staff, office staff, warehouse staff and event crews, so companies have their full time for their core business.",
     ),
   },
   {
-    icon: "mega",
     title: t("ด้านอีเวนต์", "Events"),
     text: t(
-      "วางแผน ออกแบบ ผลิต และดูแลหน้างาน พร้อมสรุปผลตามตัวชี้วัดที่ตกลงร่วมกัน",
-      "Planned, designed, produced and managed on site, then reviewed against the targets we agreed",
+      "เราวางแผน ออกแบบ ผลิต และดูแลหน้างาน ทั้งงานเปิดตัวสินค้า Roadshow บูธแสดงสินค้า สัมมนา และงานเลี้ยง พร้อมสรุปผลตามตัวชี้วัดที่ตกลงร่วมกัน",
+      "We plan, design, produce and manage events on site: product launches, roadshows, exhibition booths, seminars and parties. We then report the results against the targets we agreed.",
+    ),
+  },
+  {
+    title: t("ความมุ่งมั่น", "Our commitment"),
+    text: t(
+      "เราเชื่อว่างานที่ดีเริ่มจากคนที่พร้อม จึงให้ความสำคัญกับทั้งความสำเร็จของลูกค้าและคุณภาพชีวิตการทำงานของพนักงาน โดยยึดหลักการทำงานที่ชัดเจน ร่วมมือกันเป็นทีมเดียว และรับผิดชอบจนจบงาน เพื่อเป็นทีมแรกที่แบรนด์นึกถึง เมื่อต้องการทั้งคนและงานอีเวนต์",
+      "We believe good work starts with people who are ready, so we care about our clients’ success and our staff’s quality of working life alike. We work clearly, act as one team and stay responsible until the job is done, to be the first team brands think of when they need both people and events.",
     ),
   },
 ];
 
 /* Portraits from MIC, in the order they are shown. */
 const CREW: PhotoName[] = ["team-13", "team-16", "team-14", "team-20", "team-17", "team-22", "team-15", "team-25"];
-
-/* The first letters spell MIC, so the titles stay in English on the Thai page too. */
-const values = (t: Say): { icon: DuoName; title: string; text: string; more: string }[] => [
-  {
-    icon: "paper",
-    title: "Make it clear",
-    text: t("ชัดเจนตั้งแต่วันแรก", "Clear from day one"),
-    more: t(
-      "บอกราคา ขอบเขตงาน และข้อจำกัดให้ครบก่อนเริ่ม ไม่ให้ใครต้องเดา",
-      "We share the price, the scope and the limits before we start, so nobody has to guess",
-    ),
-  },
-  {
-    icon: "link",
-    title: "In it together",
-    text: t("ลูกค้า พนักงาน และเรา เป็นทีมเดียวกัน", "Clients, staff and MIC are one team"),
-    more: t(
-      "ฟังทั้งคนจ้างและคนทำงาน เพราะงานจะออกมาดีเมื่อทั้งสองฝ่ายไปด้วยกันได้",
-      "We listen to those who hire and those who do the work, because good work needs both",
-    ),
-  },
-  {
-    icon: "shield",
-    title: "Count on us",
-    text: t("รับงานแล้ว ดูแลจนจบ", "When we take a job, we see it through"),
-    more: t(
-      "เตรียมแผนสำรอง อยู่กับหน้างาน และแจ้งปัญหาพร้อมทางแก้",
-      "We keep a back-up plan, stay on site and bring a solution with every problem",
-    ),
-  },
-];
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const t = say(lang);
@@ -98,12 +56,10 @@ export function AboutPage({ lang }: { lang: Lang }) {
               <h1>
                 {t(
                   <>
-                    งานที่ดี
-                    <br />
-                    เริ่มจาก<span className="g nw">คนที่พร้อม</span>
+                    ทำความรู้จัก <span className="g">MIC</span>
                   </>,
                   <>
-                    Good work starts with <span className="g">people who are ready</span>
+                    Get to know <span className="g">MIC</span>
                   </>,
                 )}
               </h1>
@@ -140,32 +96,24 @@ export function AboutPage({ lang }: { lang: Lang }) {
               />
             </figure>
             <div>
-              <h2 id="a-st">{t("ที่มาของเรา", "Our story")}</h2>
+              <h2 id="a-st">{t("เกี่ยวกับเรา", "About us")}</h2>
               <p className="lead">
                 {t(
                   "บริษัทก่อตั้งขึ้นด้วยความตั้งใจที่จะยกระดับมาตรฐานการจัดงานในประเทศไทย ตลอดกว่า 10 ปีที่ผ่านมา เราส่งมอบงานแล้วกว่า 500\u00a0โครงการ ให้ลูกค้าองค์กรกว่า 20\u00a0ราย และปัจจุบันมีพนักงานในความดูแลกว่า 200 คน",
                   "The company was founded to raise the standard of events in Thailand. Over more than 10 years we have completed 500+ projects for 20+ corporate clients, and today we have 200+ staff in our care.",
                 )}
               </p>
-              <p className="lead">
-                {t(
-                  "เราให้ความสำคัญกับทั้งความสำเร็จของลูกค้าและคุณภาพชีวิตการทำงานของพนักงาน โดยยึดหลักการทำงานที่ชัดเจน ร่วมมือกันเป็นทีมเดียว และรับผิดชอบจนจบงาน",
-                  "We care about our clients’ success and our staff’s quality of working life alike. We work clearly, act as one team and stay responsible until the job is done.",
-                )}
-              </p>
             </div>
           </div>
         </section>
 
-        <section id="purpose" aria-labelledby="a-pp">
+        <section aria-label={t("สิ่งที่เราทำและความมุ่งมั่น", "What we do and our commitment")}>
           <div className="wrap">
-            <h2 id="a-pp">{t("วิสัยทัศน์ พันธกิจ และสิ่งที่เราทำ", "Vision, mission and what we do")}</h2>
-            <ul className="goals">
-              {goals(t).map(({ icon, title, text }) => (
+            <ul className="rail">
+              {fields(t).map(({ title, text }) => (
                 <li key={title}>
-                  <DuoIcon name={icon} />
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <h2>{title}</h2>
+                  <p className="lead">{text}</p>
                 </li>
               ))}
             </ul>
@@ -183,31 +131,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
                     alt={t("ทีมงาน MIC", "MIC team member")}
                     sizes="(max-width: 600px) 46vw, (max-width: 1140px) 24vw, 250px"
                   />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="way" aria-labelledby="a-wa">
-          <div className="wrap">
-            <h2 id="a-wa">
-              {t(
-                <>
-                  วิถี <span className="g">MIC</span>
-                </>,
-                <>
-                  The <span className="g">MIC Way</span>
-                </>,
-              )}
-            </h2>
-            <ul className="vals">
-              {values(t).map(({ icon, title, text, more }) => (
-                <li className="glass" key={title}>
-                  <DuoIcon name={icon} />
-                  <h3 lang="en">{title}</h3>
-                  <b>{text}</b>
-                  <p>{more}</p>
                 </li>
               ))}
             </ul>
