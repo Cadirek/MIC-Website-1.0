@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect } from "react";
 
 const CARDS =
-  ".stats,.tile,.svc article,.steps li,.reel-wrap,.work,.flow li,.case,.quote,.join,.post,.ct,.srow,.posg>div,.shots .pic,.plan li,.paper,.et,.q4>div,.gan,.ops>div,.bf,.sumc,.tri,.pair a,.aim,.way>li,.vows>div,.gist,.tm>div,.reg .fx,.feat,.jlist details,.apw,.rcs a,.map,.cta,.law";
+  ".stats,.tile,.svc article,.steps li,.reel-wrap,.work,.flow li,.case,.quote,.join,.post,.ct,.srow,.posg>div,.shots .pic,.plan li,.paper,.et,.q4>div,.gan,.ops>div,.bf,.sumc,.gist,.crew>li,.vals>li,.hire,.reg .fx,.feat,.jlist details,.apw,.rcs a,.map,.cta,.law";
 
 /** Cards fade up once as they enter the screen. Skipped for visitors who prefer less motion. */
 export function Reveal() {

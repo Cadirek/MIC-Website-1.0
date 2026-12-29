@@ -45,6 +45,14 @@ const PHOTO_SIZE = {
   "pantum-seacon": [1440, 900],
   "brother-temca": [1440, 900],
   "nakarat-awards": [1440, 900],
+  "team-13": [480, 480],
+  "team-14": [480, 480],
+  "team-15": [480, 480],
+  "team-16": [480, 480],
+  "team-17": [480, 480],
+  "team-20": [480, 480],
+  "team-22": [480, 480],
+  "team-25": [480, 480],
 } as const;
 
 export type PhotoName = keyof typeof PHOTO_SIZE;

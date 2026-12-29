@@ -34,7 +34,10 @@ export const stats = (t: Say) => [
   { value: "20+", label: t("ลูกค้าองค์กร", "corporate clients") },
 ];
 
-/* The duties are a draft from the job titles, for MIC to confirm. */
+/*
+ * Not on the site for now: the About page can show the managers once all four names are known.
+ * The duties are a draft from the job titles, for MIC to confirm.
+ */
 export const team = (t: Say) => [
   {
     name: "Adirek Chumchuen",

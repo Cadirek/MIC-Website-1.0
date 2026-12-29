@@ -3,9 +3,11 @@ import { pageMeta } from "@/lib/page-meta";
 import { Link } from "@/components/link";
 import { Icon, type IconName } from "@/components/icon";
 import { MiniSteps } from "@/components/ui";
+import { Soon } from "@/components/soon";
+import { Waiting } from "@/components/waiting";
 import { ContactSection } from "@/components/forms/contact-section";
 import { Thai } from "@/lib/thai";
-import { COMPANY, address } from "@/content/company";
+import { COMPANY, address, hours } from "@/content/company";
 
 export const contactMeta = (lang: Lang) => {
   const t = say(lang);
@@ -133,6 +135,81 @@ export function ContactPage({ lang }: { lang: Lang }) {
                   <Icon name="ext" />
                 </a>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec" id="company" aria-labelledby="k-co">
+          <div className="wrap">
+            <div className="reg">
+              <div>
+                <p className="eb">Company Profile</p>
+                <h2 className="t" id="k-co">
+                  {t(
+                    <>
+                      ข้อมูลสำหรับ<span className="g nw">ขึ้นทะเบียนผู้ขาย</span>
+                    </>,
+                    <>
+                      Details for <span className="g">vendor registration</span>
+                    </>,
+                  )}
+                </h2>
+                <p className="lead">
+                  {t(
+                    <>
+                      ฝ่ายจัดซื้อใช้ข้อมูลนี้ได้ทันที หรือดาวน์โหลด<span className="nw">เอกสารแนะนำบริษัทฉบับเต็ม</span>
+                    </>,
+                    <>Your purchasing team can use these details right away, or download the full company profile</>,
+                  )}
+                </p>
+                <div className="row">
+                  <Soon
+                    className="btn b-pri"
+                    message={t("ยังไม่มีไฟล์ Company Profile", "The Company Profile file is not available yet")}
+                  >
+                    <Icon name="file" />
+                    {t("ดาวน์โหลด Company Profile", "Download Company Profile")}
+                  </Soon>
+                </div>
+              </div>
+              <dl className="fx glass">
+                <div>
+                  <dt>{t("ชื่อนิติบุคคล", "Registered company name")}</dt>
+                  <dd>
+                    {COMPANY.legalName || (
+                      <Waiting>{t("รอใส่ตามหนังสือรับรอง", "To be added from the company certificate")}</Waiting>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("เลขทะเบียนนิติบุคคล", "Company registration number")}</dt>
+                  <dd>{COMPANY.registrationNumber || <Waiting />}</dd>
+                </div>
+                <div>
+                  <dt>{t("สำนักงานใหญ่", "Head office")}</dt>
+                  <dd>{address(t)}</dd>
+                </div>
+                <div>
+                  <dt>{t("โทรศัพท์", "Phone")}</dt>
+                  <dd>
+                    <a className="tl" href={COMPANY.phoneHref}>
+                      {COMPANY.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("อีเมล", "Email")}</dt>
+                  <dd>
+                    <a className="tl" href={`mailto:${COMPANY.email}`}>
+                      {COMPANY.email}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("เวลาทำการ", "Office hours")}</dt>
+                  <dd>{hours(t)}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>

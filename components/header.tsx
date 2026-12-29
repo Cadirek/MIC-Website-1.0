@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COMPANY } from "@/content/company";
 import { jobs } from "@/content/jobs";
 import { LANGS, localPath, plainPath, type Say } from "@/lib/lang";
@@ -23,17 +23,6 @@ const menu = (t: Say) => [
   { href: "/careers", text: t("ร่วมงานกับเรา", "Careers"), small: true },
   { href: "/contact", text: t("ติดต่อเรา", "Contact") },
 ];
-
-const aboutMenu = (t: Say) => [
-  { href: "/about", text: t("รู้จัก MIC", "Who We Are") },
-  { href: "/about#purpose", text: t("เป้าหมายของเรา", "Our Purpose") },
-  { href: "/about#way", text: t("วิถี MIC", "The MIC Way") },
-  { href: "/about#people", text: t("ทีมผู้บริหาร", "Our People") },
-  { href: "/about#join", text: t("ร่วมงานกับ MIC", "Work with MIC") },
-];
-
-/* Same width as in styles/site.css: above it the menu is a row, below it a panel. */
-const isRow = () => matchMedia("(min-width: 1181px)").matches;
 
 /* Opens the contact form with the service of the current page already chosen. */
 const contactLink = (pathname: string) => {
@@ -60,79 +49,6 @@ function LanguageLinks({ names, className }: { names: { th: string; en: string }
       {names[code]}
     </a>
   ));
-}
-
-/* "About" stays a link. Its list opens on hover, or with the arrow button for touch and keyboard. */
-function AboutMenu({ text, current }: { text: string; current: boolean }) {
-  const t = useSay();
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
-  const arrow = useRef<HTMLButtonElement>(null);
-  const hovered = useRef(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || !isRow()) return;
-      if (box.current?.contains(document.activeElement)) arrow.current?.focus();
-      setOpen(false);
-    };
-    const onPress = (event: PointerEvent) => {
-      if (isRow() && !box.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPress);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPress);
-    };
-  }, [open]);
-
-  const hover = (event: ReactPointerEvent, inside: boolean) => {
-    if (event.pointerType !== "mouse" || !isRow()) return;
-    hovered.current = inside;
-    setOpen(inside);
-  };
-
-  return (
-    <div
-      className={open ? "nsub open" : "nsub"}
-      ref={box}
-      onPointerEnter={(event) => hover(event, true)}
-      onPointerLeave={(event) => hover(event, false)}
-      onBlur={(event) => {
-        if (isRow() && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <Link href="/about" aria-current={current ? "page" : undefined} onClick={() => setOpen(false)}>
-        {text}
-      </Link>
-      <button
-        type="button"
-        ref={arrow}
-        aria-expanded={open}
-        aria-controls="about-menu"
-        aria-label={t("เมนูย่อยของเกี่ยวกับเรา", "More under About")}
-        onClick={(event) => {
-          event.stopPropagation();
-          setOpen(hovered.current || !open);
-        }}
-      >
-        <Icon name="down" />
-      </button>
-      <div className="nsub-list" id="about-menu">
-        <ul>
-          {aboutMenu(t).map(({ href, text }) => (
-            <li key={href}>
-              <Link href={href} onClick={() => setOpen(false)}>
-                {text}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
 }
 
 export function Header() {
@@ -167,7 +83,6 @@ export function Header() {
         >
           {menu(t).map(({ href, text, small }) => {
             const current = pathname === href || pathname.startsWith(`${href}/`);
-            if (href === "/about") return <AboutMenu key={href} text={text} current={current} />;
             return (
               <Link
                 key={href}
