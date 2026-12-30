@@ -131,12 +131,10 @@ const steps = (t: Say): Item[] => [
     t("ช่วงราคาเงา (Shadow Pricing):", "Shadow pricing period:"),
     t(
       <>
-        ทดลองจำลองการคิดเงินแบบใหม่คู่ขนานไปกับการจ่ายเงินแบบเดิมเป็นเวลา <strong>1 ไตรมาส</strong> ตามคำแนะนำของ{" "}
-        <em>Everest Group</em>
+        ทดลองจำลองการคิดเงินแบบใหม่คู่ขนานไปกับการจ่ายเงินแบบเดิม ตามคำแนะนำของ <em>Everest Group</em>
       </>,
       <>
-        try out the new way of charging on paper, alongside the existing payments, for <strong>1 quarter</strong>, as
-        advised by <em>Everest Group</em>.
+        try out the new way of charging on paper, alongside the existing payments, as advised by <em>Everest Group</em>.
       </>,
     ),
   ],
