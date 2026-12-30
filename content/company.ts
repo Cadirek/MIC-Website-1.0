@@ -17,8 +17,8 @@ export const COMPANY = {
   supportEmail: "support@micorganize.com",
 };
 
-/* true while the site still holds sample text: asks search engines not to list the site. */
-export const DRAFT = true;
+/* Set to true to ask search engines not to list the site. */
+export const DRAFT = false;
 
 export const address = (t: Say) =>
   t(
