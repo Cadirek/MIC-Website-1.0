@@ -11,8 +11,8 @@ export const lines = (items: Item[]) =>
     </li>
   ));
 
-/** The same for a list of plain sentences. */
-export const plainLines = (items: string[]) => items.map((text) => <li key={text}>{text}</li>);
+/** The same for a list of sentences without a label. */
+export const plainLines = (items: ReactNode[]) => items.map((text, i) => <li key={i}>{text}</li>);
 
 /** A list item with a bold label and its own labelled points below it. */
 export type Stage = [label: string, points: Item[]];

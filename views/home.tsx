@@ -233,21 +233,8 @@ export function HomePage({ lang }: { lang: Lang }) {
                     </summary>
                     <p>
                       {t(
-                        <>
-                          MIC เป็นนายจ้างตามสัญญา ดูแลเงินเดือน ประกันสังคม และเอกสารแรงงาน ส่วนองค์กรของคุณมอบหมายงานและดูแลหน้างาน
-                          ถ้างานนั้นเป็นส่วนหนึ่งของธุรกิจของคุณ กฎหมายถือว่าคุณเป็นนายจ้างด้วย (มาตรา 11/1){" "}
-                          <Link className="tl" href="/insights/outsource-5">
-                            อ่านรายละเอียด
-                          </Link>
-                        </>,
-                        <>
-                          MIC is the employer under the contract and handles pay, social security and labour documents.
-                          Your company assigns the work and supervises on site. If the work is part of your business,
-                          the law treats you as an employer too (Section 11/1).{" "}
-                          <Link className="tl" href="/insights/outsource-5">
-                            Read the details
-                          </Link>
-                        </>,
+                        "MIC เป็นนายจ้างตามสัญญา ดูแลเงินเดือน ประกันสังคม และเอกสารแรงงาน ส่วนองค์กรของคุณมอบหมายงานและดูแลหน้างาน ถ้างานนั้นเป็นส่วนหนึ่งของธุรกิจของคุณ กฎหมายถือว่าคุณเป็นนายจ้างด้วย (มาตรา 11/1)",
+                        "MIC is the employer under the contract and handles pay, social security and labour documents. Your company assigns the work and supervises on site. If the work is part of your business, the law treats you as an employer too (Section 11/1).",
                       )}
                     </p>
                   </details>

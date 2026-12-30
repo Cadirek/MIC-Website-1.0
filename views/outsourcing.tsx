@@ -217,18 +217,12 @@ export function OutsourcingPage({ lang }: { lang: Lang }) {
                   <>
                     ตามมาตรา 11/1 ของ <span className="nw">พ.ร.บ.คุ้มครองแรงงาน</span>{" "}
                     ถ้างานนั้นเป็นส่วนหนึ่งของการผลิตหรือธุรกิจของคุณ กฎหมายถือว่าคุณเป็นนายจ้างของพนักงาน Outsource ด้วย
-                    และคนที่ทำงานแบบเดียวกับพนักงานประจำต้องได้สวัสดิการที่เป็นธรรมโดยไม่เลือกปฏิบัติ{" "}
-                    <Link className="tl nw" href="/insights/outsource-5">
-                      อ่าน 5 เรื่องที่ HR ควรรู้
-                    </Link>
+                    และคนที่ทำงานแบบเดียวกับพนักงานประจำต้องได้สวัสดิการที่เป็นธรรมโดยไม่เลือกปฏิบัติ
                   </>,
                   <>
                     Under Section 11/1 of the Labour Protection Act, if the work is part of your production or business,
                     the law treats you as an employer of the outsourced staff as well. People doing the same kind of
-                    work as your permanent staff must receive fair benefits without discrimination.{" "}
-                    <Link className="tl" href="/insights/outsource-5">
-                      Read 5 things HR should know
-                    </Link>
+                    work as your permanent staff must receive fair benefits without discrimination.
                   </>,
                 )}
               </p>

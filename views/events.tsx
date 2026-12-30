@@ -222,22 +222,6 @@ export function EventsPage({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ol>
-            <p className="small">
-              {t(
-                <>
-                  ดูรายการที่ต้องทำในแต่ละช่วงได้ที่{" "}
-                  <Link className="tl" href="/insights/launch-checklist">
-                    เช็กลิสต์งานเปิดตัวสินค้า
-                  </Link>
-                </>,
-                <>
-                  See the to-do list for each stage in the{" "}
-                  <Link className="tl" href="/insights/launch-checklist">
-                    product launch checklist
-                  </Link>
-                </>,
-              )}
-            </p>
           </div>
         </section>
 
@@ -302,21 +286,8 @@ export function EventsPage({ lang }: { lang: Lang }) {
                     <dt>{t("ชิงโชคหรือจับรางวัล", "Lucky draws and prize raffles")}</dt>
                     <dd>
                       {t(
-                        <>
-                          ต้องมีใบอนุญาตก่อนเริ่มกิจกรรม กรุงเทพฯ ยื่นที่กรมการปกครอง จังหวัดอื่นยื่นที่อำเภอ เผื่อเวลาพิจารณาอย่างน้อย 15
-                          วันทำการ{" "}
-                          <Link className="tl" href="/insights/lucky-draw">
-                            อ่านรายละเอียด
-                          </Link>
-                        </>,
-                        <>
-                          You need a permit before the activity starts. In Bangkok, apply to the Department of
-                          Provincial Administration; in other provinces, to the district office. Allow at least 15
-                          working days for review.{" "}
-                          <Link className="tl" href="/insights/lucky-draw">
-                            Read the details
-                          </Link>
-                        </>,
+                        "ต้องมีใบอนุญาตก่อนเริ่มกิจกรรม กรุงเทพฯ ยื่นที่กรมการปกครอง จังหวัดอื่นยื่นที่อำเภอ เผื่อเวลาพิจารณาอย่างน้อย 15 วันทำการ",
+                        "You need a permit before the activity starts. In Bangkok, apply to the Department of Provincial Administration; in other provinces, to the district office. Allow at least 15 working days for review.",
                       )}
                     </dd>
                   </div>
