@@ -119,6 +119,7 @@ export const jobs = (t: Say): Job[] => [
   panasonicPc(t, {
     id: "pc-panasonic-mega-bangna",
     photos: [
+      { name: "homepro-front", alt: t("ป้ายหน้าร้านโฮมโปร", "The sign at the front of a HomePro store") },
       {
         name: "homepro-lamps",
         alt: t("โคมไฟและหลอดไฟที่เปิดไฟโชว์สองข้างทางเดิน", "Lit lamps and bulbs on display on both sides of an aisle"),
@@ -127,7 +128,6 @@ export const jobs = (t: Say): Job[] => [
         name: "homepro-pendants",
         alt: t("โคมแขวนที่เปิดไฟโชว์ใต้เพดานของโฮมโปร", "Lit hanging lamps under the ceiling of a HomePro store"),
       },
-      { name: "homepro-front", alt: t("ป้ายหน้าร้านโฮมโปร", "The sign at the front of a HomePro store") },
     ],
     title: t(
       "พนักงานขาย (PC) [หลอดไฟ Panasonic] [โฮมโปร เมกาบางนา]",
