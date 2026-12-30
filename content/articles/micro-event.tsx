@@ -227,7 +227,7 @@ export default function MicroEvent({ lang }: { lang: Lang }) {
         </p>
         <p>
           {t(
-            "อย่างไรก็ตาม ตัวเลขนี้ไม่ได้แปลว่างานเล็กจะดีกว่างานใหญ่เสมอไป เพราะงานใหญ่สามารถสร้างกระแสข่าวและภาพจำที่งานเล็กให้ไม่ได้ และการจัดงานถึง 6 ครั้งก็ใช้กำลังแรงของทีมงานมากกว่าเช่นกัน ดังนั้น องค์กรควรนำวิธีคิดนี้ไปคำนวณกับตัวเลขจริงของตนเองก่อนตัดสินใจ",
+            "อย่างไรก็ตาม ตัวเลขนี้ไม่ได้แปลว่างานเล็กจะดีกว่างานใหญ่เสมอไป เพราะงานใหญ่สามารถสร้างกระแสข่าวและภาพจำที่งานเล็กให้ไม่ได้ และการจัดงานถึง 6 ครั้งก็ใช้กำลังแรงงานของทีมงานมากกว่าเช่นกัน ดังนั้น องค์กรควรนำวิธีคิดนี้ไปคำนวณกับตัวเลขจริงของตนเองก่อนตัดสินใจ",
             "This does not mean that small events are always better. A large event can create news and an impression that a small one cannot, and 6 events also take more work from the team. Use this method with your own real figures before you decide.",
           )}
         </p>

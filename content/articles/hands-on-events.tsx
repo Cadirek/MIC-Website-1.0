@@ -43,7 +43,7 @@ const swaps = (t: Say) => [
 
 const steps = (t: Say): Item[] => [
   [
-    t("กำหนดเป้าหมายลัพธ์:", "Set the result you want:"),
+    t("กำหนดเป้าหมายผลลัพธ์:", "Set the result you want:"),
     t(
       "เขียนให้ชัดว่าเมื่อผู้ร่วมงานเดินออกจากกิจกรรมนี้ พวกเขาควรทำอะไรเป็น รู้สึกอย่างไร หรือได้รู้จักใครเพิ่มเติม",
       "write down clearly what guests should be able to do, how they should feel or whom they should have met when they leave the activity.",
