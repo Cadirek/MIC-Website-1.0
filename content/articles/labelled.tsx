@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
+
 /** A list item that starts with a bold label. */
-export type Item = [label: string, text: string];
+export type Item = [label: string, text: ReactNode];
 
 /** The <li> elements for a list of labelled items. A plain function, so that <Thai> can see the text. */
 export const lines = (items: Item[]) =>

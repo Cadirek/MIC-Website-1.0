@@ -34,6 +34,24 @@ import A32, { headings as h32 } from "./ai-stage-design";
 import A33, { headings as h33 } from "./ai-venue-budget";
 import A34, { headings as h34 } from "./ai-event-staffing";
 import A35, { headings as h35 } from "./ai-crowd-safety";
+import A36, { headings as h36 } from "./ai-event-pr";
+import A37, { headings as h37 } from "./ai-attendance";
+import A38, { headings as h38 } from "./ai-event-assistant";
+import A39, { headings as h39 } from "./ai-business-matching";
+import A40, { headings as h40 } from "./ai-brand-activation";
+import A41, { headings as h41 } from "./ai-event-results";
+import A42, { headings as h42 } from "./event-360";
+import A43, { headings as h43 } from "./one-organizer";
+import A44, { headings as h44 } from "./event-to-store";
+import A45, { headings as h45 } from "./hands-on-events";
+import A46, { headings as h46 } from "./micro-event";
+import A47, { headings as h47 } from "./event-safety";
+import A48, { headings as h48 } from "./event-trends-2027";
+import A49, { headings as h49 } from "./event-budget-2027";
+import A50, { headings as h50 } from "./measure-events";
+import A51, { headings as h51 } from "./sustainable-events";
+import A52, { headings as h52 } from "./event-ip";
+import A53, { headings as h53 } from "./event-plan-2032";
 
 /* Add new articles here and in content/posts.ts, with the same id. */
 export const ARTICLES = {
@@ -73,6 +91,24 @@ export const ARTICLES = {
   "ai-venue-budget": { Body: A33, headings: h33 },
   "ai-event-staffing": { Body: A34, headings: h34 },
   "ai-crowd-safety": { Body: A35, headings: h35 },
+  "ai-event-pr": { Body: A36, headings: h36 },
+  "ai-attendance": { Body: A37, headings: h37 },
+  "ai-event-assistant": { Body: A38, headings: h38 },
+  "ai-business-matching": { Body: A39, headings: h39 },
+  "ai-brand-activation": { Body: A40, headings: h40 },
+  "ai-event-results": { Body: A41, headings: h41 },
+  "event-360": { Body: A42, headings: h42 },
+  "one-organizer": { Body: A43, headings: h43 },
+  "event-to-store": { Body: A44, headings: h44 },
+  "hands-on-events": { Body: A45, headings: h45 },
+  "micro-event": { Body: A46, headings: h46 },
+  "event-safety": { Body: A47, headings: h47 },
+  "event-trends-2027": { Body: A48, headings: h48 },
+  "event-budget-2027": { Body: A49, headings: h49 },
+  "measure-events": { Body: A50, headings: h50 },
+  "sustainable-events": { Body: A51, headings: h51 },
+  "event-ip": { Body: A52, headings: h52 },
+  "event-plan-2032": { Body: A53, headings: h53 },
 };
 
 export type ArticleId = keyof typeof ARTICLES;
