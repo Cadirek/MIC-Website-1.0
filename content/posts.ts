@@ -10,11 +10,298 @@ export type Post = {
   unit: Unit;
   title: string;
   intro: string;
+  /** Shown before the date when the article names its author. */
+  by?: string;
   minutes: number;
   updated: string;
 };
 
 export const posts = (t: Say): Post[] => [
+  {
+    id: "ai-outsourcing",
+    photo: { name: "city-office", position: "50% 40%" },
+    unit: "outsourcing",
+    title: t(
+      "AI กับงาน Outsourcing: [ยกระดับบริการ][ตั้งแต่สรรหาคน][จนถึงวัดผล]",
+      "AI in outsourcing: better service from hiring to results",
+    ),
+    intro: t(
+      "งานส่วนใดควรให้ AI ช่วย งานส่วนใดต้องให้คนดูแล และควรตกลงอะไรกับผู้ให้บริการก่อนเริ่มใช้งานจริง",
+      "Which work AI should help with, which work people must look after, and what to agree with your provider before you start.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "choose-partner",
+    photo: { name: "mic-office", position: "15% 50%" },
+    unit: "outsourcing",
+    title: t(
+      "เลือกพันธมิตร Outsource [ในยุค AI ให้คุ้มค่า][และควบคุมความเสี่ยงได้]",
+      "Choosing an outsourcing partner in the AI era: good value, controlled risk",
+    ),
+    intro: t(
+      "ลำดับการตัดสินใจ ตั้งแต่เลือกงานที่ควรจ้าง คิดต้นทุนที่แท้จริง ตรวจสอบการใช้ AI จนถึงข้อตกลงที่ควรระบุไว้ในสัญญา",
+      "The decision step by step: which work to outsource, what it really costs, how to check the AI, and what the contract should say.",
+    ),
+    by: "MIC Organize",
+    minutes: 6,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-call-center",
+    photo: { name: "mic-office", position: "100% 50%" },
+    unit: "outsourcing",
+    title: t(
+      "AI หรือพนักงาน: [ออกแบบ Call Center ให้คุ้มค่า][และยังดูแลลูกค้าได้ดี]",
+      "AI or people: a call center that is good value and still cares for customers",
+    ),
+    intro: t(
+      "แบ่งงานระหว่าง AI กับพนักงานตามความเสี่ยงของเรื่อง วัดความคุ้มค่าจากต้นทุนต่อเรื่องที่แก้จบ และกำหนดจุดส่งต่องานให้ชัดเจน",
+      "Divide work between AI and staff by risk, measure value by the cost per resolved issue, and set clear points for handing over.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "call-center-cost",
+    photo: { name: "call-center", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t("ลดต้นทุน Call Center [โดยไม่ลดคุณภาพบริการ]", "Cutting call center costs without cutting service quality"),
+    intro: t(
+      "เริ่มจากลดเหตุที่ลูกค้าต้องติดต่อเข้ามา จัดกำลังคนให้ตรงกับช่วงที่มีงานจริง แล้วจึงลงทุนกับเทคโนโลยีตามลำดับความสำคัญ",
+      "Start by reducing the reasons customers contact you, match staff to real demand, then invest in technology in order of importance.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "call-center-2027",
+    photo: { name: "office-team", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t(
+      "ทิศทาง Outsource [Call Center ปี 2570 กับ] 5 เรื่อง[ที่องค์กรควรเตรียม]",
+      "Outsourced call centers in 2027: 5 things to prepare for",
+    ),
+    intro: t(
+      "5 แนวโน้มที่จะส่งผลต่อการจ้าง Outsource Call Center สิ่งที่ควรเตรียมในแต่ละเรื่อง และแผน 90 วันก่อนถึงรอบต่อสัญญา",
+      "5 trends that will affect call center outsourcing, what to prepare for each, and a 90-day plan before your contract renewal.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "payroll-technology",
+    photo: { name: "payroll-desk", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t(
+      "เทคโนโลยี Payroll [ยุคใหม่:] [ทำเงินเดือนให้แม่นยำ] [ปลอดภัย และตรวจสอบได้]",
+      "Modern payroll technology: accurate, secure and easy to check",
+    ),
+    intro: t(
+      "ความผิดพลาดมักเริ่มตรงไหน เครื่องมือแต่ละแบบช่วยอะไรได้ และต้องตรวจสอบอะไรก่อนเปลี่ยนระบบหรือจ้างผู้ให้บริการ",
+      "Where mistakes usually begin, what each tool can do, and what to check before you change systems or hire a provider.",
+    ),
+    by: "MIC Organize",
+    minutes: 6,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "what-is-ai-call-center",
+    photo: { name: "call-center-pair", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t(
+      "รู้จัก AI Call Center: [ทำงานอย่างไร] [และธุรกิจแบบใด][ควรเริ่มใช้]",
+      "What is an AI call center? How it works and who should start",
+    ),
+    intro: t(
+      "เกิดอะไรขึ้นบ้างในหนึ่งสาย ต่างจากระบบกดหมายเลขแบบเดิมอย่างไร พร้อมแบบประเมิน 6 ข้อและ 5 ขั้นตอนเริ่มทดลองใช้",
+      "What happens in a single call, how it differs from press-a-number systems, a 6-point readiness check and 5 steps to a trial.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-recruitment",
+    photo: { name: "dahua", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t(
+      "ใช้ AI ในงานสรรหาบุคลากร[อย่างมืออาชีพ:] [เร็วขึ้นโดยไม่พลาดคนที่ใช่]",
+      "Using AI professionally in recruitment: faster, without missing the right person",
+    ),
+    intro: t(
+      "แบ่งงานสรรหาเป็น 5 ช่วง ส่วนใดให้ AI ช่วย ส่วนใดคนต้องตัดสินใจ และต้องแจ้งอะไรให้ผู้สมัครทราบ",
+      "Recruitment in 5 stages: where AI helps, where people must decide, and what to tell applicants.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ml-recruitment",
+    photo: { name: "office-pair", position: "50% 30%" },
+    unit: "outsourcing",
+    title: t(
+      "Machine Learning [ในงานสรรหาบุคลากร:] [เข้าใจและตรวจสอบ][ก่อนเชื่อผล]",
+      "Machine learning in recruitment: understand it and check it before you trust the result",
+    ),
+    intro: t(
+      "คะแนนของผู้สมัครคิดมาจากอะไร บทเรียนจากองค์กรระดับโลก และ 3 วิธีตรวจสอบที่องค์กรทำเองได้",
+      "Where an applicant’s score comes from, lessons from global companies and 3 checks you can do yourself.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-recruitment-tools",
+    photo: { name: "office-desk", position: "50% 50%" },
+    unit: "outsourcing",
+    title: t(
+      "เลือกเครื่องมือ AI [สำหรับงานสรรหา:] [7 กลุ่มที่ HR ควรรู้จัก]",
+      "Choosing AI recruitment tools: 7 groups HR should know",
+    ),
+    intro: t(
+      "เริ่มจากปัญหาที่ต้องแก้ ทดสอบด้วยใบสมัครของตัวเอง แล้วให้คะแนนก่อนตัดสินใจซื้อ",
+      "Start from the problem, test with your own applications, and score each system before you buy.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "what-is-ats",
+    photo: { name: "pantum-ofm", position: "50% 20%" },
+    unit: "outsourcing",
+    title: t(
+      "ATS คืออะไร? [วางระบบติดตามผู้สมัคร][ให้ทำงานได้จริง]",
+      "What is an ATS? Setting up applicant tracking that really works",
+    ),
+    intro: t(
+      "ติดตามผู้สมัครตั้งแต่ยื่นใบสมัครจนถึงวันเริ่มงาน องค์กรแบบใดควรใช้ และแผนวางระบบ 6 สัปดาห์",
+      "Follow each applicant from application to first day, see which companies need one, and use a 6-week plan.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "hr-chatbot",
+    photo: { name: "iris", position: "50% 60%" },
+    unit: "outsourcing",
+    title: t(
+      "HR Chatbot: [ผู้ช่วยตอบคำถามพนักงาน] [เริ่มอย่างไรให้คนใช้จริง]",
+      "HR chatbots: how to start an assistant your staff will really use",
+    ),
+    intro: t(
+      "เรื่องใดให้แชตบอตตอบ เรื่องใดต้องให้คนดูแล เตรียมข้อมูลอย่างไร และทำอย่างไรให้พนักงานกล้าใช้",
+      "What a chatbot should answer, what people should handle, how to prepare, and how to earn your staff’s trust.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-events",
+    photo: { name: "blackmores-draw-1", position: "50% 40%" },
+    unit: "events",
+    title: t(
+      "AI กับงานอีเวนต์: [ใช้ตรงไหนได้ผล] [และตรงไหนต้องให้คนดูแล]",
+      "AI in events: where it works and where people must take charge",
+    ),
+    intro: t(
+      "งานใดให้ AI ช่วยได้ทันที งานใดต้องให้คนตัดสินใจ และวิธีเริ่มจากงานเดียวใน 4 ขั้นตอน",
+      "What AI can help with now, what needs a person’s decision, and how to begin with one task in 4 steps.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-event-planning",
+    photo: { name: "brother", position: "50% 40%" },
+    unit: "events",
+    title: t(
+      "ใช้ AI วางแผนงานอีเวนต์: [จากบรีฟลูกค้า][ถึงแผนที่ทีมใช้ได้จริง]",
+      "Planning events with AI: from the client’s brief to a plan your team can use",
+    ),
+    intro: t(
+      "ให้ AI ช่วยตั้งคำถามกับบรีฟ เขียนคำสั่งให้ครบ 5 ส่วน และตรวจข้อเท็จจริงก่อนส่งแผนให้ลูกค้า",
+      "Let AI question the brief, write prompts with 5 parts, and check the facts before the plan goes out.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-stage-design",
+    photo: { name: "fest", position: "50% 60%" },
+    unit: "events",
+    title: t(
+      "AI กับการออกแบบเวทีและบูธ: [จากไอเดียแรก][ถึงแบบที่ผลิตได้]",
+      "AI in stage and booth design: from first idea to a design you can build",
+    ),
+    intro: t(
+      "ใช้ภาพจาก AI ในช่วงใด ส่งต่อให้ผู้เชี่ยวชาญเมื่อไร และต้องเคลียร์สิทธิอะไรก่อนนำภาพไปใช้",
+      "When to use AI images, when to hand over to specialists, and which rights to clear before you use them.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-venue-budget",
+    photo: { name: "blackmores-booth", position: "50% 0" },
+    unit: "events",
+    title: t(
+      "เลือกสถานที่และคุมงบ[งานอีเวนต์ด้วย AI] [โดยไม่หลงราคาเริ่มต้น]",
+      "Choosing a venue and controlling the budget with AI, beyond the starting price",
+    ),
+    intro: t(
+      "ถามทุกสถานที่ด้วยคำถามชุดเดียวกัน เทียบยอดที่ต้องจ่ายจริง และไปดูสถานที่จริงก่อนตัดสินใจ",
+      "Ask every venue the same questions, compare what you really pay, and visit before you decide.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-event-staffing",
+    photo: { name: "event-crew", position: "0 50%" },
+    unit: "events",
+    title: t(
+      "AI กับการจัด[ทีมงานหน้างาน:] [คนพอ กะไม่ชน งานไม่สะดุด]",
+      "AI in event staffing: enough people, no shift clashes, no hold-ups",
+    ),
+    intro: t(
+      "คำนวณคนจากปริมาณงาน จับคู่คนให้ตรงกับจุดบริการ และเตรียมแผนสำรอง 3 ชั้นเมื่อมีคนขาด",
+      "Work out staff from the workload, match people to each point, and keep a 3-layer plan for absences.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
+  {
+    id: "ai-crowd-safety",
+    photo: { name: "band", position: "50% 40%" },
+    unit: "events",
+    title: t(
+      "AI ดูแลความหนาแน่น[ของผู้ร่วมงาน:] [ช่วยได้แค่ไหน] [และต้องเตรียมอะไร]",
+      "AI and crowd density: how much it helps and what to prepare",
+    ),
+    intro: t(
+      "บทเรียนจากไทย อังกฤษ และฝรั่งเศส แผนตอบสนอง 4 ระดับ และการนับคนโดยไม่เก็บใบหน้า",
+      "Lessons from Thailand, England and France, a 4-level response plan, and counting without storing faces.",
+    ),
+    by: "MIC Organize",
+    minutes: 5,
+    updated: t("ธันวาคม 2569", "December 2026"),
+  },
   {
     id: "outsource-5",
     photo: { name: "mic-office", position: "0 50%" },

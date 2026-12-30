@@ -21,6 +21,7 @@ export function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
   if (!post) notFound();
   const { Body, headings } = ARTICLES[post.id as ArticleId];
   const staffing = post.unit === "outsourcing";
+  const by = post.by ? t(`โดย ${post.by} · `, `By ${post.by} · `) : "";
   const all = posts(t);
   const place = all.findIndex((other) => other.id === post.id);
   // The articles after this one, then those before it, with the same topic first.
@@ -44,8 +45,8 @@ export function ArticlePage({ lang, id }: { lang: Lang; id: string }) {
                 <h1>{phrases(post.title)}</h1>
                 <p className="meta">
                   {t(
-                    `อัปเดต${post.updated} · อ่านประมาณ ${post.minutes} นาที`,
-                    `Updated ${post.updated} · ${post.minutes} min read`,
+                    `${by}อัปเดต${post.updated} · อ่านประมาณ ${post.minutes} นาที`,
+                    `${by}Updated ${post.updated} · ${post.minutes} min read`,
                   )}
                 </p>
                 <p className="lead">{phrases(post.intro)}</p>

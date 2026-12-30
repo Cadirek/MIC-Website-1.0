@@ -16,6 +16,24 @@ import A14, { headings as h14 } from "./payroll-handover";
 import A15, { headings as h15 } from "./product-sampling";
 import A16, { headings as h16 } from "./keep-store-staff";
 import A17, { headings as h17 } from "./company-party";
+import A18, { headings as h18 } from "./ai-outsourcing";
+import A19, { headings as h19 } from "./choose-partner";
+import A20, { headings as h20 } from "./ai-call-center";
+import A21, { headings as h21 } from "./call-center-cost";
+import A22, { headings as h22 } from "./call-center-2027";
+import A23, { headings as h23 } from "./payroll-technology";
+import A24, { headings as h24 } from "./what-is-ai-call-center";
+import A25, { headings as h25 } from "./ai-recruitment";
+import A26, { headings as h26 } from "./ml-recruitment";
+import A27, { headings as h27 } from "./ai-recruitment-tools";
+import A28, { headings as h28 } from "./what-is-ats";
+import A29, { headings as h29 } from "./hr-chatbot";
+import A30, { headings as h30 } from "./ai-events";
+import A31, { headings as h31 } from "./ai-event-planning";
+import A32, { headings as h32 } from "./ai-stage-design";
+import A33, { headings as h33 } from "./ai-venue-budget";
+import A34, { headings as h34 } from "./ai-event-staffing";
+import A35, { headings as h35 } from "./ai-crowd-safety";
 
 /* Add new articles here and in content/posts.ts, with the same id. */
 export const ARTICLES = {
@@ -37,6 +55,24 @@ export const ARTICLES = {
   "product-sampling": { Body: A15, headings: h15 },
   "keep-store-staff": { Body: A16, headings: h16 },
   "company-party": { Body: A17, headings: h17 },
+  "ai-outsourcing": { Body: A18, headings: h18 },
+  "choose-partner": { Body: A19, headings: h19 },
+  "ai-call-center": { Body: A20, headings: h20 },
+  "call-center-cost": { Body: A21, headings: h21 },
+  "call-center-2027": { Body: A22, headings: h22 },
+  "payroll-technology": { Body: A23, headings: h23 },
+  "what-is-ai-call-center": { Body: A24, headings: h24 },
+  "ai-recruitment": { Body: A25, headings: h25 },
+  "ml-recruitment": { Body: A26, headings: h26 },
+  "ai-recruitment-tools": { Body: A27, headings: h27 },
+  "what-is-ats": { Body: A28, headings: h28 },
+  "hr-chatbot": { Body: A29, headings: h29 },
+  "ai-events": { Body: A30, headings: h30 },
+  "ai-event-planning": { Body: A31, headings: h31 },
+  "ai-stage-design": { Body: A32, headings: h32 },
+  "ai-venue-budget": { Body: A33, headings: h33 },
+  "ai-event-staffing": { Body: A34, headings: h34 },
+  "ai-crowd-safety": { Body: A35, headings: h35 },
 };
 
 export type ArticleId = keyof typeof ARTICLES;
