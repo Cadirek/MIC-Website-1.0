@@ -1,9 +1,8 @@
 "use client";
 
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useLang, useSay } from "@/components/lang";
 import { COMPANY } from "@/content/company";
-
-import { useState, type FormEvent, type ReactNode } from "react";
 import { BRIEF_KEY } from "./fill-from-link";
 
 type Props = {

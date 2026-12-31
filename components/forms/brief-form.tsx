@@ -1,29 +1,27 @@
 "use client";
 
-import { localPath, type Say } from "@/lib/lang";
-
-import { useLang, useSay } from "@/components/lang";
-
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { briefQuestions } from "@/content/events";
+import { localPath } from "@/lib/lang";
 import { Icon } from "../icon";
+import { useLang, useSay } from "../lang";
 import { showMessage } from "../soon";
-import { Chips } from "../ui";
+import { Chips } from "./chips";
 import { BRIEF_KEY, FillFromLink } from "./fill-from-link";
 
-const questions = (t: Say) => [
-  ...briefQuestions(t).map(({ name, label }) => ({ name, label })),
-  { name: "place", label: t("สถานที่", "Place") },
-  { name: "goal", label: t("เป้าหมาย", "Goal") },
-];
+type Question = { name: string; label: string; options: string[] };
+
 const FROM_LINK = ["type"];
 
 /** Quick event brief. The answers move to the contact form, where the visitor adds a name and phone number. */
-export function BriefForm() {
+export function BriefForm({ questions }: { questions: Question[] }) {
   const lang = useLang();
   const t = useSay();
-  const lines = questions(t);
+  const lines = [
+    ...questions,
+    { name: "place", label: t("สถานที่", "Place") },
+    { name: "goal", label: t("เป้าหมาย", "Goal") },
+  ];
   const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string>>({});
 
@@ -59,7 +57,7 @@ export function BriefForm() {
     <div className="bfw">
       <form className="bf glass" id="brief-form" onInput={onInput} onSubmit={onSubmit}>
         <FillFromLink names={FROM_LINK} />
-        {briefQuestions(t).map(({ name, label, options }) => (
+        {questions.map(({ name, label, options }) => (
           <fieldset key={name}>
             <legend>{label}</legend>
             <Chips name={name} options={options} />

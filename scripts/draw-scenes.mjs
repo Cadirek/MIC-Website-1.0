@@ -1,10 +1,10 @@
 // Draws the illustrations in public/scenes. Run after editing: node scripts/draw-scenes.mjs
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 
 const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 /* ---------- Illustrations: drawn in code, blue and cyan palette ---------- */
-const svg = (w, h, inner, label, al = "xMidYMid") =>
+const svg = (w, h, inner, al = "xMidYMid") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="${al} slice">${inner}</svg>`;
 const lg = (id, a, b, x2 = 0, y2 = 1, oa = 1, ob = 1) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}" stop-opacity="${oa}"/><stop offset="1" stop-color="${b}" stop-opacity="${ob}"/></linearGradient>`;
@@ -50,13 +50,12 @@ ${P(452, 258, 0.7, { sk: "#c68e62", hr: "#241812", tp: "#cfe6ff", pt: "#16305c",
 ${P(128, 302, 0.9, { sk: "#f1c9a5", hr: "#1d1d1f", tp: "#ffffff", pt: "#0b1a38", st: "long" })}
 ${P(332, 306, 0.94, { sk: "#e0ac7e", hr: "#1d1d1f", tp: "#00a8ff", pt: "#0b1a38" })}
 ${P(536, 302, 0.9, { sk: "#f5d2b8", hr: "#3a2a20", tp: "#e3f0ff", pt: "#0b1a38", st: "long" })}</g>`,
-    "ภาพประกอบทีมพนักงาน",
     "xMidYMax",
   );
 
 const stage = (id, w, h, o = {}) => {
   const r = rng(w * 7 + h * 3 + id.length * 11);
-  const sw = w * (o.sw || 0.4),
+  const sw = w * 0.4,
     sx = (w - sw) / 2,
     sy = h * 0.14,
     sh = h * 0.34;
@@ -108,81 +107,14 @@ ${beams}
 <rect x="${w * 0.1}" y="${h * 0.56}" width="${w * 0.8}" height="${h * 0.045}" fill="#15336b"/><rect x="${w * 0.1}" y="${h * 0.605}" width="${w * 0.8}" height="${h * 0.07}" fill="#0a1c41"/><rect x="${w * 0.1}" y="${h * 0.602}" width="${w * 0.8}" height="${Math.max(2, h * 0.008)}" fill="#00bfff" opacity=".9"/>
 ${P(w * (o.px || 0.5), h * 0.565, h * 0.00092, { sk: "#e0ac7e", hr: "#1d1d1f", tp: "#ffffff", pt: "#0b1a38", bd: 0 })}
 ${crowd}${conf}`,
-    o.label,
-  );
-};
-
-const roadshow = (id) =>
-  svg(
-    400,
-    250,
-    `<defs>${lg(id + "a", "#071c48", "#1d90dd")}</defs>
-<rect width="400" height="250" fill="url(#${id}a)"/>
-${[
-  [40, 34],
-  [92, 60],
-  [150, 26],
-  [214, 48],
-  [262, 22],
-  [374, 34],
-]
-  .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".8"/>`)
-  .join("")}
-<circle cx="318" cy="66" r="46" fill="#bfeaff" opacity=".16"/><circle cx="318" cy="66" r="28" fill="#eaf8ff"/>
-<path d="M0 172Q100 150 200 166T400 158V250H0Z" fill="#06214e" opacity=".75"/>
-<rect y="198" width="400" height="52" fill="#050d1f"/>
-<rect x="56" y="108" width="176" height="84" rx="8" fill="#fff"/><rect x="56" y="108" width="176" height="14" rx="6" fill="#007bff"/>
-<path d="M64 122H224L212 144H76Z" fill="#00bfff"/><path d="M96 122L92 144M128 122L126 144M160 122L160 144M192 122L194 144" stroke="#fff" stroke-width="5"/>
-<rect x="84" y="152" width="96" height="30" rx="4" fill="#0a3a86"/><rect x="94" y="161" width="54" height="7" rx="3" fill="#fff"/>
-<path d="M232 128H264Q278 130 283 150V192H232Z" fill="#e6f0fb"/><rect x="242" y="136" width="28" height="20" rx="3" fill="#6cc6f5"/>
-<circle cx="100" cy="194" r="14" fill="#020713"/><circle cx="100" cy="194" r="5" fill="#9db8d8"/><circle cx="252" cy="194" r="14" fill="#020713"/><circle cx="252" cy="194" r="5" fill="#9db8d8"/>
-${P(36, 238, 0.44, { sk: "#e0ac7e", hr: "#1d1d1f", tp: "#00a8ff", pt: "#16305c" })}
-${P(318, 236, 0.44, { sk: "#f1c9a5", hr: "#2b1d16", tp: "#ffffff", pt: "#33486f", st: "long" })}
-${P(362, 242, 0.48, { sk: "#c68e62", hr: "#1d1d1f", tp: "#00a8ff", pt: "#16305c" })}`,
-  );
-
-const raffle = (id) => {
-  const r = rng(97),
-    C = ["#00bfff", "#4da3ff", "#ffffff", "#7fdcff"];
-  const conf = Array.from({ length: 26 }, (_, i) => {
-    const x = r() * 400,
-      y = r() * 150;
-    return `<rect x="${x}" y="${y}" width="4" height="8" fill="${C[i % 4]}" opacity=".75" transform="rotate(${r() * 180} ${x} ${y})"/>`;
-  }).join("");
-  const tick = [
-    [176, 104, -24],
-    [214, 96, 18],
-    [196, 128, 8],
-    [230, 126, -14],
-    [172, 142, 30],
-    [210, 152, -30],
-    [190, 84, 40],
-  ]
-    .map(
-      ([x, y, a], i) =>
-        `<rect x="${x - 11}" y="${y - 6}" width="22" height="12" rx="2" fill="${C[i % 4]}" transform="rotate(${a} ${x} ${y})"/>`,
-    )
-    .join("");
-  return svg(
-    400,
-    250,
-    `<defs>${lg(id + "a", "#071c48", "#1272c4")}</defs><rect width="400" height="250" fill="url(#${id}a)"/><circle cx="200" cy="118" r="112" fill="#00bfff" opacity=".12"/>${conf}
-<rect y="204" width="400" height="46" fill="#050d1f"/><path d="M150 216L180 150M250 216L220 150" stroke="#cfe6ff" stroke-width="8" stroke-linecap="round"/><rect x="134" y="210" width="132" height="10" rx="5" fill="#cfe6ff"/>
-<circle cx="200" cy="118" r="66" fill="#0a2a66" stroke="#eaf5ff" stroke-width="7"/>${tick}<path d="M266 118h22v-20" stroke="#eaf5ff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="288" cy="94" r="8" fill="#00bfff"/>
-<rect x="298" y="172" width="58" height="42" rx="4" fill="#fff"/><rect x="292" y="162" width="70" height="14" rx="4" fill="#dbeeff"/><rect x="321" y="162" width="12" height="52" fill="#007bff"/><path d="M327 162q-20 -20 -20 -6q0 8 20 6q20 -20 20 -6q0 8 -20 6" fill="none" stroke="#007bff" stroke-width="5"/>
-${P(82, 238, 0.62, { sk: "#e0ac7e", hr: "#1d1d1f", tp: "#00a8ff", pt: "#16305c", st: "bun" })}`,
   );
 };
 
 const SCENES = {
   office: office("o1"),
-  stage: stage("e1", 640, 280, { sw: 0.36 }),
   showreel: stage("rl", 1200, 500, { screen: "video", px: 0.735 }),
   launch: stage("p1", 400, 250, { screen: "car" }),
   seminar: stage("y3", 400, 250, {}),
-  roadshow: roadshow("p2"),
-  raffle: raffle("q3"),
 };
 const dir = new URL("../public/scenes/", import.meta.url);
-mkdirSync(dir, { recursive: true });
 for (const [name, svg] of Object.entries(SCENES)) writeFileSync(new URL(name + ".svg", dir), svg);

@@ -92,7 +92,7 @@
  --halo:0 0 44px rgba(0,123,255,.16);
 }
 /* --f is the standard font of the site: IBM Plex Sans and IBM Plex Sans Thai. The names after them are only for when the fonts fail to load. */
-:root{--ease:cubic-bezier(.4,0,.2,1);--f:var(--font-latin),var(--font-thai),"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif}
+:root{--ease:cubic-bezier(.4,0,.2,1);--f:"IBM Plex Sans","IBM Plex Sans Thai","IBM Plex Sans Thai Fallback","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif}
 
 :is(.on,.reel,.etl button[aria-selected=true]){color:var(--t1)}
 [data-theme=light] :is(.on,.etl button[aria-selected=true]){background:linear-gradient(135deg,#004a9c,#002b5c);border-color:transparent}

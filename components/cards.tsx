@@ -14,18 +14,21 @@ export function WorkCard({
   lang,
   heading: Heading = "h3",
   sizes = CARD_SIZES,
+  first,
 }: {
   work: Work;
   lang: Lang;
   heading?: "h2" | "h3" | "h4";
   sizes?: string;
+  /** For the first card of a page. */
+  first?: boolean;
 }) {
   const t = say(lang);
   return (
     <Thai>
       <Link className="work glass lift" href={`/works/${work.id}`}>
         <div className="th">
-          <WorkPhoto work={work} sizes={sizes} />
+          <WorkPhoto work={work} sizes={sizes} first={first} />
         </div>
         <div className="wt">
           <div className="mt">
@@ -44,14 +47,14 @@ export function WorkCard({
 }
 
 /** "full" is for the articles page: a page-level heading and a "read more" line. */
-export function PostCard({ post, lang, full }: { post: Post; lang: Lang; full?: boolean }) {
+export function PostCard({ post, lang, full, first }: { post: Post; lang: Lang; full?: boolean; first?: boolean }) {
   const t = say(lang);
   const Heading = full ? "h2" : "h3";
   return (
     <Thai>
       <Link className="post glass lift" href={`/insights/${post.id}`}>
         <div className="th">
-          <Photo {...post.photo} alt="" sizes={CARD_SIZES} />
+          <Photo {...post.photo} alt="" sizes={CARD_SIZES} first={first} />
         </div>
         <div className="wt">
           <span className={`chip ${UNIT_CHIP[post.unit]}`}>{unitLabel(t)[post.unit]}</span>

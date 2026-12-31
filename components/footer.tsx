@@ -1,5 +1,4 @@
 import { say, type Lang, type Say } from "@/lib/lang";
-import Image from "next/image";
 import { Link } from "@/components/link";
 import { COMPANY, hours, address } from "@/content/company";
 import { eventTypes } from "@/content/events";
@@ -53,7 +52,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="fgrid">
             <div>
               <Link className="logo" href="/" aria-label={t("MIC Organize หน้าแรก", "MIC Organize home")}>
-                <Image src="/logo.png" width={271} height={150} alt="MIC Organize" />
+                <img loading="lazy" src="/logo.webp" width={271} height={150} alt="MIC Organize" />
               </Link>
               <p>
                 {t(

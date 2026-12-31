@@ -47,6 +47,7 @@ export function WorksIndex({ lang }: { lang: Lang }) {
                 lang={lang}
                 work={work}
                 heading="h2"
+                first={!i}
                 sizes={i ? undefined : "(max-width: 1080px) 100vw, 66vw"}
               />
             ),

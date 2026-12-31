@@ -4,7 +4,7 @@ import { byNewest } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
 import { Banner } from "@/components/banner";
 import { Link } from "@/components/link";
-import { Photo, type PhotoName } from "@/components/media";
+import { Blur, Photo, type PhotoName } from "@/components/media";
 
 type Slide = {
   photo: PhotoName;
@@ -1008,17 +1008,15 @@ export function HomeBanner({ t }: { t: Say }) {
       <h1 className="sr">
         {t("MIC Organize บริการจัดหาพนักงานและจัดกิจกรรมการตลาด", "MIC Organize recruitment and marketing events")}
       </h1>
-      <Banner label={t("บริการของ MIC Organize", "MIC Organize services")} photos={list.map((slide) => slide.photo)}>
+      <Banner
+        label={t("บริการของ MIC Organize", "MIC Organize services")}
+        backs={list.map(({ photo }) => (
+          <Blur name={photo} key={photo} />
+        ))}
+      >
         {list.map(({ photo, position, alt, className, eyebrow, title, text, href, button }, i) => (
           <Fragment key={photo}>
-            <Photo
-              name={photo}
-              position={position}
-              sizes="(max-width: 900px) 100vw, 770px"
-              first={i === 0}
-              eager={i > 0}
-              alt={alt}
-            />
+            <Photo name={photo} position={position} sizes="(max-width: 900px) 100vw, 770px" first={i === 0} alt={alt} />
             <div className={className ? `bn-text ${className}` : "bn-text"}>
               <p className="bn-eb">{eyebrow}</p>
               <h2>{title}</h2>

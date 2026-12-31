@@ -1,17 +1,13 @@
 import type { EventDays } from "@/lib/event-date";
 import type { Say } from "@/lib/lang";
-import type { ShowPhoto } from "@/components/photo-show";
+import type { PhotoName } from "@/components/media";
 import { address, hours } from "./company";
 import type { Faq } from "./types";
-
-/** LINE ID for buttons that are not about one position. */
-export const JOB_LINE = "hellotaste";
 
 /** An open position. The page shows only what MIC has announced. */
 export type Job = {
   id: string;
   title: string;
-  /** What the job is about, in one line. */
   /** Province or region, for the area filter. */
   area: string;
   place: string;
@@ -28,7 +24,7 @@ export type Job = {
   /** The day the position went on this site. */
   posted: EventDays[0];
   /** One photo stands still. Several change by themselves, in this order. */
-  photos: ShowPhoto[];
+  photos: { name: PhotoName; alt: string; position?: string }[];
   /** The client the staff work for. Its logo and "About the company" take the place of MIC's. */
   client?: { name: string; about: string; logo: { src: string; width: number; height: number } };
   duties?: string[];

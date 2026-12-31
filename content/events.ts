@@ -3,8 +3,8 @@ import type { IconName } from "@/components/icon";
 import type { SceneName } from "@/components/media";
 import type { Faq } from "./types";
 
-/* Each type shows a photo from a real job (work = its id in works.ts) or a drawing (scene). */
-export type EventType = {
+/* Each type shows a photo from a real job (photoOf = its id in works.ts) or a drawing (scene). */
+type EventType = {
   id: string;
   title: string;
   short: string;

@@ -10,7 +10,8 @@ import { CountUp } from "@/components/count-up";
 import { WorkCard, PostCard } from "@/components/cards";
 import { WorksWithHeading } from "@/components/filter-list";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
-import { JobSearch, LineLink } from "@/components/jobs";
+import { JobSearch } from "@/components/jobs";
+import { LineLink } from "@/components/line-link";
 import { ContactSection } from "@/components/forms/contact-section";
 import { GoalTiles } from "@/components/goal-tiles";
 import { Thai, phrases } from "@/lib/thai";
@@ -34,7 +35,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Photo
                   name="mic-office"
                   position="95% 25%"
-                  sizes="(max-width: 900px) 70vw, 50vw"
+                  sizes="(max-width: 900px) 115vw, 50vw"
                   alt={t(
                     "ทีมพนักงานออฟฟิศและเจ้าหน้าที่สวมหูฟังทำงานกับแล็ปท็อป",
                     "Office staff and headset agents working on laptops",
@@ -81,7 +82,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <Photo
                   name="event-crew"
                   position="60% 50%"
-                  sizes="(max-width: 900px) 70vw, 50vw"
+                  sizes="(max-width: 900px) 115vw, 50vw"
                   alt={t("ทีมงานอีเวนต์ถ่ายรูปร่วมกัน", "Event crew posing together")}
                 />
               </div>
@@ -166,7 +167,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               )}
             </p>
           </div>
-          <GoalTiles />
+          <GoalTiles lang={lang} />
         </div>
       </section>
 
@@ -519,7 +520,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </h2>
           <div className="cgrid">
             <div>
-              <JobSearch />
+              <JobSearch lang={lang} />
             </div>
             <aside className="join on">
               <h3>{t("ไม่เจอตำแหน่งที่ใช่", "Can’t find the right position?")}</h3>

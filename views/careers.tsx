@@ -1,8 +1,10 @@
 import { say, type Lang } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
-import { FaqList, MiniSteps, Chips } from "@/components/ui";
+import { FaqList, MiniSteps } from "@/components/ui";
+import { Chips } from "@/components/forms/chips";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
-import { JobBoard, JobLineLink } from "@/components/jobs";
+import { JobBoard, jobLines } from "@/components/jobs";
+import { JobLineLink } from "@/components/job-line";
 import { CheckedForm } from "@/components/forms/checked-form";
 import { FillFromLink } from "@/components/forms/fill-from-link";
 import { PolicyLink } from "@/components/forms/policy-link";
@@ -31,7 +33,7 @@ export function CareersPage({ lang }: { lang: Lang }) {
       <div className="inner">
         <section id="jobs">
           <h1 className="sr">{t("ตำแหน่งงานที่เปิดรับ", "Open positions")}</h1>
-          <JobBoard />
+          <JobBoard lang={lang} />
         </section>
 
         <section className="sec" id="apply" aria-labelledby="c-ap">
@@ -52,7 +54,9 @@ export function CareersPage({ lang }: { lang: Lang }) {
                 </h2>
                 <MiniSteps items={applySteps(t)} />
                 <div className="row">
-                  <JobLineLink named>{t("สมัครผ่าน LINE", "Apply on LINE")}</JobLineLink>
+                  <JobLineLink jobs={jobLines(t)} named>
+                    {t("สมัครผ่าน LINE", "Apply on LINE")}
+                  </JobLineLink>
                 </div>
               </div>
               <div>

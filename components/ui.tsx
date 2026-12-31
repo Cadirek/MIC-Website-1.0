@@ -1,5 +1,4 @@
 import { Link } from "@/components/link";
-
 import type { Faq } from "@/content/types";
 import { phrases, Thai } from "@/lib/thai";
 import { Icon } from "./icon";
@@ -58,27 +57,5 @@ export function MiniSteps({ items }: { items: { title: string; text: string }[] 
         ))}
       </ol>
     </Thai>
-  );
-}
-
-/** Rounded choices. "radio" allows one answer, "checkbox" allows several. */
-export function Chips({
-  name,
-  options,
-  type = "radio",
-}: {
-  name: string;
-  options: string[];
-  type?: "radio" | "checkbox";
-}) {
-  return (
-    <div className="chs">
-      {options.map((option) => (
-        <label className="ch" key={option}>
-          <input type={type} name={name} value={option} />
-          <span>{option}</span>
-        </label>
-      ))}
-    </div>
   );
 }

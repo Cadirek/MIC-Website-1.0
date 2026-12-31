@@ -1,15 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSay } from "./lang";
-import { Photo, type PhotoName } from "./media";
-
-export type ShowPhoto = {
-  name: PhotoName;
-  alt: string;
-  /** Which part stays visible when the photo is cropped, e.g. "50% 62%". */
-  position?: string;
-};
 
 /** How long each photo stays, in seconds. */
 const STAY = 5;
@@ -21,11 +13,12 @@ const SWIPE = 45;
  * The photos of a position, in the space of one. They change by themselves, and wait while the mouse or keyboard is on
  * them. A single photo stands still. The look is in styles/pages.css, under .jphoto.
  */
-export function PhotoShow({ photos }: { photos: ShowPhoto[] }) {
+export function PhotoShow({ children }: { children: ReactNode }) {
   const t = useSay();
   const finger = useRef({ x: 0, y: 0 });
   const [current, setCurrent] = useState(0);
   const [waiting, setWaiting] = useState(false);
+  const photos = Children.toArray(children);
   const count = photos.length;
 
   useEffect(() => {
@@ -34,12 +27,7 @@ export function PhotoShow({ photos }: { photos: ShowPhoto[] }) {
     return () => clearTimeout(timer);
   }, [count, current, waiting]);
 
-  if (count === 1)
-    return (
-      <div className="jphoto">
-        <Photo {...photos[0]} />
-      </div>
-    );
+  if (count === 1) return <div className="jphoto">{photos}</div>;
   return (
     <div
       className="jphoto"
@@ -60,14 +48,14 @@ export function PhotoShow({ photos }: { photos: ShowPhoto[] }) {
       }}
     >
       {photos.map((photo, i) => (
-        <div className={i === current ? "jshot now" : "jshot"} aria-hidden={i !== current} key={photo.name}>
-          <Photo {...photo} eager={i > 0} />
+        <div className={i === current ? "jshot now" : "jshot"} aria-hidden={i !== current} key={i}>
+          {photo}
         </div>
       ))}
       <div className="jdots">
-        {photos.map(({ name }, i) => (
+        {photos.map((_, i) => (
           <button
-            key={name}
+            key={i}
             type="button"
             aria-label={t(`ดูรูปที่ ${i + 1} จาก ${count}`, `Show photo ${i + 1} of ${count}`)}
             aria-current={i === current ? "true" : undefined}

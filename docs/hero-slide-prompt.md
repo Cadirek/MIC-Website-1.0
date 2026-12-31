@@ -73,7 +73,7 @@
 
 | ส่วน | ไฟล์ |
 | --- | --- |
-| รูป | `public/photos/<id>.webp` และเพิ่มขนาดใน `PHOTO_SIZE` ที่ `components/media.tsx` |
+| รูป | `public/photos/<id>.webp` แล้วรัน `npm run photos` |
 | ผลงาน | `content/works.ts` โดย `id` ต้องตรงกับชื่อไฟล์รูป หน้ารายละเอียด `/works/<id>` และ `/en/works/<id>` จะสร้างให้เอง |
 | สไลด์ | เพิ่มหนึ่งรายการใน `slides` ที่ `views/home-banner.tsx` โดยใส่ไว้บนสุดของรายการ หน้าเว็บเรียงจากงานล่าสุดไปเก่าสุดให้เองตาม `days` ใน `content/works.ts` และแสดงแค่ 10 งานล่าสุด |
 

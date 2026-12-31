@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 
 /*
@@ -47,12 +46,13 @@ export function ClientBand() {
             <ul key={String(copy)} aria-hidden={copy || undefined}>
               {row.map(({ name, file, width, height }) => (
                 <li key={name}>
-                  <Image
+                  <img
+                    loading="lazy"
+                    decoding="async"
                     src={`/clients/${file}`}
                     width={width}
                     height={height}
                     alt={copy ? "" : name}
-                    sizes="180px"
                     style={{ "--h": `${logoHeight(width / height)}px` } as CSSProperties}
                   />
                 </li>

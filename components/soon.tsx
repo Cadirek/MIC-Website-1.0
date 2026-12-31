@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
+import { Link } from "./link";
 
 const EVENT = "mic:message";
 
@@ -24,6 +25,11 @@ export function Soon({
       {children}
     </button>
   );
+}
+
+/** A link that also shows a message. */
+export function MessageLink({ message, ...link }: ComponentProps<typeof Link> & { message: string }) {
+  return <Link {...link} onClick={() => showMessage(message)} />;
 }
 
 /** The place where messages appear. Used once, in the layout. */

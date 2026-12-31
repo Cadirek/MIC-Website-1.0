@@ -9,7 +9,7 @@ import { WorkCard } from "@/components/cards";
 import { TabSet, TabList, Tab, TabPanel } from "@/components/tabs";
 import { BriefForm } from "@/components/forms/brief-form";
 import { Thai } from "@/lib/thai";
-import { eventTypes, pillars, timeline, eventsFaq } from "@/content/events";
+import { briefQuestions, eventTypes, pillars, timeline, eventsFaq } from "@/content/events";
 import { findWork } from "@/content/works";
 
 export const eventsMeta = (lang: Lang) => {
@@ -347,7 +347,7 @@ export function EventsPage({ lang }: { lang: Lang }) {
                 )}
               </p>
             </div>
-            <BriefForm />
+            <BriefForm questions={briefQuestions(t)} />
           </div>
         </section>
 

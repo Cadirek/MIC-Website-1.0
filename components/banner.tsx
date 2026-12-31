@@ -1,30 +1,49 @@
 "use client";
 
-import { Children, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useSay } from "@/components/lang";
-import { Photo, type PhotoName } from "@/components/media";
 
 /** How far a finger has to move sideways to change the slide, in pixels. */
 const SWIPE = 45;
 
+/** True once everything the page needs first has loaded. */
+const useLoaded = () =>
+  useSyncExternalStore(
+    (changed) => {
+      addEventListener("load", changed);
+      return () => removeEventListener("load", changed);
+    },
+    () => document.readyState === "complete",
+    () => false,
+  );
+
 /**
- * Banner at the top of the home page. Each child is one slide; `photos` are their blurred backdrops, in the same order.
+ * Banner at the top of the home page. Each child is one slide; `backs` are their blurred backdrops, in the same order.
  * The movement is all in styles/site.css: the bar under the banner fills up, and the next slide comes when it is full.
- * It waits while the mouse or keyboard is on the banner, or when the banner is out of view.
+ * It waits until the page has loaded, while the mouse or keyboard is on the banner, or when the banner is out of view.
  * For visitors who prefer less motion the slides still change, but nothing moves.
+ * Only the slides next to the current one ("near") load their photos, once the page itself has loaded.
  */
-export function Banner({ label, photos, children }: { label: string; photos: PhotoName[]; children: ReactNode }) {
+export function Banner({ label, backs, children }: { label: string; backs: ReactNode[]; children: ReactNode }) {
   const t = useSay();
   const root = useRef<HTMLDivElement>(null);
   const finger = useRef({ x: 0, y: 0 });
   const [{ current, last }, setShown] = useState({ current: 0, last: -1 });
   const [away, setAway] = useState(false);
+  const loaded = useLoaded();
   const slides = Children.toArray(children);
   const count = slides.length;
 
   const show = (index: number) => {
     const next = (index + count) % count;
     if (next !== current) setShown({ current: next, last: current });
+  };
+
+  const place = (index: number) => {
+    if (index === current) return " on-now";
+    if (index === last) return " on-last";
+    const gap = Math.abs(index - current);
+    return loaded && (gap === 1 || gap === count - 1) ? " near" : "";
   };
 
   useEffect(() => {
@@ -38,16 +57,16 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
 
   return (
     <div
-      className={away ? "bn bn-away" : "bn"}
+      className={away || !loaded ? "bn bn-away" : "bn"}
       ref={root}
       role="region"
       aria-roledescription={t("แบนเนอร์เลื่อน", "carousel")}
       aria-label={label}
     >
       <div className="bn-back" aria-hidden="true">
-        {photos.map((name, i) => (
-          <div key={name} className={i === current ? "on-now" : undefined}>
-            <Photo name={name} alt="" sizes="64px" eager />
+        {backs.map((back, i) => (
+          <div className={`bn-blur${place(i)}`} key={i}>
+            {back}
           </div>
         ))}
       </div>
@@ -66,8 +85,8 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
           <div className="bn-row">
             {slides.map((slide, i) => (
               <div
-                className={`bn-slide${i === current ? " on-now" : i === last ? " on-last" : ""}`}
-                key={photos[i]}
+                className={`bn-slide${place(i)}`}
+                key={i}
                 role="group"
                 aria-roledescription={t("ภาพ", "slide")}
                 aria-label={t(`ภาพที่ ${i + 1} จาก ${count}`, `${i + 1} of ${count}`)}
@@ -93,9 +112,9 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
           </button>
         </div>
         <div className="bn-dots">
-          {photos.map((name, i) => (
+          {slides.map((_, i) => (
             <button
-              key={name}
+              key={i}
               type="button"
               aria-label={t(`ไปภาพที่ ${i + 1}`, `Go to slide ${i + 1}`)}
               aria-current={i === current ? "true" : undefined}

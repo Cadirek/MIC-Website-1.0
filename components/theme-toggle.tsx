@@ -1,8 +1,7 @@
 "use client";
 
-import { useSay } from "@/components/lang";
-
 import { useEffect } from "react";
+import { useSay } from "@/components/lang";
 import { THEME_COLOR, THEME_KEY, type Theme } from "@/lib/theme";
 import { Icon } from "./icon";
 

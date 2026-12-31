@@ -1,15 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { COMPANY } from "@/content/company";
-import { jobs } from "@/content/jobs";
 import { LANGS, localPath, plainPath, type Say } from "@/lib/lang";
 import { useHash } from "@/lib/use-hash";
 import { Icon } from "./icon";
 import { useLang, useSay } from "./lang";
-import { JobLineLink } from "./jobs";
+import { JobLineLink, type JobLine } from "./job-line";
 import { Link } from "./link";
 import { Soon } from "./soon";
 import { ThemeToggle } from "./theme-toggle";
@@ -73,7 +71,7 @@ export function Header() {
     <header className="site">
       <div className="bar">
         <Link className="logo" href="/" aria-label={t("MIC Organize หน้าแรก", "MIC Organize home")}>
-          <Image src="/logo.png" width={271} height={150} alt="MIC Organize" preload />
+          <img src="/logo.webp" width={271} height={150} alt="MIC Organize" />
         </Link>
         <nav
           id="site-nav"
@@ -129,22 +127,19 @@ export function Header() {
 }
 
 /** Buttons fixed to the bottom of the screen on phones. */
-export function MobileBar() {
+export function MobileBar({ jobs }: { jobs: JobLine[] }) {
   const t = useSay();
   const pathname = plainPath(usePathname());
   const { hash } = useHash();
   const [text, href] = pathname.startsWith("/careers")
-    ? [
-        t("สมัครงาน", "Apply now"),
-        jobs(t).some((job) => job.id === hash) ? `/careers?job=${hash}#apply` : "/careers#apply",
-      ]
+    ? [t("สมัครงาน", "Apply now"), jobs.some((job) => job.id === hash) ? `/careers?job=${hash}#apply` : "/careers#apply"]
     : pathname.startsWith("/events")
       ? [t("ส่ง Brief งาน", "Send a brief"), "/events#brief"]
       : [t("ขอใบเสนอราคา", "Get a quote"), contactLink(pathname)];
   return (
     <div className="mbar" role="group" aria-label={t("ติดต่อด่วน", "Quick contact")}>
       {pathname.startsWith("/careers") ? (
-        <JobLineLink>LINE</JobLineLink>
+        <JobLineLink jobs={jobs}>LINE</JobLineLink>
       ) : (
         <Soon
           className="btn b-line"

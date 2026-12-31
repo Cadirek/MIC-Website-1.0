@@ -46,10 +46,10 @@ export function InsightsIndex({ lang }: { lang: Lang }) {
               </p>
             </Thai>
           }
-          items={posts(t).map((post) => ({
+          items={posts(t).map((post, i) => ({
             id: post.id,
             kind: unitLabel(t)[post.unit],
-            card: <PostCard lang={lang} post={post} full />,
+            card: <PostCard lang={lang} post={post} full first={!i} />,
             text: plain(
               [unitLabel(t)[post.unit], post.title, post.intro, ...ARTICLES[post.id as ArticleId].headings(t)].join(
                 " ",

@@ -1,3 +1,4 @@
+import "server-only";
 import { Children, cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { THAI_WORDS } from "./thai-words";
 
@@ -14,22 +15,22 @@ const WHOLE = new RegExp(`(${NUMBERS}|${[...THAI_WORDS].sort((a, b) => b.length 
 const SKIP_CLASS = /(^|\s)(btn|ch)(\s|$)/;
 const SKIP_TAG = new Set<unknown>(["option", "textarea", "title", "svg", "n-b"]);
 
-const keepWords = (text: string): ReactNode => {
+const keepWords = (text: string, key?: number): ReactNode => {
   const parts = text.split(WHOLE);
   if (parts.length === 1) return text;
-  return createElement("n-t", null, ...parts.map((part, i) => (i % 2 ? createElement("n-b", null, part) : part)));
+  return createElement("n-t", { key }, ...parts.map((part, i) => (i % 2 ? createElement("n-b", null, part) : part)));
 };
 
 type AnyElement = ReactElement<{ children?: ReactNode; className?: string }>;
 
-const walk = (node: ReactNode): ReactNode => {
-  if (typeof node === "string") return keepWords(node);
-  if (Array.isArray(node)) return Children.toArray(node).map(walk);
+const walk = (node: ReactNode, key?: number): ReactNode => {
+  if (typeof node === "string") return keepWords(node, key);
+  if (Array.isArray(node)) return Children.toArray(node).map((child, i) => walk(child, i));
   if (!isValidElement(node)) return node;
   const { type, props } = node as AnyElement;
   if (props.children == null || typeof props.children === "function") return node;
   if (SKIP_TAG.has(type) || SKIP_CLASS.test(props.className ?? "")) return node;
-  const children = Children.toArray(props.children).map(walk);
+  const children = Children.toArray(props.children).map((child, i) => walk(child, i));
   return cloneElement(node as AnyElement, undefined, ...children);
 };
 

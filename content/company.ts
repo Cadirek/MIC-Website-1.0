@@ -15,6 +15,8 @@ export const COMPANY = {
   fax: "+66 2 002 2013",
   email: "contact@micorganize.com",
   supportEmail: "support@micorganize.com",
+  /** LINE ID for buttons that are not about one position. */
+  jobLine: "hellotaste",
 };
 
 /* Set to true to ask search engines not to list the site. */

@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const plainFiles = Boolean(process.env.WORKERS_CI || process.env.CF_PAGES || process.env.PLAIN_FILES);
 
 const nextConfig: NextConfig = {
-  ...(plainFiles && { output: "export", images: { unoptimized: true } }),
+  ...(plainFiles && { output: "export" }),
   turbopack: {
     rules: {
       "*.css": {

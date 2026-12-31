@@ -29,7 +29,8 @@ npm start       # รันเว็บที่ build แล้ว
 | ที่อยู่ เบอร์โทร ตัวเลขหน้าแรก ทีมผู้บริหาร | `content/company.ts` |
 | บริการ Outsourcing / Events | `content/outsourcing.ts`, `content/events.ts` |
 | สไลด์บนสุดของหน้าแรก (Hero) | รายการ `slides` ใน `views/home-banner.tsx` ใช้ Prompt ใน `docs/hero-slide-prompt.md` |
-| ผลงาน (สั่งทำพร้อมสไลด์ได้ด้วย Prompt เดียวกัน) | `content/works.ts`, ขนาดรูปใน `components/media.tsx` และรูปใน `public/photos` |
+| ผลงาน (สั่งทำพร้อมสไลด์ได้ด้วย Prompt เดียวกัน) | `content/works.ts` และรูปใน `public/photos` |
+| รูปถ่าย | วางไฟล์ `.webp` ใน `public/photos` แล้วรัน `npm run photos` (ดูหัวข้อ "รูปถ่าย") |
 | ตำแหน่งงาน | `content/jobs.ts` |
 | บทความ | `content/posts.ts` และ `content/articles/` |
 | หัวข้อและข้อความของแต่ละหน้า | `views/<ชื่อหน้า>.tsx` |
@@ -46,6 +47,19 @@ npm start       # รันเว็บที่ build แล้ว
 - คำไทยที่ถูกตัดกลางคำ ให้เพิ่มใน `lib/thai-words.ts`
 - `<Soon>` คือปุ่มที่ยังไม่มีปลายทางจริง ค้นคำนี้เพื่อหาลิงก์ที่ต้องใส่
 
+## รูปถ่าย
+
+มือถือกับคอมไม่ต้องโหลดรูปขนาดเดียวกัน ทุกรูปใน `public/photos` จึงมีฉบับย่อหลายขนาดแบบ AVIF ใน `public/photos/sized`
+
+- เพิ่มหรือเปลี่ยนรูป: วางไฟล์ `.webp` ใน `public/photos` แล้วรัน `npm run photos` จะได้ฉบับย่อและรายชื่อใน `content/photos.json` เอง (`npm run dev` และ `npm run build` ก็รันให้)
+- commit รูปเดิม ฉบับย่อ และ `content/photos.json` ไปพร้อมกัน ไม่อย่างนั้น Cloudflare ต้องย่อรูปเองตอน build ซึ่งช้ากว่ามาก
+- ไม่ต้องแก้ไฟล์ใน `public/photos/sized` เอง ชื่อไฟล์เปลี่ยนตามรูป เบราว์เซอร์จึงเก็บไว้ใช้ซ้ำได้โดยไม่ค้างรูปเก่า
+
+## ให้เว็บเบาอยู่เสมอ
+
+- เนื้อหาใน `content/` ให้ใช้จากไฟล์ที่ไม่มี `"use client"` แล้วส่งข้อความที่ต้องใช้ต่อไปเป็น props ไม่อย่างนั้นผู้ชมทุกคนต้องโหลดเนื้อหานั้นเป็นโค้ดด้วย
+- `lib/thai.tsx` และ `components/media.tsx` ใช้ในไฟล์ `"use client"` ไม่ได้ ถ้าเผลอใช้ `npm run build` จะแจ้งเตือน
+
 ## ฟอนต์มาตรฐาน
 
 ทั้งเว็บใช้ฟอนต์ตระกูลเดียว ห้ามเพิ่มฟอนต์อื่น
@@ -56,7 +70,7 @@ npm start       # รันเว็บที่ build แล้ว
 | ภาษาอังกฤษและตัวเลข | IBM Plex Sans | 400, 500, 600, 700 |
 | ข้อความเล็กเหนือหัวข้อ | IBM Plex Sans | 300 ตัวเอียง |
 
-โหลดฟอนต์ใน `app/site-layout.tsx` และใช้ผ่านตัวแปร `var(--f)` ใน `styles/theme.css` เวลาเขียนสไตล์ใหม่ให้ใช้ `var(--f)` หรือไม่ต้องระบุฟอนต์เลย
+ไฟล์ฟอนต์อยู่ใน `public/fonts` ประกาศใน `styles/fonts.css` และใช้ผ่านตัวแปร `var(--f)` ใน `styles/theme.css` เวลาเขียนสไตล์ใหม่ให้ใช้ `var(--f)` หรือไม่ต้องระบุฟอนต์เลย
 
 ## ยังไม่เสร็จ
 
