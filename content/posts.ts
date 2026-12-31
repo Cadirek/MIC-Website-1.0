@@ -336,7 +336,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "labour-costs-2027",
-    photo: { name: "outsourcing-21", position: "60% 50%" },
+    photo: { name: "outsourcing-22", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "ต้นทุนและกฎหมายแรงงาน[ปี 2570 ที่ต้องใส่][ในงบจ้างพนักงาน]",
@@ -352,7 +352,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "new-talent-pools",
-    photo: { name: "outsourcing-22", position: "60% 50%" },
+    photo: { name: "outsourcing-21", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "แรงงานขาดแคลน[และสังคมสูงวัย:] [แหล่งคนใหม่][ที่องค์กรควรเปิดรับ]",
