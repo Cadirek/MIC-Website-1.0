@@ -1,6 +1,6 @@
 import { say, type Lang, type Say } from "@/lib/lang";
 import { pageMeta } from "@/lib/page-meta";
-import { PlanningArt, WelcomeArt } from "@/components/about-art";
+import { WelcomeArt } from "@/components/about-art";
 import { Link } from "@/components/link";
 import { Icon } from "@/components/icon";
 import { Photo, type PhotoName } from "@/components/media";
@@ -78,9 +78,16 @@ export function AboutPage({ lang }: { lang: Lang }) {
                 )}
               </p>
             </div>
-            <PlanningArt
-              label={t("ภาพลายเส้นทีมงานสามคนวางแผนงานด้วยกันที่โต๊ะ", "Line drawing of three people planning at a desk")}
-            />
+            <figure className="pic">
+              <Photo
+                name="about-10-years"
+                alt={t(
+                  "ทีมงานแปดคนยืนหน้าเวทีที่มีฉากหลังครบรอบ 10 ปี MIC ORGANIZE",
+                  "Eight team members in front of a stage with a MIC ORGANIZE 10th anniversary backdrop",
+                )}
+                first
+              />
+            </figure>
           </div>
         </section>
 
@@ -88,10 +95,10 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="wrap split">
             <figure className="pic">
               <Photo
-                name="city-office"
+                name="about-group"
                 alt={t(
-                  "คนทำงานในออฟฟิศสว่างที่มองเห็นวิวตึกในเมือง",
-                  "People at work in a bright office with a view of the city",
+                  "คนทำงานแปดคนในออฟฟิศที่มองเห็นวิวตึกในเมือง",
+                  "Eight people at work in an office with a view of the city",
                 )}
               />
             </figure>

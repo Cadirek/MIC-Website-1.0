@@ -19,7 +19,7 @@ export type Post = {
 export const posts = (t: Say): Post[] => [
   {
     id: "ai-outsourcing",
-    photo: { name: "city-office", position: "50% 40%" },
+    photo: { name: "outsourcing-01", position: "100% 50%" },
     unit: "outsourcing",
     title: t(
       "AI กับงาน Outsourcing: [ยกระดับบริการ][ตั้งแต่สรรหาคน][จนถึงวัดผล]",
@@ -35,7 +35,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "choose-partner",
-    photo: { name: "mic-office", position: "15% 50%" },
+    photo: { name: "outsourcing-02", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "เลือกพันธมิตร Outsource [ในยุค AI ให้คุ้มค่า][และควบคุมความเสี่ยงได้]",
@@ -51,7 +51,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "ai-call-center",
-    photo: { name: "mic-office", position: "100% 50%" },
+    photo: { name: "outsourcing-03", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "AI หรือพนักงาน: [ออกแบบ Call Center ให้คุ้มค่า][และยังดูแลลูกค้าได้ดี]",
@@ -67,7 +67,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "call-center-cost",
-    photo: { name: "call-center", position: "50% 30%" },
+    photo: { name: "outsourcing-04", position: "50% 50%" },
     unit: "outsourcing",
     title: t("ลดต้นทุน Call Center [โดยไม่ลดคุณภาพบริการ]", "Cutting call center costs without cutting service quality"),
     intro: t(
@@ -80,7 +80,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "call-center-2027",
-    photo: { name: "office-team", position: "50% 30%" },
+    photo: { name: "outsourcing-05", position: "80% 50%" },
     unit: "outsourcing",
     title: t(
       "ทิศทาง Outsource [Call Center ปี 2570 กับ] 5 เรื่อง[ที่องค์กรควรเตรียม]",
@@ -96,7 +96,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "payroll-technology",
-    photo: { name: "payroll-desk", position: "50% 30%" },
+    photo: { name: "outsourcing-06", position: "30% 50%" },
     unit: "outsourcing",
     title: t(
       "เทคโนโลยี Payroll [ยุคใหม่:] [ทำเงินเดือนให้แม่นยำ] [ปลอดภัย และตรวจสอบได้]",
@@ -112,7 +112,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "what-is-ai-call-center",
-    photo: { name: "call-center-pair", position: "50% 30%" },
+    photo: { name: "outsourcing-07", position: "10% 50%" },
     unit: "outsourcing",
     title: t(
       "รู้จัก AI Call Center: [ทำงานอย่างไร] [และธุรกิจแบบใด][ควรเริ่มใช้]",
@@ -128,7 +128,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "ai-recruitment",
-    photo: { name: "dahua", position: "50% 30%" },
+    photo: { name: "outsourcing-08", position: "40% 50%" },
     unit: "outsourcing",
     title: t(
       "ใช้ AI ในงานสรรหาบุคลากร[อย่างมืออาชีพ:] [เร็วขึ้นโดยไม่พลาดคนที่ใช่]",
@@ -144,7 +144,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "ml-recruitment",
-    photo: { name: "office-pair", position: "50% 30%" },
+    photo: { name: "outsourcing-09", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "Machine Learning [ในงานสรรหาบุคลากร:] [เข้าใจและตรวจสอบ][ก่อนเชื่อผล]",
@@ -160,7 +160,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "ai-recruitment-tools",
-    photo: { name: "office-desk", position: "50% 50%" },
+    photo: { name: "outsourcing-10", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "เลือกเครื่องมือ AI [สำหรับงานสรรหา:] [7 กลุ่มที่ HR ควรรู้จัก]",
@@ -176,7 +176,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "what-is-ats",
-    photo: { name: "pantum-ofm", position: "50% 20%" },
+    photo: { name: "outsourcing-11", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "ATS คืออะไร? [วางระบบติดตามผู้สมัคร][ให้ทำงานได้จริง]",
@@ -192,7 +192,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "hr-chatbot",
-    photo: { name: "iris", position: "50% 60%" },
+    photo: { name: "outsourcing-12", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "HR Chatbot: [ผู้ช่วยตอบคำถามพนักงาน] [เริ่มอย่างไรให้คนใช้จริง]",
@@ -208,7 +208,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "outsourcing-360",
-    photo: { name: "blackmores-makro", position: "50% 30%" },
+    photo: { name: "outsourcing-13", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "บริการจัดจ้างพนักงาน 360 องศา คืออะไร? [และองค์กรควรได้อะไรบ้าง]",
@@ -224,7 +224,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "workforce-portfolio",
-    photo: { name: "fest-makro", position: "50% 30%" },
+    photo: { name: "outsourcing-14", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "บริหารกำลังคนเป็นพอร์ต: [ผสมพนักงานประจำ] [พนักงานจัดจ้าง] [งานโครงการ] [และระบบอัตโนมัติ]",
@@ -240,7 +240,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "staff-lifecycle",
-    photo: { name: "iris-pinklao", position: "50% 30%" },
+    photo: { name: "outsourcing-15", position: "10% 50%" },
     unit: "outsourcing",
     title: t(
       "ดูแลพนักงานจัดจ้าง[ตลอดวงจร:] [ตั้งแต่วันสมัคร][ถึงวันพ้นงาน]",
@@ -256,7 +256,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "transition-90-days",
-    photo: { name: "office-team", position: "50% 30%" },
+    photo: { name: "outsourcing-16", position: "40% 50%" },
     unit: "outsourcing",
     title: t(
       "เปลี่ยนมาใช้ผู้ให้บริการจัดจ้าง[อย่างไรไม่ให้งานสะดุด:] [แผนเปลี่ยนผ่าน 90 วัน]",
@@ -272,7 +272,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "section-11-1",
-    photo: { name: "iris-tsuruha", position: "60% 30%" },
+    photo: { name: "outsourcing-17", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "สิทธิของพนักงานจัดจ้าง[และมาตรา 11/1:] [เรื่องที่ผู้ว่าจ้างต้องรู้]",
@@ -288,7 +288,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "vendor-governance",
-    photo: { name: "mic-office", position: "50% 50%" },
+    photo: { name: "outsourcing-18", position: "10% 50%" },
     unit: "outsourcing",
     title: t(
       "กำกับดูแลผู้ให้บริการจัดจ้าง [ด้วย SLA, KPI] [และทีมกลางที่รู้ทั้งภาพ]",
@@ -304,7 +304,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "outsourcing-2027",
-    photo: { name: "pantum-rama2", position: "50% 25%" },
+    photo: { name: "outsourcing-19", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "แนวโน้ม Outsourcing ปี 2570 [กับ 6 คำถาม][ที่ผู้ว่าจ้างควรถามตัวเอง]",
@@ -320,7 +320,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "outcome-pricing",
-    photo: { name: "office-desk", position: "50% 50%" },
+    photo: { name: "outsourcing-20", position: "50% 50%" },
     unit: "outsourcing",
     title: t(
       "[จากจ่ายตามจำนวนคน][สู่จ่ายตามผลลัพธ์:] [รูปแบบค่าบริการที่กำลังเปลี่ยน]",
@@ -336,7 +336,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "labour-costs-2027",
-    photo: { name: "pantum-fashion", position: "30% 20%" },
+    photo: { name: "outsourcing-21", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "ต้นทุนและกฎหมายแรงงาน[ปี 2570 ที่ต้องใส่][ในงบจ้างพนักงาน]",
@@ -352,7 +352,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "new-talent-pools",
-    photo: { name: "iris-utcc", position: "50% 30%" },
+    photo: { name: "outsourcing-23", position: "70% 50%" },
     unit: "outsourcing",
     title: t(
       "แรงงานขาดแคลน[และสังคมสูงวัย:] [แหล่งคนใหม่][ที่องค์กรควรเปิดรับ]",
@@ -368,7 +368,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "skills-2032",
-    photo: { name: "call-center-pair", position: "50% 30%" },
+    photo: { name: "outsourcing-23", position: "70% 50%" },
     unit: "outsourcing",
     title: t(
       "ทักษะและงานที่จะเปลี่ยน[ถึงปี 2575:] [เตรียมพนักงานจัดจ้างอย่างไร]",
@@ -384,7 +384,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "client-plan-2032",
-    photo: { name: "pantum-ofm", position: "50% 20%" },
+    photo: { name: "outsourcing-24", position: "100% 50%" },
     unit: "outsourcing",
     title: t(
       "แผน 5 ปีของผู้ว่าจ้าง [2570–2575:] [สัญญาที่ยืดหยุ่น][และทางออกที่เตรียมไว้]",
