@@ -1,19 +1,32 @@
 "use client";
 
-import { Children, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSay } from "@/components/lang";
 import { Photo, type PhotoName } from "@/components/media";
 
 /** How far a finger has to move sideways to change the slide, in pixels. */
 const SWIPE = 45;
 
+/** What a slide with its own movement needs to know: is it the slide on show, and is the banner in view as well? */
+const SlideContext = createContext({ current: false, moving: false });
+export const useSlide = () => use(SlideContext);
+
 /**
  * Banner at the top of the home page. Each child is one slide; `photos` are their blurred backdrops, in the same order.
+ * A slide without a photo gets a plain night sky as its backdrop.
  * The movement is all in styles/site.css: the bar under the banner fills up, and the next slide comes when it is full.
  * It waits while the mouse or keyboard is on the banner, or when the banner is out of view.
  * For visitors who prefer less motion the slides still change, but nothing moves.
  */
-export function Banner({ label, photos, children }: { label: string; photos: PhotoName[]; children: ReactNode }) {
+export function Banner({
+  label,
+  photos,
+  children,
+}: {
+  label: string;
+  photos: (PhotoName | null)[];
+  children: ReactNode;
+}) {
   const t = useSay();
   const root = useRef<HTMLDivElement>(null);
   const finger = useRef({ x: 0, y: 0 });
@@ -46,8 +59,8 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
     >
       <div className="bn-back" aria-hidden="true">
         {photos.map((name, i) => (
-          <div key={name} className={i === current ? "on-now" : undefined}>
-            <Photo name={name} alt="" sizes="64px" eager />
+          <div key={name ?? i} className={i === current ? "on-now" : undefined}>
+            {name && <Photo name={name} alt="" sizes="64px" eager />}
           </div>
         ))}
       </div>
@@ -67,12 +80,12 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
             {slides.map((slide, i) => (
               <div
                 className={`bn-slide${i === current ? " on-now" : i === last ? " on-last" : ""}`}
-                key={photos[i]}
+                key={photos[i] ?? i}
                 role="group"
                 aria-roledescription={t("ภาพ", "slide")}
                 aria-label={t(`ภาพที่ ${i + 1} จาก ${count}`, `${i + 1} of ${count}`)}
               >
-                {slide}
+                <SlideContext value={{ current: i === current, moving: i === current && !away }}>{slide}</SlideContext>
               </div>
             ))}
           </div>
@@ -95,7 +108,7 @@ export function Banner({ label, photos, children }: { label: string; photos: Pho
         <div className="bn-dots">
           {photos.map((name, i) => (
             <button
-              key={name}
+              key={name ?? i}
               type="button"
               aria-label={t(`ไปภาพที่ ${i + 1}`, `Go to slide ${i + 1}`)}
               aria-current={i === current ? "true" : undefined}
