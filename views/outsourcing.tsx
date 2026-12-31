@@ -25,9 +25,21 @@ export function OutsourcingPage({ lang }: { lang: Lang }) {
   return (
     <Thai>
       <div className="inner">
-        <section className="ph">
-          <div className="wrap split">
-            <div>
+        <section className="ph show crowd">
+          <figure className="pic">
+            <Photo
+              first
+              name="outsourcing-team"
+              alt={t(
+                "ทีมงานเจ็ดคนในสำนักงาน มองเห็นตึกในเมืองผ่านหน้าต่าง",
+                "A team of seven in an office with city towers outside the windows",
+              )}
+              position="50% 100%"
+              sizes="(max-width: 900px) 100vw, min(64vw, 1080px)"
+            />
+          </figure>
+          <div className="wrap">
+            <div className="tx">
               <p className="eb">Outsourcing Services</p>
               <h1>
                 {t(
@@ -61,22 +73,6 @@ export function OutsourcingPage({ lang }: { lang: Lang }) {
                   {t("ดูบริการทั้ง 4 ด้าน", "See all 4 services")}
                 </Link>
               </div>
-            </div>
-            <div className="mos">
-              <figure className="pic">
-                <Photo
-                  first
-                  name="fest"
-                  alt={t("ทีมงานสามคนยืนประจำบูธ Fest by SCGP", "Three staff members at the Fest by SCGP booth")}
-                  position="50% 62%"
-                />
-              </figure>
-              <figure className="pic">
-                <Photo
-                  name="dahua"
-                  alt={t("พนักงานสองคนในชุดยูนิฟอร์มประจำจุดขายจอเกมมิ่ง", "Two uniformed staff at a gaming monitor display")}
-                />
-              </figure>
             </div>
           </div>
         </section>

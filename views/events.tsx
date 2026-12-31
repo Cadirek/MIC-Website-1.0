@@ -48,10 +48,10 @@ export function EventsPage({ lang }: { lang: Lang }) {
               <h1>
                 {t(
                   <>
-                    อีเวนต์ที่ทำให้ <span className="g nw">คนจำแบรนด์ได้</span>
+                    จัดงานอีเวนต์ <span className="g nw">และกิจกรรมการตลาด</span>
                   </>,
                   <>
-                    Events that make people <span className="g">remember your brand</span>
+                    Event organizing <span className="g">and marketing activities</span>
                   </>,
                 )}
               </h1>
