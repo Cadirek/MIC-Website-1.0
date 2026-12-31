@@ -352,7 +352,7 @@ export const posts = (t: Say): Post[] => [
   },
   {
     id: "new-talent-pools",
-    photo: { name: "outsourcing-23", position: "70% 50%" },
+    photo: { name: "outsourcing-22", position: "60% 50%" },
     unit: "outsourcing",
     title: t(
       "แรงงานขาดแคลน[และสังคมสูงวัย:] [แหล่งคนใหม่][ที่องค์กรควรเปิดรับ]",

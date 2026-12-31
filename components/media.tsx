@@ -72,6 +72,7 @@ const PHOTO_SIZE = {
   "outsourcing-19": [1344, 756],
   "outsourcing-20": [1344, 756],
   "outsourcing-21": [1344, 756],
+  "outsourcing-22": [1344, 756],
   "outsourcing-23": [1344, 756],
   "outsourcing-24": [1344, 756],
   "about-10-years": [1134, 756],
