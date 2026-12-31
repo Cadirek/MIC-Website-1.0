@@ -17,6 +17,9 @@ export const FALL = 1.7;
 const WHITE = "#fff6ef";
 const GOLD = "#ffcf68";
 const COLOURS = [GOLD, "#ffffff", "#5ff0dc", "#7fc4ff", "#b79bff", "#ff8fc4", "#ff6f7d", "#ffb35c"];
+/** The colours of the glitter as pixels: blue, green, red. */
+const WHITE_DUST = 0xeff6ff;
+const GOLD_DUST = 0x68cfff;
 const TURN = Math.PI * 2;
 
 type Paint = CanvasRenderingContext2D;
@@ -170,8 +173,56 @@ function tower(paint: Paint, x: number, horizon: number, tall: number) {
   paint.stroke();
 }
 
+/**
+ * The glitter is written straight into pixels. Thousands of dots in every frame cost a phone far less that way than as
+ * many drawn squares.
+ */
+const dust = (width: number, height: number, scale: number) => {
+  const { canvas, paint } = layer(width, height, scale);
+  const image = paint?.createImageData(canvas.width, canvas.height);
+  const pixels = image ? new Uint32Array(image.data.buffer) : new Uint32Array();
+  /** The part of the picture that holds glitter, now and in the frame before. Only that part is painted. */
+  const none = { left: canvas.width, top: canvas.height, right: 0, bottom: 0 };
+  let now = { ...none };
+  let before = { ...none };
+  return {
+    clear() {
+      if (now.bottom > now.top) pixels.fill(0, now.top * canvas.width, now.bottom * canvas.width);
+      before = now;
+      now = { ...none };
+    },
+    add(x: number, y: number, wide: number, tall: number, colour: number, light: number) {
+      const left = Math.max(Math.round(x * scale), 0);
+      const top = Math.max(Math.round(y * scale), 0);
+      const right = Math.min(Math.round(x * scale) + Math.max(1, Math.round(wide * scale)), canvas.width);
+      const bottom = Math.min(Math.round(y * scale) + Math.max(1, Math.round(tall * scale)), canvas.height);
+      if (right <= left || bottom <= top) return;
+      if (left < now.left) now.left = left;
+      if (top < now.top) now.top = top;
+      if (right > now.right) now.right = right;
+      if (bottom > now.bottom) now.bottom = bottom;
+      const value = ((Math.min(light, 1) * 255) << 24) | colour;
+      for (let row = top; row < bottom; row++)
+        for (let at = left; at < right; at++) pixels[row * canvas.width + at] = value;
+    },
+    /** Lays the glitter over the picture. */
+    spread(target: Paint) {
+      const x = Math.min(now.left, before.left);
+      const y = Math.min(now.top, before.top);
+      const wide = Math.max(now.right, before.right) - x;
+      const tall = Math.max(now.bottom, before.bottom) - y;
+      if (!image || !paint || wide <= 0 || tall <= 0) return;
+      paint.putImageData(image, 0, 0, x, y, wide, tall);
+      target.globalAlpha = 1;
+      target.drawImage(canvas, x, y, wide, tall, x / scale, y / scale, wide / scale, tall / scale);
+    },
+  };
+};
+
+/** Null when the browser cannot paint. */
 export function fireworks(canvas: HTMLCanvasElement) {
   const paint = canvas.getContext("2d");
+  if (!paint) return null;
   const words = read(WORDS, 1);
   const year = read(YEAR, 2);
   const digits = COUNTDOWN.map((text, i) => read(text, 3 + i));
@@ -182,14 +233,16 @@ export function fireworks(canvas: HTMLCanvasElement) {
   let back = layer(1, 1, 1);
   let front = layer(1, 1, 1);
   let halo = layer(1, 1, 1);
+  let glitter = dust(1, 1, 1);
   /** The lettering: its middle, the size of one unit, and its two lines. */
-  let text = { x: 0, y: 0, unit: 1, lines: [] as { dots: Dot[]; colour: string; size: number }[] };
+  let text = { x: 0, y: 0, unit: 1, lines: [] as { dots: Dot[]; colour: string; pixel: number; size: number }[] };
 
   /** Fits the picture to the size of the canvas on the page. */
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    scale = Math.min(window.devicePixelRatio || 1, 2);
+    // Sharper than this cannot be told from it in the dark, and costs a lot more to paint.
+    scale = Math.min(window.devicePixelRatio || 1, width > 700 ? 1.5 : 2);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     const horizon = Math.round(height * 0.85);
@@ -197,6 +250,7 @@ export function fireworks(canvas: HTMLCanvasElement) {
     back = layer(width, height, scale);
     front = layer(width, height, scale);
     halo = layer(width, height, scale);
+    glitter = dust(width, horizon, scale);
     const unit = Math.min((width * (wide ? 0.5 : 0.93)) / 1000, (horizon * 0.8) / 415);
     // Smaller lettering needs fewer dots.
     const share = between(0.62 + unit * 0.75);
@@ -206,8 +260,8 @@ export function fireworks(canvas: HTMLCanvasElement) {
       y: horizon * (wide ? 0.47 : 0.45),
       unit,
       lines: [
-        { dots: words.slice(0, words.length * share), colour: WHITE, size: dot * 0.86 },
-        { dots: year.slice(0, year.length * share), colour: GOLD, size: dot },
+        { dots: words.slice(0, words.length * share), colour: WHITE, pixel: WHITE_DUST, size: dot * 0.86 },
+        { dots: year.slice(0, year.length * share), colour: GOLD, pixel: GOLD_DUST, size: dot },
       ],
     };
     // A soft light around every dot joins them into strokes. It is painted once and laid under the lettering.
@@ -327,7 +381,7 @@ export function fireworks(canvas: HTMLCanvasElement) {
       const move = smooth((time - now * DIGIT) / 0.26);
       const blown = Math.max(time - BURST, 0);
       const size = (horizon * 0.34) / 260;
-      g.fillStyle = GOLD;
+      glitter.clear();
       digits[now].forEach((dot, i) => {
         const last = digits[Math.max(now - 1, 0)][i];
         const wave = Math.sin(move * Math.PI) * 26;
@@ -335,9 +389,10 @@ export function fireworks(canvas: HTMLCanvasElement) {
         const y = calm ? dot.y : last.y + (dot.y - last.y) * move + (dot.b - 0.5) * wave;
         const push = calm ? 1 : 1 + blown * (5 + dot.c * 6);
         const seen = calm ? move : between(time / 0.25);
-        g.globalAlpha = seen * (0.78 + 0.22 * Math.sin(time * (calm ? 2 : 9) + dot.c * TURN)) * (1 - blown / 0.6);
-        g.fillRect(middle + x * size * push, horizon * 0.27 + y * size * push, 2.4, 2.4);
+        const light = seen * (0.78 + 0.22 * Math.sin(time * (calm ? 2 : 9) + dot.c * TURN)) * (1 - blown / 0.6);
+        glitter.add(middle + x * size * push, horizon * 0.27 + y * size * push, 2.4, 2.4, GOLD_DUST, light);
       });
+      glitter.spread(g);
     }
 
     // The lettering: a cloud of glitter out of the firework that settles into the words, twinkles, and falls.
@@ -348,8 +403,8 @@ export function fireworks(canvas: HTMLCanvasElement) {
       g.globalAlpha = calm ? written * gone : smooth((time - GATHER - 1) / 0.7) * (1 - between(fallen / 0.4));
       g.drawImage(halo.canvas, 0, 0, width, height);
       const speed = calm ? 1.6 : 4.2;
-      for (const { dots, colour, size } of text.lines) {
-        g.fillStyle = colour;
+      glitter.clear();
+      for (const { dots, pixel, size } of text.lines) {
         for (const dot of dots) {
           let x = text.x + dot.x * unit;
           let y = text.y + dot.y * unit;
@@ -379,16 +434,15 @@ export function fireworks(canvas: HTMLCanvasElement) {
             }
           }
           if (light <= 0.02) continue;
-          g.globalAlpha = light;
-          g.fillRect(x - size / 2, y - size / 2, size, tail);
+          glitter.add(x - size / 2, y - size / 2, size, tail, pixel, light);
           // Now and then one of them flashes.
           if (!calm && Math.sin(time * (1.3 + dot.b) + dot.a * 40) > 0.996) {
-            g.globalAlpha = 0.9;
-            g.fillRect(x - size * 2.2, y - 0.5, size * 4.4, 1);
-            g.fillRect(x - 0.5, y - size * 2.2, 1, size * 4.4);
+            glitter.add(x - size * 2.2, y - 0.5, size * 4.4, 1, pixel, 0.9);
+            glitter.add(x - 0.5, y - size * 2.2, 1, size * 4.4, pixel, 0.9);
           }
         }
       }
+      glitter.spread(g);
     }
 
     // The city stands in front of the sky, and the water below mirrors all of it.
