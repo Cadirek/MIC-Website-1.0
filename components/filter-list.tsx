@@ -36,7 +36,6 @@ const useKinds = <T extends Item>(items: T[]) => {
   return {
     kind,
     setKind,
-    kinds: [...new Set(items.map((item) => item.kind))],
     shown: items.filter((item) => !kind || item.kind === kind),
   };
 };
@@ -153,9 +152,17 @@ export function WorksPage({ header, items, kinds }: { header: ReactNode; items: 
  * Page title on the left, search box and topic buttons on the right, then equal cards, 9 on a page.
  * "text" is what the search looks through.
  */
-export function PostsPage({ header, items }: { header: ReactNode; items: (Item & { text: string })[] }) {
+export function PostsPage({
+  header,
+  items,
+  kinds,
+}: {
+  header: ReactNode;
+  items: (Item & { text: string })[];
+  kinds: string[];
+}) {
   const t = useSay();
-  const { kind, setKind, kinds, shown } = useKinds(items);
+  const { kind, setKind, shown } = useKinds(items);
   const [words, setWords] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const found = shown.filter(({ text }) => text.toLowerCase().includes(words.trim().toLowerCase()));

@@ -46,6 +46,7 @@ export function InsightsIndex({ lang }: { lang: Lang }) {
               </p>
             </Thai>
           }
+          kinds={[unitLabel(t).outsourcing, unitLabel(t).events]}
           items={posts(t).map((post, i) => ({
             id: post.id,
             kind: unitLabel(t)[post.unit],
