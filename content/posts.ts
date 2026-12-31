@@ -22,7 +22,7 @@ export type Post = {
 export const posts = (t: Say): Post[] => [
   {
     id: "ai-brand-activation",
-    photo: { name: "event-11", position: "50% 50%" },
+    photo: { name: "event-11", position: "50% 0%" },
     unit: "events",
     title: t(
       "Brand Activation ด้วย Generative AI: [สร้างประสบการณ์][ที่คนอยากแชร์]",
