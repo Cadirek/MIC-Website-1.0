@@ -5,7 +5,6 @@ import type { Say } from "@/lib/lang";
 import { Banner } from "@/components/banner";
 import { Link } from "@/components/link";
 import { Photo, type PhotoName } from "@/components/media";
-import { NewYear } from "@/components/new-year";
 
 type Slide = {
   photo: PhotoName;
@@ -22,11 +21,8 @@ type Slide = {
   button?: string;
 };
 
-/** How many slides of works the banner shows. */
+/** How many slides the banner shows. */
 const SHOWN = 10;
-
-/** The New Year greeting before all other slides. Set it to false when the season is over. */
-const NEW_YEAR = true;
 
 /**
  * The slides of the home page banner. To add one, put it at the top of this list.
@@ -1012,19 +1008,15 @@ export function HomeBanner({ t }: { t: Say }) {
       <h1 className="sr">
         {t("MIC Organize บริการจัดหาพนักงานและจัดกิจกรรมการตลาด", "MIC Organize recruitment and marketing events")}
       </h1>
-      <Banner
-        label={t("บริการของ MIC Organize", "MIC Organize services")}
-        photos={[...(NEW_YEAR ? [null] : []), ...list.map((slide) => slide.photo)]}
-      >
-        {NEW_YEAR && <NewYear key="new-year" />}
+      <Banner label={t("บริการของ MIC Organize", "MIC Organize services")} photos={list.map((slide) => slide.photo)}>
         {list.map(({ photo, position, alt, className, eyebrow, title, text, href, button }, i) => (
           <Fragment key={photo}>
             <Photo
               name={photo}
               position={position}
               sizes="(max-width: 900px) 100vw, 770px"
-              first={!NEW_YEAR && i === 0}
-              eager={NEW_YEAR || i > 0}
+              first={i === 0}
+              eager={i > 0}
               alt={alt}
             />
             <div className={className ? `bn-text ${className}` : "bn-text"}>
