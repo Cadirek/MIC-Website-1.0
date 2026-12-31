@@ -96,6 +96,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
             <figure className="pic">
               <Photo
                 name="about-group"
+                position="50% 92%"
                 alt={t(
                   "คนทำงานแปดคนในออฟฟิศที่มองเห็นวิวตึกในเมือง",
                   "Eight people at work in an office with a view of the city",
