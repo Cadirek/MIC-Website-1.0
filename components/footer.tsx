@@ -22,23 +22,29 @@ const columns = (t: Say) => [
   },
 ];
 
-const SOCIAL: { icon: IconName; name: string }[] = [
-  { icon: "chat", name: "LINE" },
-  { icon: "fb", name: "Facebook" },
+/* An entry without an address shows a message instead: add `href` once the account is open. */
+const SOCIAL: { icon: IconName; name: string; href?: string }[] = [
+  { icon: "chat", name: "LINE", href: "https://line.me/R/ti/p/%40579abtrx" },
+  { icon: "fb", name: "Facebook", href: "https://www.facebook.com/MICorganize" },
   { icon: "ig", name: "Instagram" },
   { icon: "yt", name: "YouTube" },
 ];
 
-/* Change each <Soon> to <a href="..."> once the real addresses are known. */
 export function SocialLinks({ lang, filled }: { lang: Lang; filled?: boolean }) {
   const t = say(lang);
   return (
     <div className={filled ? "soc gr" : "soc"}>
-      {SOCIAL.map(({ icon, name }) => (
-        <Soon key={name} label={name} message={t(`ยังไม่ได้ใส่ลิงก์ ${name}`, `The ${name} link has not been added yet`)}>
-          <Icon name={icon} />
-        </Soon>
-      ))}
+      {SOCIAL.map(({ icon, name, href }) =>
+        href ? (
+          <a key={name} href={href} target="_blank" rel="noopener" aria-label={name}>
+            <Icon name={icon} />
+          </a>
+        ) : (
+          <Soon key={name} label={name} message={t(`ยังไม่ได้ใส่ลิงก์ ${name}`, `The ${name} link has not been added yet`)}>
+            <Icon name={icon} />
+          </Soon>
+        ),
+      )}
     </div>
   );
 }
