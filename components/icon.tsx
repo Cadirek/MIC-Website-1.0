@@ -59,6 +59,12 @@ const PATHS = {
       <path d="m10 15 5-3-5-3z" />
     </>
   ),
+  tiktok: (
+    <>
+      <path d="M14 3v12.5a4.5 4.5 0 1 1-4.5-4.5" />
+      <path d="M14 3a6 6 0 0 0 6 6" />
+    </>
+  ),
   twitter: (
     <>
       <path d="M4 4l11.7 16H20L8.3 4z" />

@@ -28,6 +28,7 @@ const SOCIAL: { icon: IconName; name: string; href?: string }[] = [
   { icon: "fb", name: "Facebook", href: "https://www.facebook.com/MICorganize" },
   { icon: "ig", name: "Instagram" },
   { icon: "yt", name: "YouTube", href: "https://www.youtube.com/@micorganize" },
+  { icon: "tiktok", name: "TikTok", href: "https://www.tiktok.com/@mic.organize" },
   { icon: "twitter", name: "X", href: "https://x.com/micorganize" },
 ];
 
