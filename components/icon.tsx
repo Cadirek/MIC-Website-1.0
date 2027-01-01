@@ -59,6 +59,12 @@ const PATHS = {
       <path d="m10 15 5-3-5-3z" />
     </>
   ),
+  twitter: (
+    <>
+      <path d="M4 4l11.7 16H20L8.3 4z" />
+      <path d="m4 20 6.8-7.4M13.2 11.4 20 4" />
+    </>
+  ),
   check: (
     <>
       <path d="M20 6 9 17l-5-5" />

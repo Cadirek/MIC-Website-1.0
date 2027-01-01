@@ -28,6 +28,7 @@ const SOCIAL: { icon: IconName; name: string; href?: string }[] = [
   { icon: "fb", name: "Facebook", href: "https://www.facebook.com/MICorganize" },
   { icon: "ig", name: "Instagram" },
   { icon: "yt", name: "YouTube", href: "https://www.youtube.com/@micorganize" },
+  { icon: "twitter", name: "X", href: "https://x.com/micorganize" },
 ];
 
 export function SocialLinks({ lang, filled }: { lang: Lang; filled?: boolean }) {
@@ -97,7 +98,9 @@ export function Footer({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="fbot">
-            <span>© 2026 {COMPANY.name}</span>
+            <span>
+              © {new Date().getFullYear()} {COMPANY.name}
+            </span>
             <nav aria-label={t("นโยบาย", "Policies")}>
               <Link href="/privacy">{t("นโยบายความเป็นส่วนตัว", "Privacy policy")}</Link>
               <Link href="/privacy#cookies">{t("นโยบายคุกกี้", "Cookie policy")}</Link>
