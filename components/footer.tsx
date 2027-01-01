@@ -27,7 +27,7 @@ const SOCIAL: { icon: IconName; name: string; href?: string }[] = [
   { icon: "chat", name: "LINE", href: "https://line.me/R/ti/p/%40579abtrx" },
   { icon: "fb", name: "Facebook", href: "https://www.facebook.com/MICorganize" },
   { icon: "ig", name: "Instagram" },
-  { icon: "yt", name: "YouTube" },
+  { icon: "yt", name: "YouTube", href: "https://www.youtube.com/@micorganize" },
 ];
 
 export function SocialLinks({ lang, filled }: { lang: Lang; filled?: boolean }) {
