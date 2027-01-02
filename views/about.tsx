@@ -41,43 +41,25 @@ const fields = (t: Say): { title: string; text: string }[] => [
   },
 ];
 
-/* Portraits from MIC, in the order they are shown. */
-const CREW: PhotoName[] = ["team-13", "team-16", "team-14", "team-20", "team-17", "team-22", "team-15", "team-25"];
+/* Portraits, names and positions from MIC, in the order they are shown. In English on both versions of the page. */
+const CREW: { photo: PhotoName; name: string; role: string }[] = [
+  { photo: "team-13", name: "Adirek Chumchuen", role: "Managing Director" },
+  { photo: "team-16", name: "Montharat Pumpothong", role: "Account Director" },
+  { photo: "team-14", name: "Sumeth Rattanawiriyakul", role: "Project Manager" },
+  { photo: "team-20", name: "Jutatip Asanarong", role: "Project Manager" },
+  { photo: "team-17", name: "Natcharee Thanadeethitikarn", role: "HR Recruitment Officer" },
+  { photo: "team-22", name: "Natthakarn Phochim", role: "HR Payroll Officer" },
+  { photo: "team-15", name: "Mark Kumat", role: "Customer Service Officer" },
+  { photo: "team-25", name: "Weeraya Chomsing", role: "Finance and Accounting Officer" },
+];
 
 export function AboutPage({ lang }: { lang: Lang }) {
   const t = say(lang);
   return (
     <Thai>
       <div className="inner abp">
-        <section className="ph">
-          <div className="wrap split">
-            <div>
-              <p className="eb">About MIC</p>
-              <h1>
-                {t(
-                  <>
-                    ทำความรู้จัก <span className="g">MIC</span>
-                  </>,
-                  <>
-                    Get to know <span className="g">MIC</span>
-                  </>,
-                )}
-              </h1>
-              <p className="lead">
-                {t(
-                  <>
-                    <b>เอ็มไอซี ออแกไนซ์</b> เป็นบริษัทผู้ให้บริการด้านบุคลากรและกิจกรรมทางการตลาดแบบครบวงจร ดำเนินธุรกิจหลัก 2 ด้าน ได้แก่
-                    บริการจัดจ้างพนักงานและบริหารจัดการกระบวนการทางธุรกิจ (Outsourcing Services)
-                    และบริการจัดงานอีเวนต์และกิจกรรมทางการตลาด (Marketing &amp; Creative Event Organizer)
-                  </>,
-                  <>
-                    <b>MIC Organize</b> provides complete staffing and event marketing services. We run two main
-                    businesses: staffing and business process management (Outsourcing Services), and events and
-                    marketing activities (Marketing &amp; Creative Event Organizer).
-                  </>,
-                )}
-              </p>
-            </div>
+        <div className="twin">
+          <section className="ph show team">
             <figure className="pic">
               <Photo
                 name="about-10-years"
@@ -86,34 +68,66 @@ export function AboutPage({ lang }: { lang: Lang }) {
                   "Eight team members in front of a stage with a MIC ORGANIZE 10th anniversary backdrop",
                 )}
                 first
+                position="50% 100%"
+                sizes="(max-width: 900px) 100vw, 48vw"
               />
             </figure>
-          </div>
-        </section>
+            <div className="wrap">
+              <div className="tx">
+                <p className="eb">About MIC</p>
+                <h1>
+                  {t(
+                    <>
+                      ทำความรู้จัก <span className="g">MIC</span>
+                    </>,
+                    <>
+                      Get to know <span className="g">MIC</span>
+                    </>,
+                  )}
+                </h1>
+                <p className="lead">
+                  {t(
+                    <>
+                      <b>เอ็มไอซี ออแกไนซ์</b> เป็นบริษัทผู้ให้บริการด้านบุคลากรและกิจกรรมทางการตลาดแบบครบวงจร ดำเนินธุรกิจหลัก 2 ด้าน
+                      ได้แก่ บริการจัดจ้างพนักงานและบริหารจัดการกระบวนการทางธุรกิจ (Outsourcing Services)
+                      และบริการจัดงานอีเวนต์และกิจกรรมทางการตลาด (Marketing &amp; Creative Event Organizer)
+                    </>,
+                    <>
+                      <b>MIC Organize</b> provides complete staffing and event marketing services. We run two main
+                      businesses: staffing and business process management (Outsourcing Services), and events and
+                      marketing activities (Marketing &amp; Creative Event Organizer).
+                    </>,
+                  )}
+                </p>
+              </div>
+            </div>
+          </section>
 
-        <section aria-labelledby="a-st">
-          <div className="wrap split">
+          <section className="show flip" aria-labelledby="a-st">
             <figure className="pic">
               <Photo
                 name="about-group"
-                position="50% 92%"
+                position="0% 100%"
+                sizes="(max-width: 900px) 120vw, 46vw"
                 alt={t(
                   "คนทำงานแปดคนในออฟฟิศที่มองเห็นวิวตึกในเมือง",
                   "Eight people at work in an office with a view of the city",
                 )}
               />
             </figure>
-            <div>
-              <h2 id="a-st">{t("เกี่ยวกับเรา", "About us")}</h2>
-              <p className="lead">
-                {t(
-                  "บริษัทก่อตั้งขึ้นด้วยความตั้งใจที่จะยกระดับมาตรฐานการจัดงานในประเทศไทย ตลอดกว่า 10 ปีที่ผ่านมา เราส่งมอบงานแล้วกว่า 500\u00a0โครงการ ให้ลูกค้าองค์กรกว่า 20\u00a0ราย และปัจจุบันมีพนักงานในความดูแลกว่า 200 คน",
-                  "The company was founded to raise the standard of events in Thailand. Over more than 10 years we have completed 500+ projects for 20+ corporate clients, and today we have 200+ staff in our care.",
-                )}
-              </p>
+            <div className="wrap">
+              <div className="tx">
+                <h2 id="a-st">{t("เกี่ยวกับเรา", "About us")}</h2>
+                <p className="lead">
+                  {t(
+                    "บริษัทก่อตั้งขึ้นด้วยความตั้งใจที่จะยกระดับมาตรฐานการจัดงานในประเทศไทย ตลอดกว่า 10 ปีที่ผ่านมา เราส่งมอบงานแล้วกว่า 500\u00a0โครงการ ให้ลูกค้าองค์กรกว่า 20\u00a0ราย และปัจจุบันมีพนักงานในความดูแลกว่า 200 คน",
+                    "The company was founded to raise the standard of events in Thailand. Over more than 10 years we have completed 500+ projects for 20+ corporate clients, and today we have 200+ staff in our care.",
+                  )}
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <section aria-label={t("สิ่งที่เราทำและความมุ่งมั่น", "What we do and our commitment")}>
           <div className="wrap">
@@ -132,13 +146,19 @@ export function AboutPage({ lang }: { lang: Lang }) {
           <div className="wrap">
             <h2 id="a-tm">{t("ทีมงานของเรา", "Our team")}</h2>
             <ul className="crew">
-              {CREW.map((name) => (
-                <li key={name}>
-                  <Photo
-                    name={name}
-                    alt={t("ทีมงาน MIC", "MIC team member")}
-                    sizes="(max-width: 600px) 46vw, (max-width: 1140px) 24vw, 250px"
-                  />
+              {CREW.map(({ photo, name, role }) => (
+                <li key={photo}>
+                  <figure>
+                    <Photo
+                      name={photo}
+                      alt={t("ทีมงาน MIC", "MIC team member")}
+                      sizes="(max-width: 600px) 46vw, (max-width: 1140px) 24vw, 250px"
+                    />
+                    <figcaption lang="en">
+                      <b>{name}</b>
+                      <span>{role}</span>
+                    </figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
